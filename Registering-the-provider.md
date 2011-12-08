@@ -1,4 +1,3 @@
-<h1>Registering the provider</h1>
 <p>After downloading the MvcSiteMapProvider, you will have to add a reference to the assembly in your project. Also, you will have to register the provider in your Web.config file. Add the following code somewhere in the &lt;system.web&gt; section:<br /><br /></p>
 <div style="color: black; background-color: white;">
 <pre><span style="color: blue;">&lt;</span><span style="color: #a31515;">siteMap</span> <span style="color: red;">defaultProvider</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">MvcSiteMapProvider</span><span style="color: black;">"</span> <span style="color: red;">enabled</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span><span style="color: blue;">&gt;</span> 
