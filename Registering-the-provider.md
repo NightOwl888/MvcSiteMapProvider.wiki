@@ -1,9 +1,10 @@
-<p>After downloading the MvcSiteMapProvider, you will have to add a reference to the assembly in your project. Also, you will have to register the provider in your Web.config file. Add the following code somewhere in the &lt;system.web&gt; section:<br /><br /></p>
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">&lt;</span><span style="color: #a31515;">siteMap</span> <span style="color: red;">defaultProvider</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">MvcSiteMapProvider</span><span style="color: black;">"</span> <span style="color: red;">enabled</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span><span style="color: blue;">&gt;</span> 
-  <span style="color: blue;">&lt;</span><span style="color: #a31515;">providers</span><span style="color: blue;">&gt;</span> 
-    <span style="color: blue;">&lt;</span><span style="color: #a31515;">clear</span> <span style="color: blue;">/&gt;</span> 
-    &lt;add name="MvcSiteMapProvider" 
+After downloading the MvcSiteMapProvider, you will have to add a reference to the assembly in your project. Also, you will have to register the provider in your Web.config file. Add the following code somewhere in the <system.web> section:<br>
+
+```xml
+<siteMap defaultProvider="MvcSiteMapProvider" enabled="true"> 
+  <providers> 
+    <clear /> 
+    <add name="MvcSiteMapProvider" 
          type="MvcSiteMapProvider.DefaultSiteMapProvider, MvcSiteMapProvider" 
          siteMapFile="~/Mvc.Sitemap" 
          securityTrimmingEnabled="true" 
@@ -20,12 +21,15 @@
          siteMapNodeUrlResolver="MvcSiteMapProvider.DefaultSiteMapNodeUrlResolver, MvcSiteMapProvider"
          siteMapNodeVisibilityProvider="MvcSiteMapProvider.DefaultSiteMapNodeVisibilityProvider, MvcSiteMapProvider"
          siteMapProviderEventHandler="MvcSiteMapProvider.DefaultSiteMapProviderEventHandler, MvcSiteMapProvider"
-         /&gt; 
-  <span style="color: blue;">&lt;/</span><span style="color: #a31515;">providers</span><span style="color: blue;">&gt;</span> 
-<span style="color: blue;">&lt;/</span><span style="color: #a31515;">siteMap</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
-<p><br />The following configuration directives can be specified:<br /><br /></p>
+         /> 
+  </providers> 
+</siteMap>
+```
+<br>
+The following configuration directives can be specified:
+
+<!-- table markdown could be further simplified to use PHP Markdown Tables:
+     http://michelf.com/projects/php-markdown/extra/#table -->
 <table>
 <tbody>
 <tr>
