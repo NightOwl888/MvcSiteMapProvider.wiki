@@ -1,15 +1,18 @@
-<p>The following is a simple sitemap XML file that can be used with the MvcSiteMapProvider:<br /><br /></p>
-<div style="color: black; background-color: white;">
-<pre><span style="color: blue;">&lt;?</span><span style="color: #a31515;">xml</span> <span style="color: red;">version</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">1.0</span><span style="color: black;">"</span> <span style="color: red;">encoding</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">utf-8</span><span style="color: black;">"</span> <span style="color: blue;">?&gt;</span> 
-<span style="color: blue;">&lt;</span><span style="color: #a31515;">mvcSiteMap</span> <span style="color: red;">xmlns</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0</span><span style="color: black;">"</span> <span style="color: red;">enableLocalization</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">true</span><span style="color: black;">"</span><span style="color: blue;">&gt;</span> 
-  <span style="color: blue;">&lt;</span><span style="color: #a31515;">mvcSiteMapNode</span> <span style="color: red;">title</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Home</span><span style="color: black;">"</span> <span style="color: red;">controller</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Home</span><span style="color: black;">"</span> <span style="color: red;">action</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Index</span><span style="color: black;">"</span> <span style="color: red;">changeFrequency</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Always</span><span style="color: black;">"</span> <span style="color: red;">updatePriority</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Normal</span><span style="color: black;">"</span><span style="color: blue;">&gt;</span> 
-    <span style="color: blue;">&lt;</span><span style="color: #a31515;">mvcSiteMapNode</span> <span style="color: red;">title</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Browse Store</span><span style="color: black;">"</span> <span style="color: red;">controller</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Store</span><span style="color: black;">"</span> <span style="color: red;">action</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Index</span><span style="color: black;">"</span> <span style="color: blue;">/&gt;</span> 
-    <span style="color: blue;">&lt;</span><span style="color: #a31515;">mvcSiteMapNode</span> <span style="color: red;">title</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Checkout</span><span style="color: black;">"</span> <span style="color: red;">controller</span><span style="color: blue;">=</span><span style="color: black;">"</span><span style="color: blue;">Checkout</span><span style="color: black;">"</span> <span style="color: blue;">/&gt;</span> 
-  <span style="color: blue;">&lt;/</span><span style="color: #a31515;">mvcSiteMapNode</span><span style="color: blue;">&gt;</span> 
-<span style="color: blue;">&lt;/</span><span style="color: #a31515;">mvcSiteMap</span><span style="color: blue;">&gt;</span>
-</pre>
-</div>
-<p><br /><br />The following attributes can be given on an XML node element:<br /><br /></p>
+The following is a simple sitemap XML file that can be used with the MvcSiteMapProvider:<br>
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?> 
+<mvcSiteMap xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0" enableLocalization="true"> 
+  <mvcSiteMapNode title="Home" controller="Home" action="Index" changeFrequency="Always" updatePriority="Normal"> 
+    <mvcSiteMapNode title="Browse Store" controller="Store" action="Index" /> 
+    <mvcSiteMapNode title="Checkout" controller="Checkout" /> 
+  </mvcSiteMapNode> 
+</mvcSiteMap>
+```
+<br>
+The following attributes can be given on an XML node element:<br>
+<!-- table markdown could be further simplified to use PHP Markdown Tables:
+     http://michelf.com/projects/php-markdown/extra/#table -->
 <table>
 <tbody>
 <tr>
