@@ -1,6 +1,6 @@
 <p>When building a website, chances are that you want to provide an XML sitemap used for search engine indexing.</p>
 <h2>Option 1: Using the XmlSiteMapController class</h2>
-<p>If you just require a sitemap.xml file to be available, consider adding teh following line of code in the <em>Application_Start</em> event:</p>
+<p>If you just require a sitemap.xml file to be available, consider adding the following line of code in the <em>Application_Start</em> event:</p>
 <div style="color: black; background-color: white;">
 <pre><span style="color: blue;">using</span> System;
 <span style="color: blue;">using</span> System.Collections.Generic;
