@@ -1,4 +1,4 @@
-After downloading the MvcSiteMapProvider, you will have to add a reference to the assembly in your project. Also, you will have to register the provider in your Web.config file. Add the following code somewhere in the <system.web> section:<br>
+After downloading the MvcSiteMapProvider, you will have to add a reference to the assembly in your project. Also, you will have to register the provider in your Web.config file. Add the following code somewhere in the `<system.web>` section:<br>
 
 ```xml
 <siteMap defaultProvider="MvcSiteMapProvider" enabled="true"> 
