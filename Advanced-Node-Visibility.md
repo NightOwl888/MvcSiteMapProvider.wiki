@@ -50,3 +50,77 @@ The visibility attribute can contain a comma-separated list of controls in which
 | !* | The node is invisible in any other control. |
 
 Note that an implicit * (The node is visible in any control) is added at the end of the list.
+
+## Creating a Custom SiteMapNodeVisibilityProvider
+In order to create a custom SiteMapNodeVisibilityProvider, to following steps should be taken:
+
+1 - Create a new class implementing ISiteMapNodeVisibilityProvider
+
+```csharp
+using System.Collections.Generic;
+using System.Web;
+using MvcSiteMapProvider;
+using MvcSiteMapProvider.Extensibility;
+
+namespace MyCompany
+{
+    public class MyCustomVisibilityProvider : ISiteMapNodeVisibilityProvider
+    {
+        public bool IsVisible(SiteMapNode node, HttpContext context, IDictionary<string, object> sourceMetadata)
+        {
+            // Convert to MvcSiteMapNode
+            var mvcNode = node as MvcSiteMapNode;
+            if (mvcNode == null)
+            {
+                return true;
+            }
+
+            // Is a visibility attribute specified?
+            string visibility = mvcNode["visibility"];
+            if (string.IsNullOrEmpty(visibility))
+            {
+                return true;
+            }
+            visibility = visibility.Trim();
+            
+            //process visibility
+            switch (visibility)
+            {
+                case "Condition1":
+                    //...
+                    return false;
+
+                case "Condition2":
+                    //...
+                    return false;
+            }
+
+            return true;
+        }
+    }
+}
+```
+
+2 - Modify Web.config and set the attributesToIgnore attribute to contain "visibility" and the siteMapNodeVisibilityProvider to contain your Visibility Provider namespace and assembly like so:
+```xml
+<siteMap defaultProvider="MvcSiteMapProvider" enabled="true"> 
+  <providers> 
+    <clear /> 
+    <add name="MvcSiteMapProvider" 
+         type="MvcSiteMapProvider.DefaultSiteMapProvider, MvcSiteMapProvider" 
+         ...
+         siteMapNodeVisibilityProvider="MyCompany.MyCustomVisibilityProvider, MyWebProject"          
+         attributesToIgnore="visibility" 
+         ...
+         /> 
+  </providers> 
+</siteMap>
+```
+*MyWebProject should be the name of the dll that is created by your MVC project*
+
+3 - For every node, specify the visibility attribute. Here's an example:
+```xml
+<mvcSiteMapNode title="Administration" area="Admin" visibility="Condition1" />
+<mvcSiteMapNode title="Settings" area="Admin" visibility="Condition2" />
+```
+
