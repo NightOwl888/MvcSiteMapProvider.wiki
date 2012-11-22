@@ -6,7 +6,7 @@ After downloading the MvcSiteMapProvider, you will have to add a reference to th
     <clear /> 
     <add name="MvcSiteMapProvider" 
          type="MvcSiteMapProvider.DefaultSiteMapProvider, MvcSiteMapProvider" 
-         siteMapFile="" 
+         siteMapFile="~/Web.sitemap" 
          securityTrimmingEnabled="false" 
          cacheDuration="5"
          enableLocalization="false" 
@@ -38,7 +38,7 @@ The following configuration directives can be specified:
 <tr>
 <td>siteMapFile</td>
 <td>No</td>
-<td></td>
+<td>~/Web.sitemap</td>
 <td>The sitemap XML file to use.</td>
 </tr>
 <tr>
