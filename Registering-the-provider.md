@@ -38,7 +38,7 @@ The following configuration directives can be specified:
 <tr>
 <td>siteMapFile</td>
 <td>No</td>
-<td>(Empty)</td>
+<td>(empty)</td>
 <td>The sitemap XML file to use.</td>
 </tr>
 <tr>
