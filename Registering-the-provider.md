@@ -33,7 +33,7 @@ The following configuration directives can be specified:
 <table>
 <tbody>
 <tr>
-<th>Directive </th><th>Required? </th><th>Default </th><th>Description </th>
+<th>Directive</th><th>Required?</th><th>Default</th><th>Description</th>
 </tr>
 <tr>
 <td>siteMapFile</td>
