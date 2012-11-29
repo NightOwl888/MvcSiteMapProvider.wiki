@@ -86,43 +86,43 @@ The following configuration directives can be specified:
 <tr>
 <td>nodeKeyGenerator</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultNodeKeyGenerator, MvcSiteMapProvider</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultNodeKeyGenerator,<br/> MvcSiteMapProvider</td>
 <td>Class that will be used to generate sitemap node keys.</td>
 </tr>
 <tr>
 <td>controllerTypeResolver</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultControllerTypeResolver, MvcSiteMapProvider</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultControllerTypeResolver,<br/> MvcSiteMapProvider</td>
 <td>Class that will be used to resolve the controller for a specific sitemap node.</td>
 </tr>
 <tr>
 <td>actionMethodParameterResolver</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultActionMethodParameterResolver, MvcSiteMapProvider</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultActionMethodParameterResolver,<br/> MvcSiteMapProvider</td>
 <td>Class that will be used to determine the list of parameters on a sitemap node.</td>
 </tr>
 <tr>
 <td>aclModule</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultAclModule, MvcSiteMapProvider</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultAclModule, <br/>MvcSiteMapProvider</td>
 <td>Class that will be used to verify security and access rules for sitemap nodes.</td>
 </tr>
 <tr>
 <td>siteMapNodeUrlResolver</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultSiteMapNodeUrlResolver, MvcSiteMapProvider</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultSiteMapNodeUrlResolver, <br/>MvcSiteMapProvider</td>
 <td>Class that will be used to generate URLs for sitemap nodes.</td>
 </tr>
 <tr>
 <td>siteMapNodeVisibilityProvider</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultSiteMapNodeVisibilityProvider, MvcSiteMapProvider</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultSiteMapNodeVisibilityProvider, MvcSiteMapProvider</td>
 <td>Class that will be used to determine visibility for a sitemap node.</td>
 </tr>
 <tr>
 <td>siteMapProviderEventHandler</td>
 <td>No</td>
-<td>MvcSiteMapProvider.DefaultSiteMapProviderEventHandler</td>
+<td>MvcSiteMapProvider.&crarr;<br/>DefaultSiteMapProviderEventHandler</td>
 <td>Class that can handle specific events, such as when adding a SiteMapNode.</td>
 </tr>
 </tbody>
