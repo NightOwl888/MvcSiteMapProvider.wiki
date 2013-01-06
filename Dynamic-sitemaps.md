@@ -2,7 +2,7 @@ In many web applications, sitemap nodes are directly related to content in a per
 
 First of all, a sitemap node should be defined in XML (or in attributes). This node will serve as a template and tell the MvcSiteMapProvider infrastructure to use a custom dynamic node provider:<br>
 
-Note that the <i>dynamicNodeProvider</i> is ignored in the root node.
+Next, add `dynamicNodeProvider` attribute to your newly created sitemap node in the following format: `Fully.Qualified.Class.Name, AssemblyName`. Note that the `dynamicNodeProvider` is ignored in the root node.
 
 ```xml
 <mvcSiteMapNode title="Details" action="Details" dynamicNodeProvider="MvcMusicStore.Code.StoreDetailsDynamicNodeProvider, MvcMusicStore" />
