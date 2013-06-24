@@ -328,6 +328,8 @@ RegisterAllImplementationsOfInterface() scans both MvcSiteMapProvider and your a
 ```
 These are classes that didn't follow the default convention and/or require explicit injection of settings.
 
+Also, note the use of the .Ctor() method. This is the syntax to use in StructureMap to specify a specific dependency. When using primitive types, strings, or arrays of primitive types or strings, StructureMap requires that you specify the name of the parameter to avoid ambiguity between other dependencies of the same datatype.
+
 ``` C#
             // Configure Security
             this.For<IAclModule>().Use<CompositeAclModule>()
