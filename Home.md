@@ -1,6 +1,6 @@
-MvcSiteMapProvider is, as the name implies, an ASP.NET MVC SiteMapProvider implementation for the ASP.NET MVC framework. Targeted at ASP.NET MVC 2 and above, it provides sitemap XML functionality and interoperability with the classic ASP.NET sitemap controls, like the SiteMapPath control for rendering breadcrumbs and the Menu control.
+MvcSiteMapProvider is a tool targeted at ASP.NET MVC that provides menus, site maps, site map path functionality, and more. It provides the ability to configure a hierarchical navigation structure using a pluggable architecture that can be XML, database, or code driven. We have moved beyond a mere ASP.NET SiteMapProvider implementation to provide support for multi-tenant applications, flexible caching, dependency injection, and several interface-based extensibility points where virtually any part of the provider can be replaced with a custom implementation.
 
-Based on areas, controller and action method names rather than hardcoded URL references, sitemap nodes are completely dynamic based on the routing engine used in an application. The dynamic character of ASP.NET MVC is followed in the MvcSiteMapProvider: there are numerous extensibility points that allow you to extend the basic functionality offered.
+Based on areas, controller and action method names rather than hardcoded URL references, sitemap nodes are completely dynamic based on the routing engine used in an application. Search Engine Optimization support is also provided in the form of dynamic sitemaps XML, canonical URL tags, and meta robots tags to ensure you send the search engines consistent - rather than conflicting - information about your URLs.
 
 * [Registering the provider](http://github.com/maartenba/MvcSiteMapProvider/wiki/Registering-the-provider)
 * [Creating a first sitemap](http://github.com/maartenba/MvcSiteMapProvider/wiki/Creating-a-first-sitemap)
@@ -11,3 +11,6 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Exporting the sitemap for search engine indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
 * [Advanced node visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility)
 * [Extension points](http://github.com/maartenba/MvcSiteMapProvider/wiki/Extension-points)
+
+
+[Version 3.x Documentation] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Version-3.x-Documentation)
