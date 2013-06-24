@@ -1,0 +1,418 @@
+MvcSiteMapProvider relies on dependency injection for all configuration. Don't let that scare you away if you are not familiar with DI though, as we have created some shortcuts for the most common configurations.
+
+Note if you are migrating from a prior version of MvcSiteMapProvider that the ```<sitemap>``` section of the web config can be completely deleted as we are no longer using the ASP.NET sitemap provider model.
+
+### Using the Internal DI Container
+
+By default, if you just drop the MvcSiteMapProvider DLL into your MVC project it will use a poor man's DI container that is built in. This container is only capable of supporting a single .sitemap XML file, but will get you by if you just want to add sitemap functionality to a single-tenant web site and configure it with XML.
+
+This DI container is bootstrapped using the code:
+
+``` C#
+MvcSiteMapProvider.DI.Composer.Compose();
+```
+Note that this code is automatically executed if using .NET 4.0 or higher by the use of WebActivator, so in most cases you will not need to call it manually. Any code you put into the ```Application_Start()``` event of ```Global.asax``` will run before this is called.
+
+When the DI container starts, it reads settings from the web.config file and uses them to configure some options, as shown below.
+
+``` XML
+<appSettings>
+  <add key="MvcSiteMapProvider_UseExternalDIContainer" value="false"/>
+  <add key="MvcSiteMapProvider_SiteMapFileName" value="~/Mvc.sitemap"/>
+  <add key="MvcSiteMapProvider_ScanAssembliesForSiteMapNodes" value="false"/>
+  <add key="MvcSiteMapProvider_ExcludeAssembliesForScan" value=""/>
+  <add key="MvcSiteMapProvider_IncludeAssembliesForScan" value=""/>
+  <add key="MvcSiteMapProvider_AttributesToIgnore" value=""/>
+  <add key="MvcSiteMapProvider_CacheDuration" value="5"/>
+  <add key="MvcSiteMapProvider_ExcludeNamespacesForResolver" value=""/>
+  <add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value=""/>
+</appSettings>
+```
+
+<table>
+<tbody>
+<tr>
+<th>Directive</th><th>Required?</th><th>Default</th><th>Description</th>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_UseExternalDIContainer</td>
+<td>No</td>
+<td>false</td>
+<td>Whether to use the internal DI container (false) or use an external one (true).</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_SiteMapFileName</td>
+<td>No</td>
+<td>~/Mvc.sitemap</td>
+<td>The sitemap XML file to use.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_ScanAssembliesForSiteMapNodes</td>
+<td>No</td>
+<td>(empty)</td>
+<td>Scan assemblies for sitemap nodes defined in code?</td>
+</tr>
+<tr>
+<tr>
+<td>MvcSiteMapProvider_ExcludeAssembliesForScan</td>
+<td>No</td>
+<td>(empty)</td>
+<td>Comma-separated list of assemblies that should be skipped when scanAssembliesForSiteMapNodes is enabled. Note that all assemblies in the ~/bin folder except those referenced in the excludeAssembliesForScan attribute are scanned for sitemap nodes.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_IncludeAssembliesForScan</td>
+<td>No</td>
+<td>(empty)</td>
+<td>Comma-separated list of assemblies that should be included when scanAssembliesForSiteMapNodes is enabled. Note that only assemblies referenced in the includeAssembliesForScan attribute are scanned for sitemap nodes.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_AttributesToIgnore</td>
+<td>No</td>
+<td>(empty)</td>
+<td>Comma-separated list of attributes defined on a sitemap node that should be ignored by the MvcSiteMapProvider.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_CacheDuration</td>
+<td>No</td>
+<td>5</td>
+<td>Number of minutes the sitemap is cached on the server before refreshing nodes.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_ExcludeNamespacesForResolver</td>
+<td>No</td>
+<td>(empty)</td>
+<td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools (such as ELMAH) are not considered as part of the application.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider</td>
+<td>No</td>
+<td>none; defaults to true</td>
+<td>Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
+</tr>
+</tbody>
+</table>
+
+#### Security Trimming and Localization Configuration
+
+In prior versions of MvcSiteMapProvider, the security trimming and localization settings were part of the ```<sitemap>``` configuration, but now they are part of the .sitemap XML schema.
+
+``` XML
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            enableLocalization="true"
+            securityTrimmingEnabled="true">
+
+    <!-- Add nodes here -->
+
+</mvcSiteMap>
+```
+
+### Using an External DI Container
+
+The purpose of the internal DI container is to make MvcSiteMapProvider "just work" without any configuration. However, to reach the full potential of extensibility you need to use an external DI container. There are several open-source containers to choose from, and they all basically do 2 things:
+
+1. Supply an instance of an object to fulfill a dependency
+2. Supply a collection of object instances to fulfill a dependency
+
+The entire configuration for DI (no matter how complex or scary it looks) is primarily just to do these 2 things.
+
+We have provided Nuget packages to wire up a starting point configuration for [Autofac] (http://autofac.org/), [Ninject] (http://www.ninject.org/), [StructureMap] (http://docs.structuremap.net/), [Unity] (http://unity.codeplex.com/), or [Castle Windsor] (http://docs.castleproject.org/Default.aspx?Page=MainPage&NS=Windsor&AspxAutoDetectCookieSupport=1). Once you have picked a DI container to use, the easiest way to get started is to install the Nuget package for the MVC version and DI container you use.
+
+#### Code as Configuration
+
+The recommended approach for DI configuration is to use code. This may seem to go against the grain for making an application flexible at first glance, as it requires a compile of the application to make changes. In the early days of DI, XML configuration was all the rage, but it turned out to be very cumbersome to maintain and difficult to debug. Also, it is still possible to put settings in web.config and use your Code as Configuration to read those settings. So it is only recommended to use XML if you know you will need to reconfigure something major and recompiling is not acceptable. We will not be providing any assistance here for configuring DI in XML, though.
+
+#### Composition Root
+
+Our Nuget packages follow the [Composition Root pattern] (http://blog.ploeh.dk/2011/07/28/CompositionRoot/). A composition root is (preferably unique) place in the application where the rest of the pieces are composed together. This puts the top layer of the application in control of all dependencies, which are "pushed down" into the other layers through the use of DI and constructor injection.
+
+In MvcSiteMapProvider, we have 2 basic types of dependencies - services (which implement an interface or abstract class), and settings (which are primarily primitive types, strings, or arrays of primitive types or strings). The DI container needs to be configured to supply both of these types of dependencies. Usually, primitive types require custom parameter directives in order to inject them because the container requires additional info to match on than just the data type.
+
+#### Examining the Default Configuration
+
+Here is the default code that is wired up with StructureMap from the MvcSiteMapProvider.MVC4.DI.StructureMap package.
+
+``` C#
+namespace DI.StructureMap.Registries
+{
+    public class MvcSiteMapProviderRegistry
+        : Registry
+    {
+        public MvcSiteMapProviderRegistry()
+        {
+            string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
+            TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
+            string[] includeAssembliesForScan = new string[] { "MyMvcApplication" };
+
+            var currentAssembly = this.GetType().Assembly;
+            var siteMapProviderAssembly = typeof(SiteMaps).Assembly;
+            var allAssemblies = new Assembly[] { currentAssembly, siteMapProviderAssembly };
+            var excludeTypes = new Type[] { 
+                typeof(SiteMapNodeVisibilityProviderStrategy),
+                typeof(SiteMapXmlReservedAttributeNameProvider),
+                typeof(SiteMapBuilderSetStrategy),
+                typeof(ControllerTypeResolverFactory)
+            };
+            var multipleImplementationTypes = new Type[]  { 
+                typeof(ISiteMapNodeUrlResolver), 
+                typeof(ISiteMapNodeVisibilityProvider), 
+                typeof(IDynamicNodeProvider) 
+            };
+
+            // Single implementations of interface with matching name (minus the "I").
+            CommonConventions.RegisterDefaultConventions(
+                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+                new Assembly[] { siteMapProviderAssembly },
+                allAssemblies,
+                excludeTypes,
+                string.Empty);
+
+            // Multiple implementations of strategy based extension points
+            CommonConventions.RegisterAllImplementationsOfInterface(
+                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+                multipleImplementationTypes,
+                allAssemblies,
+                excludeTypes,
+                "^Composite");
+
+            // Visibility Providers
+            this.For<ISiteMapNodeVisibilityProviderStrategy>().Use<SiteMapNodeVisibilityProviderStrategy>()
+                .Ctor<string>("defaultProviderName").Is(string.Empty);
+
+            // Pass in the global controllerBuilder reference
+            this.For<ControllerBuilder>()
+                .Use(x => ControllerBuilder.Current);
+
+            this.For<IControllerBuilder>()
+                .Use<ControllerBuilderAdaptor>();
+
+            this.For<IBuildManager>()
+                .Use<BuildManagerAdaptor>();
+
+            this.For<IControllerTypeResolverFactory>().Use<ControllerTypeResolverFactory>()
+                .Ctor<string[]>("areaNamespacesToIgnore").Is(new string[0]);
+
+            // Configure Security
+            this.For<IAclModule>().Use<CompositeAclModule>()
+                .EnumerableOf<IAclModule>().Contains(x =>
+                {
+                    x.Type<AuthorizeAttributeAclModule>();
+                    x.Type<XmlRolesAclModule>();
+                });
+
+            // Setup cache
+            SmartInstance<CacheDetails> cacheDetails;
+
+            this.For<System.Runtime.Caching.ObjectCache>()
+                .Use(s => System.Runtime.Caching.MemoryCache.Default);
+
+            this.For<ICacheProvider<ISiteMap>>().Use<RuntimeCacheProvider<ISiteMap>>();
+
+            var cacheDependency =
+                this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+                    .Ctor<string>("fileName").Is(absoluteFileName);
+
+            cacheDetails =
+                this.For<ICacheDetails>().Use<CacheDetails>()
+                    .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+                    .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+                    .Ctor<ICacheDependency>().Is(cacheDependency);
+
+            // Configure the visitors
+            this.For<ISiteMapNodeVisitor>()
+                .Use<UrlResolvingSiteMapNodeVisitor>();
+
+
+            // Register the sitemap builder
+            var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+                           .Ctor<string>("fileName").Is(absoluteFileName);
+
+            var reservedAttributeNameProvider = this.For<ISiteMapXmlReservedAttributeNameProvider>()
+                .Use<SiteMapXmlReservedAttributeNameProvider>()
+                .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
+                
+            var builder = this.For<ISiteMapBuilder>().Use<CompositeSiteMapBuilder>()
+                .EnumerableOf<ISiteMapBuilder>().Contains(y =>
+                {
+                    y.Type<XmlSiteMapBuilder>()
+                        .Ctor<ISiteMapXmlReservedAttributeNameProvider>().Is(reservedAttributeNameProvider)
+                        .Ctor<IXmlSource>().Is(xmlSource);
+                    y.Type<ReflectionSiteMapBuilder>()
+                        .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
+                        .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
+                    y.Type<VisitingSiteMapBuilder>();
+                });
+
+
+            // Configure the builder sets
+            this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
+                .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
+                {
+                    x.Type<SiteMapBuilderSet>()
+                        .Ctor<string>("instanceName").Is("default")
+                        .Ctor<ISiteMapBuilder>().Is(builder)
+                        .Ctor<ICacheDetails>().Is(cacheDetails);
+                });
+        }
+    }
+}
+```
+
+That seems like a lot of code, so let's walk through it step-by-step.
+
+``` C#
+            string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
+            TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
+            string[] includeAssembliesForScan = new string[] { "MyMvcApplication" };
+```
+
+This is simply abstracting some of the configuration settings to common variables. The variables are then used to inject the settings directly into various objects later in the method. If you so desire, you can put these settings into ```<appSettings>``` or even a custom configuration section in your web.config file.
+
+``` C#
+            var currentAssembly = this.GetType().Assembly;
+            var siteMapProviderAssembly = typeof(SiteMaps).Assembly;
+            var allAssemblies = new Assembly[] { currentAssembly, siteMapProviderAssembly };
+            var excludeTypes = new Type[] { 
+                typeof(SiteMapNodeVisibilityProviderStrategy),
+                typeof(SiteMapXmlReservedAttributeNameProvider),
+                typeof(SiteMapBuilderSetStrategy),
+                typeof(ControllerTypeResolverFactory)
+            };
+            var multipleImplementationTypes = new Type[]  { 
+                typeof(ISiteMapNodeUrlResolver), 
+                typeof(ISiteMapNodeVisibilityProvider), 
+                typeof(IDynamicNodeProvider) 
+            };
+
+            // Single implementations of interface with matching name (minus the "I").
+            CommonConventions.RegisterDefaultConventions(
+                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+                new Assembly[] { siteMapProviderAssembly },
+                allAssemblies,
+                excludeTypes,
+                string.Empty);
+
+            // Multiple implementations of strategy based extension points
+            CommonConventions.RegisterAllImplementationsOfInterface(
+                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+                multipleImplementationTypes,
+                allAssemblies,
+                excludeTypes,
+                "^Composite");
+```
+The above block is using some custom conventions we made to register some classes in bulk. We decided it would be better to build our own conventions than to deal with the various differences in the way that convention based registration is done in each container.
+
+After some variable declarations, we call our static RegisterDefaultConventions() method and RegisterAllImplementationsOfInterface() method. 
+
+RegisterDefaultConventions() scans MvcSiteMapProvider and maps all implementations of interfaces with matching names. So, for example IControllerTypeResolver will be mapped to a class named ControllerTypeResolver if it exists.
+
+RegisterAllImplementationsOfInterface() scans both MvcSiteMapProvider and your application to find and register all implementations of ISiteMapNodeUrlResolver, ISiteMapNodeVisibilityProvider, and IDynamicNodeProvider. These registrations are then automatically injected as collections into SiteMapNodeUrlResolverStrategy, SiteMapNodeVisibilityProviderStrategy, and DynamicNodeProviderStrategy, respectively where the instances can be called upon later by using a string to identify them.
+
+``` C#
+            // Visibility Providers
+            this.For<ISiteMapNodeVisibilityProviderStrategy>().Use<SiteMapNodeVisibilityProviderStrategy>()
+                .Ctor<string>("defaultProviderName").Is(string.Empty);
+
+            // Pass in the global controllerBuilder reference
+            this.For<ControllerBuilder>()
+                .Use(x => ControllerBuilder.Current);
+
+            this.For<IControllerBuilder>()
+                .Use<ControllerBuilderAdaptor>();
+
+            this.For<IBuildManager>()
+                .Use<BuildManagerAdaptor>();
+
+            this.For<IControllerTypeResolverFactory>().Use<ControllerTypeResolverFactory>()
+                .Ctor<string[]>("areaNamespacesToIgnore").Is(new string[0]);
+```
+These are classes that didn't follow the default convention and/or require explicit injection of settings.
+
+``` C#
+            // Configure Security
+            this.For<IAclModule>().Use<CompositeAclModule>()
+                .EnumerableOf<IAclModule>().Contains(x =>
+                {
+                    x.Type<AuthorizeAttributeAclModule>();
+                    x.Type<XmlRolesAclModule>();
+                });
+```
+Above, things are getting more interesting. By default we are using not 1, but 2 IAclModule implementations. They are wired here in a sequence using an instance of CompositeAclModule, which implements the Composite pattern. Therefore, when the application requires IAclModule in a constructor, it will be supplied with a CompositeAclModule that will call upon AuthorizeAttributeAclModule followed by XmlRolesAclModule when determining node accessibility.
+
+It is important to understand that this isn't set in stone - you can freely add and remove implementations from this configuration. Further, these implementations don't necessarily have to be from the MvcSiteMapProvider library. Any class that implements IAclModule can be used.
+
+``` C#
+            // Setup cache
+            SmartInstance<CacheDetails> cacheDetails;
+
+            this.For<System.Runtime.Caching.ObjectCache>()
+                .Use(s => System.Runtime.Caching.MemoryCache.Default);
+
+            this.For<ICacheProvider<ISiteMap>>().Use<RuntimeCacheProvider<ISiteMap>>();
+
+            var cacheDependency =
+                this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+                    .Ctor<string>("fileName").Is(absoluteFileName);
+
+            cacheDetails =
+                this.For<ICacheDetails>().Use<CacheDetails>()
+                    .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+                    .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+                    .Ctor<ICacheDependency>().Is(cacheDependency);
+```
+The above block also does something interesting - it is using variables to pass specific instances of objects as dependencies to other objects. While not strictly required for a default implementation because there is only 1 object to cache, we are providing a convenient way to configure multiple cache elements if needed. Note that in this case StructureMap is special - in most other DI containers you will need to create a "Named" instance that you can later in the configuration refer to by the same name.
+
+You can easily remove the cache dependency by supplying a NullCacheDependency instance rather than a RuntimeFileCacheDependency instance, like this.
+
+``` C#
+            var cacheDependency =
+                this.For<ICacheDependency>().Use<NullCacheDependency>();
+```
+You can also substitute virtually everything else - for example you can use the built-in AspNetSiteMapCacheProvider (which uses System.Web.Caching) rather than a RuntimeCacheProvider (which uses System.Runtime.Caching), or you can replace it with your own custom cache provider.
+
+``` C#
+            // Configure the visitors
+            this.For<ISiteMapNodeVisitor>()
+                .Use<UrlResolvingSiteMapNodeVisitor>();
+```
+The VisitingSiteMapBuilder recursively iterates every site map node in the tree. It executes the action or actions that are configured here for each node. If you wish, you can replace this with a CompositeSiteMapNodeVisitor instance that has a sequence of ISiteMapNodeVisitor instances injected into it (similar to the IAclModule example above).
+
+``` C#
+            // Register the sitemap builder
+            var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+                           .Ctor<string>("fileName").Is(absoluteFileName);
+
+            var reservedAttributeNameProvider = this.For<ISiteMapXmlReservedAttributeNameProvider>()
+                .Use<SiteMapXmlReservedAttributeNameProvider>()
+                .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
+                
+            var builder = this.For<ISiteMapBuilder>().Use<CompositeSiteMapBuilder>()
+                .EnumerableOf<ISiteMapBuilder>().Contains(y =>
+                {
+                    y.Type<XmlSiteMapBuilder>()
+                        .Ctor<ISiteMapXmlReservedAttributeNameProvider>().Is(reservedAttributeNameProvider)
+                        .Ctor<IXmlSource>().Is(xmlSource);
+                    y.Type<ReflectionSiteMapBuilder>()
+                        .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
+                        .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
+                    y.Type<VisitingSiteMapBuilder>();
+                });
+
+
+            // Configure the builder sets
+            this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
+                .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
+                {
+                    x.Type<SiteMapBuilderSet>()
+                        .Ctor<string>("instanceName").Is("default")
+                        .Ctor<ISiteMapBuilder>().Is(builder)
+                        .Ctor<ICacheDetails>().Is(cacheDetails);
+                });
+```
+Ok, now none of this is new if you read this entire subject. However, what is interesting here is what we are putting into motion. The default setup uses a single ISiteMapBuilderSet instance to execute a sequence of ISiteMapBuilder instances. However, if you wanted to you could have as many builder sets as you want, each with their own caching policy.
+
+In addition, note that we abstracted all of the pieces of the process into interfaces that you can implement and replace, if needed. This means that the ISiteMapBuilder can get its data from other sources than XML, and the IXmlSource means you can get the XML from other locations than a file.
+
+Once you get past the configuration syntax of DI, you can see that there are literally an infinite number of ways that MvcSiteMapProvider can be configured when using DI.
+
+To get up to speed on DI, I highly recommend the book [Dependency Injection in .NET] (http://www.amazon.com/Dependency-Injection-NET-Mark-Seemann/dp/1935182501) by Mark Seemann, as the approach we followed to DI is precisely what he is preaching. Not only is it a good DI book, but it also has some really good advice about how to refactor code, which makes it invaluable.
