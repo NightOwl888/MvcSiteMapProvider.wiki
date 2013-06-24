@@ -109,6 +109,9 @@ In prior versions of MvcSiteMapProvider, the security trimming and localization 
 <table>
 <tbody>
 <tr>
+<th>Directive</th><th>Required?</th><th>Default</th><th>Description</th>
+</tr>
+<tr>
 <td>securityTrimmingEnabled</td>
 <td>No</td>
 <td>false</td>
