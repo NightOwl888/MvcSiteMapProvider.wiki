@@ -106,6 +106,22 @@ In prior versions of MvcSiteMapProvider, the security trimming and localization 
 
 </mvcSiteMap>
 ```
+<table>
+<tbody>
+<tr>
+<td>securityTrimmingEnabled</td>
+<td>No</td>
+<td>false</td>
+<td>When true, nodes that the user can not access will not be displayed in any sitemap control.</td>
+</tr>
+<tr>
+<td>enableLocalization</td>
+<td>No</td>
+<td>false</td>
+<td>Enables localization of sitemap nodes.</td>
+</tr>
+</tbody>
+</table>
 
 ### Using an External DI Container
 
