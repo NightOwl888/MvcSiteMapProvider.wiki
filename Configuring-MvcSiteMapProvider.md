@@ -38,7 +38,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>MvcSiteMapProvider_UseExternalDIContainer</td>
 <td>No</td>
 <td>false</td>
-<td>Whether to use the internal DI container (false) or use an external one (true).</td>
+<td>Whether to use the internal DI container (false) or use an external one (true). If true, all other appSettings values are ignored - it is assumed that all configuration will be done by the external DI container.</td>
 </tr>
 <tr>
 <td>MvcSiteMapProvider_SiteMapFileName</td>
