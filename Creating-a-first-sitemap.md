@@ -67,6 +67,14 @@ The following attributes can be given on an XML node element:<br>
 <td>Comma-separated list of roles allowed to access the node and its child nodes.</td>
 </tr>
 <tr>
+  <td>httpMethod</td>
+  <td>No</td>
+  <td>*</td>
+  <td>
+    The HTTP method that will be used to check node accessibility. This value is used to select correct controller action if a controller has multiple action accepting different HTTP verbs. Set to * to use HTTP method of current request.
+  </td>
+</tr>
+<tr>
 <td>resourceKey</td>
 <td>No</td>
 <td>(empty)</td>
