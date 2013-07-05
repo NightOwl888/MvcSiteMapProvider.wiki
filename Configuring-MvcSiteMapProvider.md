@@ -26,6 +26,8 @@ When the DI container starts, it reads settings from the web.config file and use
   <add key="MvcSiteMapProvider_CacheDuration" value="5"/>
   <add key="MvcSiteMapProvider_ExcludeNamespacesForResolver" value=""/>
   <add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value=""/>
+  <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="false"/>
+  <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
 </appSettings>
 ```
 
@@ -89,42 +91,22 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>none; defaults to true</td>
 <td>Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
 </tr>
+<tr>
+<td>MvcSiteMapProvider_SecurityTrimmingEnabled</td>
+<td>No</td>
+<td>false</td>
+<td>Use security trimming? When enabled, nodes that the user can not access will not be displayed in any sitemap control.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_EnableLocalization</td>
+<td>No</td>
+<td>true</td>
+<td>Enables localization of sitemap nodes. This pertains to the Title, Description, ImageUrl, and any custom attributes.</td>
+</tr>
 </tbody>
 </table>
 
-#### Security Trimming and Localization Configuration
-
-In prior versions of MvcSiteMapProvider, the security trimming and localization settings were part of the ```<sitemap>``` configuration, but now they are part of the .sitemap XML schema.
-
-``` XML
-<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
-            enableLocalization="true"
-            securityTrimmingEnabled="true">
-
-    <!-- Add nodes here -->
-
-</mvcSiteMap>
-```
-<table>
-<tbody>
-<tr>
-<th>Directive</th><th>Required?</th><th>Default</th><th>Description</th>
-</tr>
-<tr>
-<td>securityTrimmingEnabled</td>
-<td>No</td>
-<td>false</td>
-<td>When true, nodes that the user can not access will not be displayed in any sitemap control.</td>
-</tr>
-<tr>
-<td>enableLocalization</td>
-<td>No</td>
-<td>false</td>
-<td>Enables localization of sitemap nodes.</td>
-</tr>
-</tbody>
-</table>
+**Note:** Early beta versions of MvcSiteMapProvider 4.0.0 had the ability to register EnableLocalization and SecurityTrimmingEnabled settings inside the Mvc.sitemap file. These settings were moved to appSettings and are no longer supported in Mvc.sitemap.
 
 ### Using an External DI Container
 
