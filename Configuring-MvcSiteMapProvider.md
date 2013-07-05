@@ -141,6 +141,8 @@ namespace DI.StructureMap.Registries
     {
         public MvcSiteMapProviderRegistry()
         {
+            bool securityTrimmingEnabled = false;
+            bool enableLocalization = true;
             string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
             TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
             string[] includeAssembliesForScan = new string[] { "MyMvcApplication" };
@@ -251,6 +253,8 @@ namespace DI.StructureMap.Registries
                 {
                     x.Type<SiteMapBuilderSet>()
                         .Ctor<string>("instanceName").Is("default")
+                        .Ctor<bool>("securityTrimmingEnabled").Is(securityTrimmingEnabled)
+                        .Ctor<bool>("enableLocalization").Is(enableLocalization)
                         .Ctor<ISiteMapBuilder>().Is(builder)
                         .Ctor<ICacheDetails>().Is(cacheDetails);
                 });
@@ -262,6 +266,8 @@ namespace DI.StructureMap.Registries
 That seems like a lot of code, so let's walk through it step-by-step.
 
 ``` C#
+            bool securityTrimmingEnabled = false;
+            bool enableLocalization = true;
             string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
             TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
             string[] includeAssembliesForScan = new string[] { "MyMvcApplication" };
@@ -408,6 +414,8 @@ The VisitingSiteMapBuilder recursively iterates every site map node in the tree.
                 {
                     x.Type<SiteMapBuilderSet>()
                         .Ctor<string>("instanceName").Is("default")
+                        .Ctor<bool>("securityTrimmingEnabled").Is(securityTrimmingEnabled)
+                        .Ctor<bool>("enableLocalization").Is(enableLocalization)
                         .Ctor<ISiteMapBuilder>().Is(builder)
                         .Ctor<ICacheDetails>().Is(cacheDetails);
                 });
