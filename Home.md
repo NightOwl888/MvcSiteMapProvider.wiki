@@ -10,7 +10,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [HtmlHelper extensions](http://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-extensions)
 * [Action Filter Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Action-Filter-Attributes)
 * [Exporting the sitemap for search engine indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
-* [Advanced node visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-(ISiteMapNodeVisibilityProvider))
+* [Advanced node visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Extension points](http://github.com/maartenba/MvcSiteMapProvider/wiki/Extension-points)
 
 
