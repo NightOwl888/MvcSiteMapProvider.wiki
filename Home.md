@@ -6,6 +6,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Defining sitemap nodes in XML](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML)
 * [Defining sitemap nodes using .NET attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-.NET-attributes)
 * [Defining sitemap nodes using IDynamicNodeProvider](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-IDynamicNodeProvider)
+* [Defining sitemaps using ISiteMapBuilder] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemaps-using-ISiteMapBuilder)
 * [HtmlHelper functions](http://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-functions)
 * [Action Filter Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Action-Filter-Attributes)
 * [Exporting the sitemap for search engine indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
