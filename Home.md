@@ -12,7 +12,6 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Exporting the sitemap for search engine indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
 * [Advanced node visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple paths to a single page](http://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-paths-to-a-single-page)
-* [Extension points](http://github.com/maartenba/MvcSiteMapProvider/wiki/Extension-points)
 
 
 [Version 3.x Documentation] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Version-3.x-Documentation)
