@@ -1,13 +1,25 @@
 In many web applications, sitemap nodes are directly related to content in a persistent store like a database. For example, in an e-commerce application, a list of product details pages in the sitemap maps directly to the list of products in the database. Using dynamic sitemaps, a small class can be provided to the MvcSiteMapProvider offering a list of dynamic nodes that should be included in the sitemap. This ensures the product pages do not have to be specified by hand in the sitemap XML or by using .NET attributes.
 
-First of all, a sitemap node should be defined in XML or in attributes. This node will serve as a template and tell the MvcSiteMapProvider infrastructure to use a custom dynamic node provider:<br>
+First of all, a sitemap node should be defined in XML or in attributes. This node will serve as a template and tell the MvcSiteMapProvider infrastructure to use a custom dynamic node provider.<br>
 
-Next, add `dynamicNodeProvider` attribute to your newly created sitemap node in the following format: `Fully.Qualified.Class.Name, AssemblyName`. Note that the `dynamicNodeProvider` is ignored in the root node.
+Add `dynamicNodeProvider` attribute to your newly created sitemap node in the following format: `Fully.Qualified.Class.Name, AssemblyName`. Note that the `dynamicNodeProvider` is ignored in the root node.
 
 ```xml
 <mvcSiteMapNode title="Details" action="Details" dynamicNodeProvider="MvcMusicStore.Code.StoreDetailsDynamicNodeProvider, MvcMusicStore" />
 ```
-<br>
+Alternatively, you can use a MvcSiteMapNodeAttribute to attach the provider:
+
+```csharp
+[MvcSiteMapNodeAttribute(Title = "Details", ParentKey = "HomeKey", DynamicNodeProvider = "MvcMusicStore.Code.StoreDetailsDynamicNodeProvider, MvcMusicStore")]
+public ActionResult Details(int id)
+{
+	var album = storeDB.Albums
+		.Single(a => a.AlbumId == id);
+
+	return View(album);
+}
+```
+
 Next, a class implementing *MvcSiteMapProvider.IDynamicNodeProvider* or extending *MvcSiteMapProvider.DynamicNodeProviderBase* should be created in your application code. Here’s an example:<br>
 
 ```csharp
