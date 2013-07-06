@@ -57,7 +57,7 @@ public class StoreDetailsDynamicNodeProvider
 When providing dynamic sitemap nodes to the MvcSiteMapProvider, chances are that the hierarchy of nodes will become stale, for example when adding products in an e-commerce website. You can fix this by manually invalidating the cache when the data is updated:<br/>
 
 ```csharp
-SiteMaps.Current.ReleaseSiteMap();
+SiteMaps.ReleaseSiteMap();
 ```
 
 This will force the next client request to immediately build a new sitemap based on the changed data.
