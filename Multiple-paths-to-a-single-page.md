@@ -1,7 +1,7 @@
 A common requirement is when a particular product or article fits into multiple categories, you want to be able to navigate to that page using multiple paths. For example:
 
-Home > Red Things > Red Beans
-Home > Beans > Red Beans
+`Home > Red Things > Red Beans`<br/>
+`Home > Beans > Red Beans`
 
 But how can you do this if a site map node must be unique? The answer is to use 2 site map nodes to point to a single resource. This can be done by either adding query string information to the end of the URL, or by using a different URL path entirely for the alternate navigation. However it is done, the URLs in each case must be unique. Here are some examples:
 
@@ -18,7 +18,7 @@ If you are familiar with routing in .NET, you probably already have an idea how 
 
 ### But wait! That is bad for SEO! Isn't it?
 
-Yes and no. It is bad if you only put the content on different URLs and do nothing else. However, we have provided the framework to easily take advantage of the canonical tag, which is how you can tell search engines you meant to put the same content on multiple URLs. Here is what the XML configuration would look like for the first example above, but keep in mind that you can also set these settings from any of the other methods of building site map nodes.
+Yes and no. It is bad if you only put the content on different URLs and do nothing else. However, we have provided the framework to easily take advantage of the [canonical tag] (http://www.mattcutts.com/blog/canonical-link-tag/), which is how you can tell search engines you meant to put the same content on multiple URLs. Here is what the XML configuration would look like for the first example above, but keep in mind that you can also set these settings from any of the other methods of building site map nodes.
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?> 
