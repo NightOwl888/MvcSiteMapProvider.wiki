@@ -37,7 +37,7 @@ Yes and no. It is bad if you only put the content on different URLs and do nothi
 </mvcSiteMap>
 ```
 
-In short, the **key** property of the "main" node must be specified in all of the alternate nodes that reach the same resource as a **canonicalKey**. Alternatively, you can specify the resource using **canonicalUrl**, which is useful if the original page is not on the current web site or you are using a scheme with URLs instead of routes. **canonicalKey** and **canonicalUrl** may not be used simultaneously on the same node.
+In short, the **key** property of the "main" node must be specified as a **canonicalKey** in all of the alternate nodes that reach the same resource. Alternatively, you can specify the relationship using **canonicalUrl**, which is useful if the original page is not on the current web site or you are using a scheme with URLs instead of routes. **canonicalKey** and **canonicalUrl** may not be used simultaneously on the same node.
 
 Then you just need to add the canonical helper to your layout page between the ```<head>``` tags using the following syntax:
 
@@ -46,4 +46,5 @@ Then you just need to add the canonical helper to your layout page between the `
     @Html.MvcSiteMap().CanonicalTag()
 </head>
 ```
-The correct canonical tag will then be generated automatically. In addition, the XmlSiteMapController will automatically exclude the "extra" URLs so the information that the search engines receive is consistently recommending the canonical (authoritive) URL for the index.
+<br/>
+The correct canonical tag will then be generated automatically. In addition, the XmlSiteMapController (sitemap.xml page) will automatically exclude the "extra" URLs so the information that the search engines receive is consistently recommending the canonical (authoritive) URL for the index.
