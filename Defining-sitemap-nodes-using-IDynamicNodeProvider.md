@@ -30,9 +30,6 @@ public class StoreDetailsDynamicNodeProvider
 
     public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
     { 
-        // Build value 
-        var returnValue = new List<DynamicNode>();
-
         // Create a node for each album 
         foreach (var album in storeDB.Albums.Include("Genre")) 
         { 
@@ -41,11 +38,8 @@ public class StoreDetailsDynamicNodeProvider
             node.ParentKey = "Genre_" + album.Genre.Name; 
             node.RouteValues.Add("id", album.AlbumId);
 
-            returnValue.Add(node); 
+            yield return node;
         }
-
-        // Return 
-        return returnValue; 
     } 
 }
 ```
@@ -61,3 +55,79 @@ SiteMaps.ReleaseSiteMap();
 ```
 
 This will force the next client request to immediately build a new sitemap based on the changed data.
+
+### Scenario: creating nested nodes
+
+It often happens that in a sitemap, you want to nest different nodes. For example when building a webshop, a list of categories may be created dynamically under which items sold are added as well.
+
+We can model this in our sitemap, adding both node "templates" and specifying their IDynamicNodeProvider:
+
+```xml
+<mvcSiteMapNode title="Browse" action="Browse" dynamicNodeProvider="MvcMusicStore.Code.StoreBrowseDynamicNodeProvider, Mvc Music Store" preservedRouteParameters="browse">
+    <mvcSiteMapNode title="Details" action="Details" dynamicNodeProvider="MvcMusicStore.Code.StoreDetailsDynamicNodeProvider, Mvc Music Store" />
+</mvcSiteMapNode>
+```
+
+Doing this will trigger the following behaviour in the MvcSiteMapProvider:
+* Clone the "Browse" node for every dynamic node created by the StoreBrowseDynamicNodeProvider
+* Clone the "Details" node for every dynamic node created by the StoreDetailsDynamicNodeProvider
+
+**Note** that MvcSiteMapProvider doesn't enforce a relationship between these nodes. You will have to do this manually by specifying *Key* and *ParentKey* properties. Here's how you can create the parent level (note the assignment of the *Key* property):<br />
+
+```csharp
+public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
+{ 
+    // ...
+
+    // Create a node for each genre
+    foreach (var genre in storeDB.Genres)
+    {
+        DynamicNode dynamicNode = new DynamicNode("Genre_" + genre.Name, genre.Name);
+        dynamicNode.RouteValues.Add("genre", genre.Name);
+
+        yield return dynamicNode; 
+    }
+
+    // ...
+} 
+```
+The item level can be created as follows (note the assignment of the *ParentKey* property in which we are manually constructing the relationship):<br />
+
+```csharp
+public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
+{ 
+    // ...
+
+    // Create a node for each album
+    foreach (var album in storeDB.Albums.Include("Genre"))
+    {
+        DynamicNode dynamicNode = new DynamicNode();
+        dynamicNode.Title = album.Title;
+        dynamicNode.ParentKey = "Genre_" + album.Genre.Name;
+        dynamicNode.RouteValues.Add("id", album.AlbumId);
+
+        yield return dynamicNode; 
+    }
+
+    // ...
+} 
+```
+
+### Adding non-dynamic children to dynamic nodes
+
+It may happen that we want to add non-dynamic nodes underneath dynamically generated nodes. For example we may want to add a "details" node to every dynamic node we create.
+
+We can model this in our sitemap:
+
+```xml
+<mvcSiteMapNode title="Browse" action="Browse" dynamicNodeProvider="MvcMusicStore.Code.StoreBrowseDynamicNodeProvider, Mvc Music Store" preservedRouteParameters="browse">
+    <mvcSiteMapNode title="Details" action="Details" />
+</mvcSiteMapNode>
+```
+
+Doing this will trigger the following behaviour in the MvcSiteMapProvider:
+* Clone the "Browse" node for every dynamic node created by the StoreBrowseDynamicNodeProvider
+* Clone the "Details" node for every "Browse" node created by the StoreBrowseDynamicNodeProvider and add it as a child
+* Optionally clone children of "Details" for every "Browse" node created by the StoreBrowseDynamicNodeProvider and add the tree recursively
+
+Parent/child relationships will be managed by the MvcSiteMapProvider.
