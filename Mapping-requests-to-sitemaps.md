@@ -1,3 +1,5 @@
+> **Note:** The technique described on this page can only be done using an external DI container. 
+
 There are many reasons why you might want to have more than one sitemap in an application. Some of these reasons include:
 
 * Multi-tenant websites
