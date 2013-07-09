@@ -1,3 +1,5 @@
+> **Note:** The technique described on this page can only be done using an external DI container. 
+
 While using IDynamicNodeProvider provides the ability to provide nodes based on database-driven or other dynamic data, it requires you to use either an XML file or .NET attributes, neither of which are ideal for multi-tenant applications. Also, IDynamicNodeProvider doesn't give you much control over the node hierarchy.
 
 To enable more advanced scenarios, we created another interface, *MvcSiteMapProvider.Builder.ISiteMapBuilder* which has a single method, *BuildSiteMap()*.
