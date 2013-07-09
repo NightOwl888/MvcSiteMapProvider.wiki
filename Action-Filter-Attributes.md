@@ -7,7 +7,7 @@ Imagine you are building a blog and want to use the Blog's Headline property as 
 [SiteMapTitle("Headline")] 
 public ViewResult Show(int blogId) { 
    var blog = _repository.Find(blogIdId); 
-   return blog; 
+   return View(blog); 
 }
 ```
 <br>
@@ -19,7 +19,7 @@ public ViewResult Show(int blogId) {
    ViewData["SomeKey"] = "This will be the title";
 
    var blog = _repository.Find(blogIdId); 
-   return blog; 
+   return View(blog); 
 }
 ```
 <br>
