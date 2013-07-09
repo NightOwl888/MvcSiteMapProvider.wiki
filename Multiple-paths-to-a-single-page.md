@@ -41,7 +41,7 @@ In short, the **key** property of the "main" node must be specified as a **canon
 
 Then you just need to add the canonical helper to your layout page between the ```<head>``` tags using the following syntax:
 
-```razor-cs
+```csharp
 <head>
     @Html.MvcSiteMap().CanonicalTag()
 </head>
