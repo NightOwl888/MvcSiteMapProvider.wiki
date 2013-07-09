@@ -1,4 +1,4 @@
-The following is a simple sitemap XML file that can be used with the MvcSiteMapProvider:<br>
+The following is a simple sitemap XML file that can be used with the MvcSiteMapProvider:<br/>
 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?> 
@@ -12,8 +12,9 @@ The following is a simple sitemap XML file that can be used with the MvcSiteMapP
   </mvcSiteMapNode> 
 </mvcSiteMap>
 ```
-<br>
-The following attributes can be given on an XML node element:<br>
+**Note:** There must be exactly 1 root mvcSiteMapNode in the configuration file and the rest of the mvcSiteMapNode elements should be defined below the root node.<br/>
+<br/>
+The following attributes can be given on an XML node element:<br/>
 <!-- table markdown could be further simplified to use PHP Markdown Tables:
      http://michelf.com/projects/php-markdown/extra/#table -->
 <table>
