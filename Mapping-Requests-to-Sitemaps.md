@@ -125,7 +125,7 @@ It is important to note that we have given each SiteMapBuilderSet an instance na
 
 ### ISiteMapCacheKeyToBuilderSetMapper
 
-Now that we have our sitemap cache keys and builders in place, we just need to specify which key belongs to which sitemap. ISiteMapCacheKeyGenerator exists because you may wish to create a relationship between cache keys and builders that is not one to one. In our case, one to one is exactly what we want, but the default implementation maps every request to a builder named "default", so we will need to build our own to meet our requirement.
+Now that we have our sitemap cache keys and builders in place, we just need to specify which key belongs to which sitemap. _ISiteMapCacheKeyToBuilderSetMapper_ exists because you may wish to create a relationship between cache keys and builders that is not one to one. In our case, one to one is exactly what we want, but the default implementation maps every request to a builder named "default", so we will need to build our own to meet our requirement.
 
 ```csharp
 public class CustomSiteMapCacheKeyToBuilderSetMapper 
