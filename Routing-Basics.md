@@ -106,7 +106,7 @@ URL | Sitemap Path
 
 ### Programmatically Adding the Route Parameter
 
-As you can see this configuration above isn't always practical. Typically products would be put into a database, in which case you would want to configure your nodes based on database records, not XML. This is where the IDynamicNodeProvider interface comes in handy. Create a small class inheriting DynamicNodeProvider:
+As you can see this configuration above isn't always practical. Typically products would be put into a database, in which case you would want to configure your nodes based on database records, not XML. This is where the IDynamicNodeProvider interface comes in handy. Create a small class inheriting DynamicNodeProviderBase:
 
 ```csharp
     public class MyDynamicNodeProvider 
