@@ -135,7 +135,7 @@ Then add your new provider to the XML configuration:
 </mvcSiteMapNode>
 ```
 
-The result is the same, but we will have nodes added automatically as they are added to the database (after the cache expires).
+The result is the same, but we will have nodes added automatically as they are added to the database (after the MvcSiteMapProvider's cache expires).
 
 URL | Sitemap Path
 --- | ------------
