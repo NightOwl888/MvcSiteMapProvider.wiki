@@ -131,3 +131,5 @@ Doing this will trigger the following behaviour in the MvcSiteMapProvider:
 * Optionally clone children of "Details" for every "Browse" node created by the StoreBrowseDynamicNodeProvider and add the tree recursively
 
 Parent/child relationships will be managed by the MvcSiteMapProvider.
+
+> **Tip:** If you create a custom view an place the @Html.MvcSiteMap().SiteMap() Html helper extension on the view, you can use it as a diagnostic tool to determine if your nodes are nested properly. If the keys are not specified correctly, the nodes won't appear in the sitemap.
