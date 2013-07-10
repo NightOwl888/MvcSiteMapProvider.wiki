@@ -9,7 +9,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Defining Sitemap Nodes using IDynamicNodeProvider](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-IDynamicNodeProvider)
 * [Defining Sitemaps using ISiteMapBuilder] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemaps-using-ISiteMapBuilder)
 * [HtmlHelper Extensions](http://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-extensions)
-* [Action Filter Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Action-Filter-Attributes)
+* [Using Action Filter Attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Action-Filter-Attributes)
 * [Exporting the Sitemap for Search Engine Indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
 * [Advanced Node Visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple Navigation Paths to a Single Page](https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Navigation-Paths-to-a-Single-Page)
