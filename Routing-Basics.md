@@ -1,4 +1,4 @@
-> Note: This page assumes you have prior knowledge of how to configure routing for use with MVC. If not, you can read up on routing in [Understanding Routing in ASP.NET MVC] (http://www.dotnetcurry.com/ShowArticle.aspx?ID=814) or on [MSDN] (http://msdn.microsoft.com/en-us/library/cc668201(v=vs.100).aspx).
+> Note: This page assumes you have prior knowledge of how to configure routing for use with MVC. If not, you can read up on routing in [Understanding Routing in ASP.NET MVC] (http://www.dotnetcurry.com/ShowArticle.aspx?ID=814) or on [MSDN] (http://msdn.microsoft.com/en-us/library/cc668201%28v=vs.100%29.aspx).
 
 MvcSiteMapProvider typically uses the ASP.NET routing framework as the way to determine when there is a matching sitemap node (it can also use URL or key to find a match). This node matching is what determines which node is the "current" node, so understanding how it works is very useful for troubleshooting problems with the configuration.
 
