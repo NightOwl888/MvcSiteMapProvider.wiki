@@ -50,6 +50,10 @@ One option is to add the SiteMapPreserveRouteDataAttribute to the action method 
 
 This will ensure the _id_ parameter is copied and "preserved" from the current request and subsequently used as part of the node match. This will ensure that the sitemap path for ProductID 1 will be different from ProductID 2.
 
+> **Note:** SiteMapPreserveRouteDataAttribute cannot be used in conjunction with IDynamicNodeProvider.
+
+### SiteMapNodeTitleAttribute
+
 Typically, you will also want to set the title to the same as the product. This can be done using the SiteMapNodeTitleAttribute.
 
 ```csharp
@@ -73,7 +77,27 @@ URL | Sitemap Path
 `Product/Details/1` | `Home > Products > Product 1`
 `Product/Details/2` | `Home > Products > Product 2`
 
-> **Note:** SiteMapPreserveRouteDataAttribute cannot be used in conjunction with IDynamicNodeProvider.
+The SiteMapNodeTitleAttribute also supports targeting the parent node. Consider the following action method:
+
+```csharp
+    [SiteMapTitle("Title")]
+    [SiteMapTitle("Genre.Name", Target = AttributeTarget.ParentNode)]
+    [SiteMapPreserveRouteData]
+    public ActionResult Details(int id)
+    {
+        var album = storeDB.Albums
+            .Single(a => a.AlbumId == id);
+
+        return View(album);
+    }
+```
+
+By specifying two SiteMapNodeTitleAttribute with a different Target assigned, you would get sitemap paths similar to this:
+
+URL | Sitemap Path
+--- | ------------
+`Product/Details/1` | `Home > Genre A > Product 1`
+`Product/Details/2` | `Home > Genre B > Product 2`
 
 ### preservedRouteParameters Attribute
 
