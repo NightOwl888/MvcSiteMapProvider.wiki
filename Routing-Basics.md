@@ -105,8 +105,8 @@ Alternatively, you can use the preservedRouteParameters attribute to preserve th
 
 ```xml
 <mvcSiteMapNode title="Products" controller="Product" action="Index">
-    <mvcSiteMapNode title="Product 1" action="Details" id="1" />
-    <mvcSiteMapNode title="Product 2" action="Details" id="2" />
+    <mvcSiteMapNode title="Product 1" action="Details" id="1" preservedRouteParameters="id" />
+    <mvcSiteMapNode title="Product 2" action="Details" id="2" preservedRouteParameters="id" />
 </mvcSiteMapNode>
 ```
 
