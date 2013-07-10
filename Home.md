@@ -12,7 +12,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Action Filter Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Action-Filter-Attributes)
 * [Exporting the Sitemap for Search Engine Indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
 * [Advanced Node Visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
-* [Multiple Navigation Paths to a Single Page](http://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-paths-to-a-single-page)
+* [Multiple Navigation Paths to a Single Page](https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Navigation-Paths-to-a-Single-Page)
 * [Mapping Requests to Sitemaps] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Mapping-requests-to-sitemaps)
 
 
