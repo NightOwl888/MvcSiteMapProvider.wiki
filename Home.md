@@ -2,17 +2,18 @@ MvcSiteMapProvider is a tool targeted at ASP.NET MVC that provides menus, site m
 
 Based on areas, controller and action method names rather than hardcoded URL references, sitemap nodes are completely dynamic based on the routing engine used in an application. Search Engine Optimization support is also provided in the form of dynamic sitemaps XML, canonical URL tags, and meta robots tags to ensure you send the search engines consistent - rather than conflicting - information about your URLs.
 
+* [Routing Basics] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Routing-Basics)
 * [Configuring MvcSiteMapProvider](https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider)
-* [Defining sitemap nodes in XML](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML)
-* [Defining sitemap nodes using .NET attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-.NET-attributes)
-* [Defining sitemap nodes using IDynamicNodeProvider](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-IDynamicNodeProvider)
-* [Defining sitemaps using ISiteMapBuilder] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemaps-using-ISiteMapBuilder)
-* [HtmlHelper extensions](http://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-extensions)
+* [Defining Sitemap Nodes in XML](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML)
+* [Defining Sitemap Nodes using .NET Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-.NET-attributes)
+* [Defining Sitemap Nodes using IDynamicNodeProvider](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-IDynamicNodeProvider)
+* [Defining Sitemaps using ISiteMapBuilder] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemaps-using-ISiteMapBuilder)
+* [HtmlHelper Extensions](http://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-extensions)
 * [Action Filter Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Action-Filter-Attributes)
-* [Exporting the sitemap for search engine indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
-* [Advanced node visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
-* [Multiple paths to a single page](http://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-paths-to-a-single-page)
-* [Mapping requests to sitemaps] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Mapping-requests-to-sitemaps)
+* [Exporting the Sitemap for Search Engine Indexing](http://github.com/maartenba/MvcSiteMapProvider/wiki/Exporting-the-sitemap-for-search-engine-indexing)
+* [Advanced Node Visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
+* [Multiple Navigation Paths to a Single Page](http://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-paths-to-a-single-page)
+* [Mapping Requests to Sitemaps] (http://github.com/maartenba/MvcSiteMapProvider/wiki/Mapping-requests-to-sitemaps)
 
 
 [Version 3.x Documentation] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Version-3.x-Documentation)
