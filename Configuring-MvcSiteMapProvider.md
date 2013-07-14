@@ -24,7 +24,7 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_IncludeAssembliesForScan" value=""/>
     <add key="MvcSiteMapProvider_AttributesToIgnore" value=""/>
     <add key="MvcSiteMapProvider_CacheDuration" value="5"/>
-    <add key="MvcSiteMapProvider_ExcludeNamespacesForResolver" value=""/>
+    <add key="MvcSiteMapProvider_ControllerTypeResolverAreaNamespacesToIgnore" value=""/>
     <add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value=""/>
     <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="false"/>
     <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
@@ -80,10 +80,10 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Number of minutes the sitemap is cached on the server before refreshing nodes.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_ExcludeNamespacesForResolver</td>
+<td>MvcSiteMapProvider_ControllerTypeResolverAreaNamespacesToIgnore</td>
 <td>No</td>
 <td>(empty)</td>
-<td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools (such as ELMAH) are not considered as part of the application.</td>
+<td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools that register their own areas are not considered as part of the application.</td>
 </tr>
 <tr>
 <td>MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider</td>
