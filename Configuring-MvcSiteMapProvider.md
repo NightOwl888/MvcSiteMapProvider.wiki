@@ -1,6 +1,6 @@
 MvcSiteMapProvider relies on dependency injection for all configuration. Don't let that scare you away if you are not familiar with DI though, as we have created some shortcuts for the most common configurations.
 
-Note if you are migrating from a prior version of MvcSiteMapProvider that the ```<sitemap>``` section of the web config can be completely deleted as we are no longer using the ASP.NET sitemap provider model.
+> **Note:** If you are migrating from a prior version of MvcSiteMapProvider, the ```<sitemap>``` section of the web.config file can be completely deleted as we are no longer using the ASP.NET sitemap provider model.
 
 ### Using the Internal DI Container
 
