@@ -74,7 +74,7 @@ Many of these settings map to their v3 counterpart and their values can be copie
 ### Updating sitemap XML
 As with any major version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0```.
 
-You must also remove the enableLocalization attribute from the mvcSiteMap element (if it exists) and migrate the value to the web.config appSettings configuration value `MvcSiteMapProvider_EnableLocalization` as shown above.
+You must also remove the `enableLocalization` attribute from the `mvcSiteMap` element (if it exists) and migrate the value to the web.config appSettings configuration value `MvcSiteMapProvider_EnableLocalization` as shown above.
 
 ### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
 
