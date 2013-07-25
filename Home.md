@@ -2,6 +2,7 @@ MvcSiteMapProvider is a tool targeted at ASP.NET MVC that provides menus, site m
 
 Based on areas, controller and action method names rather than hardcoded URL references, sitemap nodes are completely dynamic based on the routing engine used in an application. Search Engine Optimization support is also provided in the form of dynamic sitemaps XML, canonical URL tags, and meta robots tags to ensure you send the search engines consistent - rather than conflicting - information about your URLs.
 
+* [Upgrading from v3 to v4] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Upgrading-from-v3-to-v4)
 * [Routing Basics] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Routing-Basics)
 * [Configuring MvcSiteMapProvider](https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider)
 * [Defining Sitemap Nodes in XML](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML)
