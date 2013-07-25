@@ -20,9 +20,6 @@ MvcSiteMapProvider.DI.Composer.Compose();
 
 Note that this code is automatically executed if using .NET 4.0 or higher by the use of WebActivator, so in most cases you will not need to call it manually. 
 
-### Updating sitemap XML
-As with any major version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0```.
-
 ### Updating configuration
 MvcSiteMapProvider v3 was based on the ASP.NET provider model. In v4, we have removed that dependency. This brings some changes to configuration.
 
@@ -73,6 +70,11 @@ The above configuration will ***not*** be picked up by MvcSiteMapProvider v4. In
 ```
 
 Many of these settings map to their v3 counterpart and their values can be copied in. All type overrides that were available, for example for specifying which ```aclModule``` to use, have been moved towards a dependency injection strategy. If you need to override any of these types (or others, more overrides are available in v4), refer to the [dependency injection documentation](https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider#using-an-external-di-container).
+
+### Updating sitemap XML
+As with any major version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0```.
+
+You must also remove the enableLocalization attribute from the mvcSiteMap element (if it exists) and migrate the value to the web.config appSettings configuration value `MvcSiteMapProvider_EnableLocalization` as shown above.
 
 ### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
 
