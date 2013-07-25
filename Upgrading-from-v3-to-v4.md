@@ -10,7 +10,7 @@ Upgrading from v3 to v4 consists of installing the correct packages for your ASP
 * For MVC 3, install ```MvcSiteMapProvider.MVC3``` and uninstall ```MvcSiteMapProvider```
 * For MVC 4, install ```MvcSiteMapProvider.MVC4``` and uninstall ```MvcSiteMapProvider``` -or- upgrade ```MvcSiteMapProvider```, which will pull in all required dependencies.
 
-The ```MvcSiteMapProvider.Web``` update will add views and all required runtime dependencies to your project.
+The ```MvcSiteMapProvider.Web``` update will add views and all required runtime dependencies to your project. This package is a dependency of each of the above options and generally will not need to be installed explicitly.
 
 In .NET versions prior to .NET 4.0, one line of code should be added to the ```Application_Start()``` event of ```Global.asax```:
 
@@ -21,17 +21,17 @@ MvcSiteMapProvider.DI.Composer.Compose();
 Note that this code is automatically executed if using .NET 4.0 or higher by the use of WebActivator, so in most cases you will not need to call it manually. 
 
 ### Updating sitemap XML
-As with any mayor version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0```.
+As with any mayor version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0```.
 
 ### Updating configuration
 MvcSiteMapProvider v3 was based on the ASP.NET provider model. In v4, we have removed that dependency. This brings some changes to configuration.
 
-Depending on how you load the new version of MvcSiteMapProvider the configuration may be different. However since this is an upgrade the default approach will be used. Refer to (the configuration reference page)[https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider#using-the-internal-di-container] for detailed information about configuring MvcSiteMapProvider.
+Depending on how you load the new version of MvcSiteMapProvider the configuration may be different. However since this is an upgrade the default internal DI container will be used. Refer to [the configuration reference page](https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider#using-the-internal-di-container) for detailed information about configuring MvcSiteMapProvider using an external DI container.
 
 In short, the following configuration from v3 should be removed from your ```Web.config``` file:
 
 ```xml
-<siteMap enabled="false">
+<siteMap>
   <providers>
     <add name="MvcSiteMapProvider" type="MvcSiteMapProvider.DefaultSiteMapProvider, MvcSiteMapProvider" 
          siteMapFile="~/Mvc.Sitemap"
@@ -54,7 +54,7 @@ In short, the following configuration from v3 should be removed from your ```Web
 </siteMap>
 ```
 
-The above configuration will ***not*** be picked up by MvcSiteMapProvider v4. Instead, the following should be provided:
+The above configuration will ***not*** be picked up by MvcSiteMapProvider v4. Instead, the following configuration settings can be provided in the web.config file (all settings are *optional* and default to what is shown here if not provided):
 
 ```xml
 <appSettings>
@@ -72,15 +72,72 @@ The above configuration will ***not*** be picked up by MvcSiteMapProvider v4. In
 </appSettings>
 ```
 
-Many of these settings map to their v3 counterpart and their values can be copied in. All type overrides that were available, for example for specifying which ```aclModule``` to use, have been moved towards a dependency injection strategy. If you need to override any of these types (or others, more overrides are available in v4), refer the (dependency injection documentation)[https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider#using-an-external-di-container].
+Many of these settings map to their v3 counterpart and their values can be copied in. All type overrides that were available, for example for specifying which ```aclModule``` to use, have been moved towards a dependency injection strategy. If you need to override any of these types (or others, more overrides are available in v4), refer to the [dependency injection documentation](https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider#using-an-external-di-container).
 
-### Updating dynamic node providers
-The interface for dynamic node providers has changed from v3 to v4. The ```DynamicNodeProviderBase``` class which could be inherited by v3 dynamic node providers has been changed. From now on, dynamic node providers should implement the ```IDynamicNodeProvider``` interface instead.
+### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
 
-Upgrading is easy:
-* Change the class to implement ```IDynamicNodeProvider``` instead of inheriting ```DynamicNodeProviderBase```.
-* The signature of the ```GetDynamicNodeCollection``` method has not been changed, no changes on your end will be needed.
-* The ```GetCacheDescription``` method is no longer being called and must be removed.
-* A new method, ```AppliesTo```, must be implemented. It should return true/false based on whether the dynamic node provider can be used within a given sitemap. This method can always return true if you are only using one sitemap file.
+While in v3 only the dynamic node provider had a base class, now each of these providers has a base class. Technically the interface is all that is needed, but the base classes provide a shortcut so there is less for you to implement. It is recommended to always use the base class except for advanced scenarios.
 
-No further code changes should be required to dynamic node providers.
+The following table shows the typical upgrade paths from v3 to v4:
+
+Provider | Version 3 Use | Version 4 Use
+-------- | ------------- | -------------
+Dynamic Node Provider | MvcSiteMapProvider.Extensibility.DynamicNodeProviderBase | MvcSiteMapProvider.DynamicNodeProviderBase
+Visibility Provider | MvcSiteMapProvider.Extensibility.ISiteMapNodeVisibilityProvider | MvcSiteMapProvider.SiteMapNodeVisibilityProviderBase
+URL Resolver | MvcSiteMapNode.Extensibility.ISiteMapNodeUrlResolver | MvcSiteMapProvider.Web.UrlResolver.SiteMapNodeUrlResolverBase
+
+#### Dynamic Node Provider
+
+In addition to the namespace change of the base class, the interface has also changed. 
+
+The `GetDynamicNodeCollection()` method now has a parameter that the template node is passed through, so you can easily read and use the values from this node if needed:
+
+```csharp
+// v3
+IEnumerable<DynamicNode> GetDynamicNodeCollection();
+
+// v4
+IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node);
+```
+
+The `GetCacheDescription()` method no longer exists because there is now a single cache that controls the timeout for the entire sitemap, so any implementation should be removed.
+
+If you need to update the sitemap with dynamic data, it is recommended to call the `SiteMaps.ReleaseSiteMap()` method immediately after the data has been updated in the database. This will force the sitemap to be rebuilt and cached with the new data on the next user request.
+
+#### Visibility Provider
+
+In addition to the new base class, the interface has also changed.
+
+The `IsVisible()` method no longer has a `context` parameter, and the type being passed is now `MvcSiteMapProvider.ISiteMapNode` rather than `System.Web.SiteMapNode`:
+
+```csharp
+// v3
+bool IsVisible(SiteMapNode node, HttpContext context, IDictionary<string, object> sourceMetadata);
+
+// v4
+bool IsVisible(ISiteMapNode node, IDictionary<string, object> sourceMetadata);
+```
+
+#### URL Resolver
+
+In addition to the new base class, the interface has also changed.
+
+The `ResolveUrl()` method node parameter type is now `MvcSiteMapProvider.ISiteMapNode` rather than `MvcSiteMapProvider.MvcSiteMapNode` and its name changed to `node`:
+
+```csharp
+// v3
+string ResolveUrl(MvcSiteMapNode mvcSiteMapNode, string area, string controller, string action, IDictionary<string, object> routeValues);
+
+// v4
+string ResolveUrl(ISiteMapNode node, string area, string controller, string action, IDictionary<string, object> routeValues);
+```
+
+#### A Note on the AppliesTo() Method
+
+This method exists on each of the above interfaces and each of the base classes provides a default implementation that will mimic the v3 behavior. In general, you will **not** need to deal with it unless you are using strongly named classes or implementing the interfaces directly.
+
+v3 used .NET Reflection to load the providers into memory on demand, and in each node had a new instance created, used, and then garbage collected. In v4, we take a different approach - there is now a single instance of each provider that is kept in memory regardless of how many nodes are instantiated that services all of the nodes that call it by its name. 
+
+A string match on the name is used to determine which provider instance should be used to service a given node using the Strategy Pattern. The AppliesTo() method contains the logic to match the requested provider, and returns true if the provider is a match. To understand its usage, see this Stack Overflow question: http://stackoverflow.com/questions/1499442/best-way-to-use-structuremap-to-implement-strategy-pattern.
+
+For backward compatibility with v3, we have provided the base classes mentioned above that default to matching the short assembly qualified name to the value in the .sitemap file, which is the same string that is used by .NET Reflection to load the type.
