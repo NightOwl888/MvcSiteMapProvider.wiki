@@ -21,7 +21,7 @@ MvcSiteMapProvider.DI.Composer.Compose();
 Note that this code is automatically executed if using .NET 4.0 or higher by the use of WebActivator, so in most cases you will not need to call it manually. 
 
 ### Updating sitemap XML
-As with any mayor version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0```.
+As with any major version upgrade we have had earlier, the XML schema for your sitemap file should updated. For this upgrade it should be changed from ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-3.0``` to ```http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0```.
 
 ### Updating configuration
 MvcSiteMapProvider v3 was based on the ASP.NET provider model. In v4, we have removed that dependency. This brings some changes to configuration.
