@@ -6,9 +6,10 @@ The first part of the upgrade from v3 to v4 will be updating the NuGet package. 
 * ```MvcSiteMapProvider.MVC<version>.Core``` containing the library itself
 
 Upgrading from v3 to v4 consists of installing the correct packages for your ASP.NET MVC version:
-* For MVC 2, install ```MvcSiteMapProvider.MVC2``` and uninstall ```MvcSiteMapProvider```
-* For MVC 3, install ```MvcSiteMapProvider.MVC3``` and uninstall ```MvcSiteMapProvider```
-* For MVC 4, install ```MvcSiteMapProvider.MVC4``` and uninstall ```MvcSiteMapProvider``` -or- upgrade ```MvcSiteMapProvider```, which will pull in all required dependencies.
+* For MVC 2, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC2```
+* For MVC 3, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC3```
+* For MVC 4, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC4```
+* Note that for MVC 4 we have made it possible to upgrade ```MvcSiteMapProvider``` instead, which will pull in all required dependencies. Do know that this is not the recommended scenario and it is preferred to install ```MvcSiteMapProvider.MVC4``` instead.
 
 The ```MvcSiteMapProvider.Web``` update will add views and all required runtime dependencies to your project. This package is a dependency of each of the above options and generally will not need to be installed explicitly.
 
@@ -77,7 +78,6 @@ As with any major version upgrade we have had earlier, the XML schema for your s
 You must also remove the `enableLocalization` attribute from the `mvcSiteMap` element (if it exists) and migrate the value to the web.config appSettings configuration value `MvcSiteMapProvider_EnableLocalization` as shown above.
 
 ### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
-
 While in v3 only the dynamic node provider had a base class, now each of these providers has a base class. Technically the interface is all that is needed, but the base classes provide a shortcut so there is less for you to implement. It is recommended to always use the base class except for advanced scenarios.
 
 The following table shows the typical upgrade paths from v3 to v4:
@@ -89,7 +89,6 @@ Visibility Provider | MvcSiteMapProvider.Extensibility.ISiteMapNodeVisibilityPro
 URL Resolver | MvcSiteMapNode.Extensibility.ISiteMapNodeUrlResolver | MvcSiteMapProvider.Web.UrlResolver.SiteMapNodeUrlResolverBase
 
 #### Dynamic Node Provider
-
 In addition to the namespace change of the base class, the interface has also changed. 
 
 The `GetDynamicNodeCollection()` method now has a parameter that the template node is passed through, so you can easily read and use the values from this node if needed:
@@ -107,7 +106,6 @@ The `GetCacheDescription()` method no longer exists because there is now a singl
 If you need to update the sitemap with dynamic data, it is recommended to call the `SiteMaps.ReleaseSiteMap()` method immediately after the data has been updated in the database. This will force the sitemap to be rebuilt and cached with the new data on the next user request.
 
 #### Visibility Provider
-
 In addition to the new base class, the interface has also changed.
 
 The `IsVisible()` method no longer has a `context` parameter, and the type being passed is now `MvcSiteMapProvider.ISiteMapNode` rather than `System.Web.SiteMapNode`:
@@ -121,7 +119,6 @@ bool IsVisible(ISiteMapNode node, IDictionary<string, object> sourceMetadata);
 ```
 
 #### URL Resolver
-
 In addition to the new base class, the interface has also changed.
 
 The `ResolveUrl()` method node parameter type is now `MvcSiteMapProvider.ISiteMapNode` rather than `MvcSiteMapProvider.MvcSiteMapNode` and its name changed to `node`:
@@ -135,7 +132,6 @@ string ResolveUrl(ISiteMapNode node, string area, string controller, string acti
 ```
 
 #### A Note on the AppliesTo() Method
-
 This method exists on each of the above interfaces and each of the base classes provides a default implementation that will mimic the v3 behavior. In general, you will **not** need to deal with it unless you are using strongly named classes or implementing the interfaces directly.
 
 v3 used .NET Reflection to load the providers into memory on demand, and in each node had a new instance created, used, and then garbage collected. In v4, we take a different approach - there is now a single instance of each provider that is kept in memory regardless of how many nodes are instantiated that services all of the nodes that call it by its name. 
