@@ -142,7 +142,7 @@ string ResolveUrl(ISiteMapNode node, string area, string controller, string acti
 ```
 
 #### A Note on the AppliesTo() Method
-This method exists on each of the above interfaces and each of the base classes provides a default implementation that will mimic the v3 behavior. In general, you will **not** need to deal with it unless you are using strongly named classes or implementing the interfaces directly.
+This method exists on each of the above interfaces and each of the base classes provides a default implementation that will mimic the v3 behavior. In general, you will **not** need to deal with it unless you are using strongly named assemblies or implementing the interfaces directly.
 
 v3 used .NET Reflection to load the providers into memory on demand, and in each node had a new instance created, used, and then garbage collected. In v4, we take a different approach - there is now a single instance of each provider that is kept in memory regardless of how many nodes are instantiated that services all of the nodes that call it by its name. 
 
