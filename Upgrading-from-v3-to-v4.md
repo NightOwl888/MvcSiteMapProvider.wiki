@@ -79,6 +79,14 @@ As with any major version upgrade we have had earlier, the XML schema for your s
 
 You must also remove the `enableLocalization` attribute from the `mvcSiteMap` element (if it exists) and migrate the value to the web.config appSettings configuration value `MvcSiteMapProvider_EnableLocalization` as shown above.
 
+### Updating System.Web.SiteMap Code References
+
+If you have references in your code to Microsoft's `SiteMap` static methods, you will need to update them to the MvcSiteMapProvider equivalent.
+
+In general, any reference to `System.Web.SiteMap.Provider` will need to be updated to `MvcSiteMapProvider.SiteMaps.Current`.
+
+If you are using named providers and therefore have more than one sitemap in your project, you will need to use an external DI container and follow the directions to use [more than one sitemap in a single application] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Sitemaps-in-One-Application).
+
 ### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
 While in v3 only the dynamic node provider had a base class, now each of these providers has a base class. Technically the interface is all that is needed, but the base classes provide a shortcut so there is less for you to implement. It is recommended to always use the base class except for advanced scenarios.
 
