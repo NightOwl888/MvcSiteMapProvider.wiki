@@ -12,7 +12,12 @@ In order to make use of *FilteredSiteMapNodeVisibilityProvider*, the following s
 	<add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value="MvcSiteMapProvider.FilteredSiteMapNodeVisibilityProvider, MvcSiteMapProvider"/>
 </appSettings>
 ```
-If using an external DI container, your project assembly will automatically be scanned for visibility provider implementations.
+If using an external DI container, you need to set the `defaultProviderName` constructor argument of SiteMapNodeVisibilityProviderStrategy in your MvcSiteMapProvider module (the name of the module varies depending on the DI container). This is how that would look with Ninject:
+
+```csharp
+this.Kernel.Bind<ISiteMapNodeVisibilityProviderStrategy>().To<SiteMapNodeVisibilityProviderStrategy>()
+    .WithConstructorArgument("defaultProviderName", "MvcSiteMapProvider.FilteredSiteMapNodeVisibilityProvider, MvcSiteMapProvider");
+```
 <br>
 2 - For every node, specify the visibility attribute. Here's an example in XML:
 ```xml
