@@ -28,6 +28,7 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value=""/>
     <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="false"/>
     <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
+    <add key="MvcSiteMapProvider_EnableSitemapsXml" value="true"/>
 </appSettings>
 ```
 
@@ -102,6 +103,12 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>No</td>
 <td>true</td>
 <td>Enables localization of sitemap nodes. This pertains to the Title, Description, ImageUrl, and any custom attributes.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_EnableSitemapsXml</td>
+<td>No</td>
+<td>true</td>
+<td>Registers the route "/sitemap.xml" for the XmlSiteMapController, effectively enabling it.</td>
 </tr>
 </tbody>
 </table>
