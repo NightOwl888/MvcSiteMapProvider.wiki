@@ -87,6 +87,23 @@ In general, any reference to `System.Web.SiteMap.Provider` will need to be updat
 
 If you are using named providers and therefore have more than one sitemap in your project, you will need to use an external DI container and follow the directions to use [more than one sitemap in a single application] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Sitemaps-in-One-Application).
 
+### Updating Sitemaps End Point (/sitemap.xml) Code
+
+If you have placed the line to register the /sitemap.xml endpoint in your Global.asax or other part of your initialization, you should remove it as it is now enabled by default.
+
+```csharp
+// Remove this line
+XmlSiteMapController.RegisterRoutes(RouteTable.Routes);
+```
+
+> **Note:** If you installed one of the DI packages, this line will be put into the file /App_Start/MvcSiteMapProviderConfig.cs. You should not remove the line from that file.
+
+If you do not want the /sitemap.xml endpoint registered in your application, it can be disabled in the web.config appSettings section:
+
+```xml
+<add key="MvcSiteMapProvider_EnableSitemapsXml" value="false"/>
+```
+
 ### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
 While in v3 only the dynamic node provider had a base class, now each of these providers has a base class. Technically the interface is all that is needed, but the base classes provide a shortcut so there is less for you to implement. It is recommended to always use the base class except for advanced scenarios.
 
