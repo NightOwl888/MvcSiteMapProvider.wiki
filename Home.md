@@ -19,6 +19,9 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 
 [Version 3.x Documentation] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Version-3.x-Documentation)
 
+
+Want to contribute? See our [Contributing to MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Contributing-to-MvcSiteMapProvider) guide.
+
 ## Unofficial Documentation and Resources
 
 Other places around the web have some documentation that is helpful for getting started and finding answers that are not found here.
