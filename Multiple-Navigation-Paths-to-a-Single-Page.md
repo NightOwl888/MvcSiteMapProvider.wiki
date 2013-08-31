@@ -26,14 +26,14 @@ Yes and no. It is bad if you only put the content on different URLs and do nothi
             xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
             xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
 
-  <mvcSiteMapNode title="Home" controller="Home" action="Index">
-    <mvcSiteMapNode title="Red Things" controller="categories" action="Index" id="red-things" preservedRouteParameters="id">
-		<mvcSiteMapNode title="Red Beans" controller="products" action="Index" id="red-beans-67" category="red-things" preservedRouteParameters="id,category" key="red-beans" />
-	</mvcSiteMapNode>
-	<mvcSiteMapNode title="Beans" controller="categories" action="Index" id="beans" preservedRouteParameters="id">
-		<mvcSiteMapNode title="Red Beans" controller="products" action="Index" id="red-beans-67" category="beans" preservedRouteParameters="id,category" canonicalKey="red-beans" />
-	</mvcSiteMapNode>
-  </mvcSiteMapNode> 
+	<mvcSiteMapNode title="Home" controller="Home" action="Index">
+		<mvcSiteMapNode title="Red Things" controller="categories" action="Index" id="red-things">
+			<mvcSiteMapNode title="Red Beans" controller="products" action="Index" id="red-beans-67" category="red-things" key="red-beans" />
+		</mvcSiteMapNode>
+		<mvcSiteMapNode title="Beans" controller="categories" action="Index" id="beans">
+			<mvcSiteMapNode title="Red Beans" controller="products" action="Index" id="red-beans-67" category="beans" canonicalKey="red-beans" />
+		</mvcSiteMapNode>
+	</mvcSiteMapNode> 
 </mvcSiteMap>
 ```
 
