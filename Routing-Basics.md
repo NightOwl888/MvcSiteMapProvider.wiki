@@ -34,6 +34,8 @@ Here is what the XML configuration would typically look like:
 
 The default behavior automatically inherits the controller (Product in this case) from its parent. Also, the _id_ parameter is ignored by default so you will have to provide a SiteMapPreserveRouteDataAttribute, a preservedRouteParameters attribute, or programmatically add the parameter for it to be considered as part of the node match.
 
+> **Note:** SiteMapPreserveRouteDataAttribute and preservedRouteParameters are generally only useful for making the SiteMapPath (breadcrumb trail) HTML helper work alongside navigation that is based on a list or table of database records. However, if you want the items to appear in the Menu or SiteMap HTML helpers or appear in the ```/sitemaps.xml``` endpoint (the sitemaps XML for search engines), you should use a dynamic node provider to add a node for every record as shown in [Programmatically Adding the Route Parameter] (https://github.com/maartenba/MvcSiteMapProvider/wiki/_preview#programmatically-adding-the-route-parameter).
+
 ### SiteMapPreserveRouteDataAttribute
 
 One option is to add the SiteMapPreserveRouteDataAttribute to the action method of the controller:
