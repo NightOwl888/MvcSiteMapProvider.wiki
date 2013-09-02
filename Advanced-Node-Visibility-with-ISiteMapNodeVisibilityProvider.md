@@ -33,6 +33,18 @@ The visibility attribute can contain a comma-separated list of controls in which
 
 Note that an implicit * (The node is visible in any control) is added at the end of the list.
 
+Here is a list of the types that can be specified in the FilteredSiteMapNodeVisibilityProvider.
+
+| Type | What it Affects |
+| ---- | --------------- |
+| CanonicalHelper | The Canonical HTML Helper |
+| MenuHelper | The Menu HTML Helper |
+| MetaRobotsHelper | The Meta Robots HTML Helper |
+| SiteMapHelper | The SiteMap HTML Helper |
+| SiteMapPathHelper | The SiteMapPath HTML Helper |
+| SiteMapTitleHelper | The Title HTML Helper |
+| XmlSiteMapResult | The sitemaps XML output of the /sitemap.xml endpoint |
+
 ## Creating a Custom SiteMapNodeVisibilityProvider
 In order to create a custom SiteMapNodeVisibilityProvider, to following steps should be taken:
 
