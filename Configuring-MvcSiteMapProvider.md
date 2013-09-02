@@ -29,6 +29,7 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="false"/>
     <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
     <add key="MvcSiteMapProvider_EnableSitemapsXml" value="true"/>
+    <add key="MvcSiteMapProvider_EnableResolvedUrlCaching" value="true"/>
 </appSettings>
 ```
 
@@ -110,10 +111,16 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>true</td>
 <td>Registers the route "/sitemap.xml" for the XmlSiteMapController, effectively enabling it.</td>
 </tr>
+<tr>
+<td>MvcSiteMapProvider_EnableResolvedUrlCaching</td>
+<td>No</td>
+<td>true</td>
+<td>Enables shared caching of the URLs so they are not resolved on every request. If enabled, this setting can be overridden in the node configuration by setting the cacheResolvedUrl attribute/property to false (default is true). Disabling URL resolution caching is required in order for per-request changes to the `RouteValues` dictionary to affect the URL (except when using PreservedRouteParameters).</td>
+</tr>
 </tbody>
 </table>
 
-**Note:** Early beta versions of MvcSiteMapProvider 4.0.0 had the ability to register EnableLocalization and SecurityTrimmingEnabled settings inside the Mvc.sitemap file. These settings were moved to appSettings and are no longer supported in Mvc.sitemap.
+> **Note:** Early beta versions of MvcSiteMapProvider 4.0.0 had the ability to register EnableLocalization and SecurityTrimmingEnabled settings inside the Mvc.sitemap file. These settings were moved to appSettings and are no longer supported in Mvc.sitemap.
 
 ### Using an External DI Container
 
@@ -226,7 +233,7 @@ namespace DI.StructureMap.Registries
             this.For<System.Runtime.Caching.ObjectCache>()
                 .Use(s => System.Runtime.Caching.MemoryCache.Default);
 
-            this.For<ICacheProvider<ISiteMap>>().Use<RuntimeCacheProvider<ISiteMap>>();
+            this.For(typeof(ICacheProvider<>)).Use(typeof(RuntimeCacheProvider<>));
 
             var cacheDependency =
                 this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
@@ -374,7 +381,7 @@ It is important to understand that this isn't set in stone - you can freely add 
             this.For<System.Runtime.Caching.ObjectCache>()
                 .Use(s => System.Runtime.Caching.MemoryCache.Default);
 
-            this.For<ICacheProvider<ISiteMap>>().Use<RuntimeCacheProvider<ISiteMap>>();
+            this.For(typeof(ICacheProvider<>)).Use(typeof(RuntimeCacheProvider<>));
 
             var cacheDependency =
                 this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
