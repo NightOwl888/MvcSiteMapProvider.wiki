@@ -48,13 +48,51 @@ public class StoreDetailsDynamicNodeProvider
 
 ### Caching
 
-When providing dynamic sitemap nodes to the MvcSiteMapProvider, chances are that the hierarchy of nodes will become stale, for example when adding products in an e-commerce website. You can fix this by manually invalidating the cache when the data is updated:<br/>
+When providing dynamic sitemap nodes to the MvcSiteMapProvider, chances are that the hierarchy of nodes will become stale, for example when adding products in an e-commerce website. You can fix this by adding a SiteMapCacheReleaseAttribute to the action methods that change the data.
+
+```csharp
+[HttpPost]
+[SiteMapCacheRelease]
+public ActionResult Edit(int id, Product product)
+{
+    try
+    {
+        var db = new CRUDExample();
+        var model = (from p in db.Product
+                     where p.Id == id
+                     select p).FirstOrDefault();
+        if (model != null)
+        {
+            model.Name = product.Name;
+            db.SaveChanges();
+        }
+        return RedirectToAction("Index");
+    }
+    catch
+    {
+        return View();
+    }
+}
+```
+You can also pass in the SiteMapCacheKey as a parameter to clear a specific sitemap if your administration pages are using a different one than the one you need to target. You can think of the SiteMapCacheKey as the name of a specific sitemap instance.
+
+```csharp
+[HttpPost]
+[SiteMapCacheRelease(SiteMapCacheKey="MyOtherSiteMap")]
+public ActionResult Edit(int id, Product product)
+{
+   // Implementation omitted...
+}
+```
+
+Alternatively, you may call SiteMaps.ReleaseSiteMap() from within your controller action. It also has an overload that accepts a SiteMapCacheKey.
 
 ```csharp
 SiteMaps.ReleaseSiteMap();
+SiteMaps.ReleaseSiteMap("MyOtherSiteMap");
 ```
 
-This will force the next client request to immediately build a new sitemap based on the changed data.
+Both of the above methods will force the next client request to immediately build a new sitemap based on the changed data rather than waiting for the cache to time out.
 
 ### Scenario: creating nested nodes
 
