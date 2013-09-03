@@ -56,6 +56,6 @@ var builder = this.For<ISiteMapBuilder>().Use<CompositeSiteMapBuilder>()
 
 Except for the node that represents the root node, you must include the ParentKey for every node. This ParentKey must match the Key property of the node you want to use as a parent node. In most cases, you should specify Key as well as ParentKey explicitly on each MvcSiteMapNodeAttribute.
 
-Only 1 node can be defined without a ParentKey in your configuration and that node automatically is considered to be the root node. Most of that time the root node will need to be configured in XML.
+Only 1 node can be defined without a ParentKey in your configuration and that node automatically is considered to be the root node. Most of that time the root node will need to be configured in your Mvc.sitemap file.
 
-However, if you want to eliminate the XML configuration entirely, it is possible to remove the XmlSiteMapBuilder from your configuration (external DI only). See [#197](https://github.com/maartenba/MvcSiteMapProvider/issues/197#issuecomment-22053980) for details and a working demo.
+However, if you want to eliminate the Mvc.sitemap XML configuration entirely, it is possible to remove the XmlSiteMapBuilder from your configuration (external DI only). See [#197](https://github.com/maartenba/MvcSiteMapProvider/issues/197#issuecomment-22053980) for details and a [working demo](https://github.com/NightOwl888/MvcSiteMapProvider_197/archive/master.zip).
