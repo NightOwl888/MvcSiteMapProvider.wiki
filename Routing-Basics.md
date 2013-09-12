@@ -32,16 +32,22 @@ Here is what the XML configuration would typically look like:
 </mvcSiteMapNode>
 ```
 
-The default behavior automatically inherits the controller (Product in this case) from its parent. Also, the _id_ parameter is ignored by default so you will have to provide a SiteMapPreserveRouteDataAttribute, a preservedRouteParameters attribute, or programmatically add the parameter for it to be considered as part of the node match.
+The default behavior automatically inherits the controller (Product in this case) from its parent. Also, the _id_ parameter is ignored by default so you will have to programmatically add the parameter or use a preservedRouteParameters attribute for it to be considered as part of the node match.
 
-> **Note:** SiteMapPreserveRouteDataAttribute and preservedRouteParameters are generally only useful for making the SiteMapPath (breadcrumb trail) HTML helper work alongside navigation that is based on a list or table of database records. However, if you want the items to appear in the Menu or SiteMap HTML helpers or appear in the ```/sitemaps.xml``` endpoint (the sitemaps XML for search engines), you should use a dynamic node provider to add a node for every record as shown in [Programmatically Adding the Route Parameter] (https://github.com/maartenba/MvcSiteMapProvider/wiki/_preview#programmatically-adding-the-route-parameter).
+> **Note:** PreservedRouteParameters are generally only useful for making the SiteMapPath (breadcrumb trail) HTML helper work alongside navigation that is based on a list or table of database records. However, if you want the items to appear in the Menu or SiteMap HTML helpers or appear in the ```/sitemaps.xml``` endpoint (the sitemaps XML for search engines), you should use a dynamic node provider to add a node for every record as shown in [Programmatically Adding the Route Parameter] (https://github.com/maartenba/MvcSiteMapProvider/wiki/_preview#programmatically-adding-the-route-parameter).
 
-### SiteMapPreserveRouteDataAttribute
+### preservedRouteParameters Attribute
 
-One option is to add the SiteMapPreserveRouteDataAttribute to the action method of the controller:
+You can use the preservedRouteParameters attribute to preserve the parameter right in the XML configuration:
+
+```xml
+<mvcSiteMapNode title="Products" controller="Product" action="Index">
+    <mvcSiteMapNode title="The Product" action="Details" preservedRouteParameters="id" />
+</mvcSiteMapNode>
+```
+And your action method would look something like this:
 
 ```csharp
-    [SiteMapPreserveRouteData]
     public ActionResult Details(int id)
     {
         var product = GetProduct(id);
@@ -49,10 +55,14 @@ One option is to add the SiteMapPreserveRouteDataAttribute to the action method 
         return View(product);
     }
 ```
+The preservedRouteParameters will force every "id" that is passed in from the URL to match the node titled "The Product".
 
-This will ensure the _id_ parameter is copied and "preserved" from the current request and subsequently used as part of the node match. This will ensure that the sitemap path for ProductID 1 will be different from ProductID 2.
+The SiteMapPath would look like this:
 
-> **Note:** SiteMapPreserveRouteDataAttribute cannot be used in conjunction with IDynamicNodeProvider.
+URL | Sitemap Path
+--- | ------------
+`Product/Details/1` | `Home > Products > The Product`
+`Product/Details/2` | `Home > Products > The Product`
 
 ### SiteMapNodeTitleAttribute
 
@@ -60,7 +70,6 @@ Typically, you will also want to set the title to the same as the product. This 
 
 ```csharp
     [SiteMapTitle("Title")]
-    [SiteMapPreserveRouteData]
     public ActionResult Details(int id)
     {
         var product = GetProduct(id);
@@ -84,7 +93,6 @@ The SiteMapNodeTitleAttribute also supports targeting the parent node. Consider 
 ```csharp
     [SiteMapTitle("Title")]
     [SiteMapTitle("Genre.Name", Target = AttributeTarget.ParentNode)]
-    [SiteMapPreserveRouteData]
     public ActionResult Details(int id)
     {
         var album = storeDB.Albums
@@ -101,34 +109,6 @@ URL | Sitemap Path
 `Product/Details/1` | `Home > Genre A > Product 1`
 `Product/Details/2` | `Home > Genre B > Product 2`
 
-### preservedRouteParameters Attribute
-
-Alternatively, you can use the preservedRouteParameters attribute to preserve the parameter right in the XML configuration:
-
-```xml
-<mvcSiteMapNode title="Products" controller="Product" action="Index">
-    <mvcSiteMapNode title="Product 1" action="Details" id="1" preservedRouteParameters="id" />
-    <mvcSiteMapNode title="Product 2" action="Details" id="2" preservedRouteParameters="id" />
-</mvcSiteMapNode>
-```
-
-In this case, you would not use the attributes on your action method:
-
-```csharp
-    public ActionResult Details(int id)
-    {
-        var product = GetProduct(id);
-
-        return View(product);
-    }
-```
-
-The result is the same as above:
-
-URL | Sitemap Path
---- | ------------
-`Product/Details/1` | `Home > Products > Product 1`
-`Product/Details/2` | `Home > Products > Product 2`
 
 ### Programmatically Adding the Route Parameter
 
@@ -161,12 +141,14 @@ Then add your new provider to the XML configuration:
 </mvcSiteMapNode>
 ```
 
-The result is the same, but we will have nodes added automatically as they are added to the database (after the MvcSiteMapProvider's cache expires).
+The result looks the same, but we will have nodes added automatically as they are added to the database (after the MvcSiteMapProvider's cache expires). This means that in this example, there will actually be 2 separate nodes instead of one.
 
 URL | Sitemap Path
 --- | ------------
 `Product/Details/1` | `Home > Products > Product 1`
 `Product/Details/2` | `Home > Products > Product 2`
+
+For a more in-depth look at how the node matching process works, read [How to Make MvcSiteMapProvider Remember a User's Position](http://www.shiningtreasures.com/post/2013/09/02/how-to-make-mvcsitemapprovider-remember-a-user-position).
 
 ### Specifying a Route
 
