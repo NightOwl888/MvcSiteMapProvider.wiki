@@ -99,11 +99,11 @@ Navigate to the /Views/Shared/DisplayTemplates/ folder and you will see a list o
 
 To edit the menu, have a look at the MenuHelperModel.cshtml file. The default looks like this:
 
+```
 @model MvcSiteMapProvider.Web.Html.Models.MenuHelperModel
 @using System.Web.Mvc.Html
 @using MvcSiteMapProvider.Web.Html.Models
 
-```
 <ul id="menu">
     @foreach (var node in Model.Nodes) { 
         <li>@Html.DisplayFor(m => node) 
@@ -118,6 +118,10 @@ To edit the menu, have a look at the MenuHelperModel.cshtml file. The default lo
 It calls the SiteMapNodeModel in a loop. But we can easily copy the contents of SiteMapNodeModel into MySiteMapNode and then edit the code. Then we can just call our new template by editing MenuHelperModel as follows.
 
 ```
+@model MvcSiteMapProvider.Web.Html.Models.MenuHelperModel
+@using System.Web.Mvc.Html
+@using MvcSiteMapProvider.Web.Html.Models
+
 <ul id="menu">
     @foreach (var node in Model.Nodes) { 
         <li>@Html.DisplayFor(m => node) 
