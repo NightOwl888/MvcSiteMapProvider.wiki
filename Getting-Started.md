@@ -142,3 +142,24 @@ This feature is automatically enabled by default, just navigate to the path /sit
 ## More Information
 
 MvcSiteMapProvider does a lot more than we can describe on one page, and it can also be extended in many ways - you can even replace much of the default behavior with your own code. Read the [full documentation](https://github.com/maartenba/mvcsitemapprovider/wiki) on our wiki, or for a tutorial visit [MvcSiteMapProvider - A Test Drive](http://www.shiningtreasures.com/post/2013/08/07/MvcSiteMapProvider-40-a-test-drive).
+
+## Extra Configuration Steps for .NET 3.5
+
+For .NET 3.5, you need to manually add the code to launch MvcSiteMapProvider to your Application_Start() event of the /Global.asax file. There is only 1 line required.
+
+```csharp
+MvcSiteMapProvider.DI.Composer.Compose();
+```
+
+After adding that line, MvcSiteMapProvider will launch when you run the application, as it would for .NET 4.0 or higher.
+
+## Extra Configuration Steps for External DI Modules Packages
+
+There is a readme file that opens up automatically when you install one of these packages with the code to add to your composition root. In case you need to reference it again, you can view the readme files online at the following locations.
+
+- [Autofac](https://github.com/maartenba/MvcSiteMapProvider/tree/master/src/MvcSiteMapProvider/CodeAsConfiguration/Autofac/DI/Autofac)
+- [Ninject](https://github.com/maartenba/MvcSiteMapProvider/tree/master/src/MvcSiteMapProvider/CodeAsConfiguration/Ninject/DI/Ninject)
+- [SimpleInjector](https://github.com/maartenba/MvcSiteMapProvider/tree/master/src/MvcSiteMapProvider/CodeAsConfiguration/SimpleInjector/DI/SimpleInjector)
+- [StructureMap](https://github.com/maartenba/MvcSiteMapProvider/tree/master/src/MvcSiteMapProvider/CodeAsConfiguration/StructureMap/DI/StructureMap)
+- [Unity](https://github.com/maartenba/MvcSiteMapProvider/tree/master/src/MvcSiteMapProvider/CodeAsConfiguration/Unity/DI/Unity)
+- [Castle Windsor](https://github.com/maartenba/MvcSiteMapProvider/tree/master/src/MvcSiteMapProvider/CodeAsConfiguration/Windsor/DI/Windsor)
