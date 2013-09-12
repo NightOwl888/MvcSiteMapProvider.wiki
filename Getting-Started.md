@@ -84,7 +84,7 @@ Home  >  Contact Us
 
 ## Changing the Templates
 
-Don't like the HTML elements that are output from these controls? Change them!
+Don't like the HTML elements that are output from these HTML helpers? Change them!
 
 Navigate to the /Views/Shared/DisplayTemplates/ folder and you will see a list of templates that are used to build the HTML, as follows.
 
