@@ -1,6 +1,8 @@
 #### Congratulations, you have just installed MvcSiteMapProvider!
 
-The NuGet package has added the default configuration to your application, which runs automatically. However, you still need to add the HTML helpers to your views to see it work. Let's get started by adding the following 2 HTML helpers to your /Views/Shared/_Layout.cshtml or /Views/Shared/_Layout.aspx page.
+The NuGet package has added the default configuration to your application. Unless you are [using .NET 3.5](https://github.com/maartenba/MvcSiteMapProvider/wiki/Getting-Started#extra-configuration-steps-for-net-35) or have installed a [DI modules-only package](https://github.com/maartenba/MvcSiteMapProvider/wiki/Getting-Started#extra-configuration-steps-for-external-di-modules-packages), this configuration will start up automatically.
+
+However, you still need to add the HTML helpers to your views to see it work. Let's get started by adding the following 2 HTML helpers to your /Views/Shared/_Layout.cshtml or /Views/Shared/_Layout.aspx page.
 
 ```csharp
 @Html.MvcSiteMap().Menu()
