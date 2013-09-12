@@ -1,4 +1,4 @@
-Congratulations, you have just installed MvcSiteMapProvider!
+#### Congratulations, you have just installed MvcSiteMapProvider!
 
 The NuGet package has added the default configuration to your application, which runs automatically. However, you still need to add the HTML helpers to your views to see it work. Let's get started by adding the following 2 HTML helpers to your /Views/Shared/_Layout.cshtml or /Views/Shared/_Layout.aspx page.
 
@@ -128,6 +128,12 @@ It calls the SiteMapNodeModel in a loop. But we can easily copy the contents of 
     }
 </ul>
 ```
+
+## Automatic Sitemaps XML Generation
+
+In addition to giving you HTML helpers, MvcSiteMapProvider keeps track of each of your URLs so they can be submitted to search engines using the [standardized Sitemaps XML format](http://www.sitemaps.org/protocol.html). 
+
+This feature is automatically enabled by default, just navigate to the path /sitemap.xml in your browser to see the output from your configured nodes.
 
 ## More Information
 
