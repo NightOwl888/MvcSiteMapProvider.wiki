@@ -104,6 +104,14 @@ If you do not want the /sitemap.xml endpoint registered in your application, it 
 <add key="MvcSiteMapProvider_EnableSitemapsXml" value="false"/>
 ```
 
+### Updating SiteMapPreserveRouteDataAttribute
+
+SiteMapPreserveRouteDataAttribute has been deprecated because it relied on a bug (that has been fixed) in order to function. It is planned for removal from the project in version 5.
+
+The recommended migration path is to start using the PreservedRouteParameters property instead. You must specify each parameter that you want preserved on each node you want it preserved on. This is only useful in cases where you want to use the SiteMapPath HTML helper to work alongside navigation that is driven from a database and there is no value in adding them as nodes.
+
+However, if there is value in adding the records as nodes (such as if you want them to be indexed by search engines), you should use a Dynamic Node Provider to set the value instead as shown in [Routing Basics](https://github.com/maartenba/MvcSiteMapProvider/wiki/Routing-Basics).
+
 ### Updating Dynamic Node Providers, Visibility Providers, and URL Resolvers
 While in v3 only the dynamic node provider had a base class, now each of these providers has a base class. Technically the interface is all that is needed, but the base classes provide a shortcut so there is less for you to implement. It is recommended to always use the base class except for advanced scenarios.
 
