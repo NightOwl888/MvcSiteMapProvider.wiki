@@ -1,3 +1,5 @@
+**[Release Notes](https://github.com/maartenba/MvcSiteMapProvider/releases)**
+
 #### Congratulations, you have just installed MvcSiteMapProvider!
 
 The NuGet package has added the default configuration to your application. Unless you are [using .NET 3.5](https://github.com/maartenba/MvcSiteMapProvider/wiki/Getting-Started#extra-configuration-steps-for-net-35) or have installed a [DI modules-only package](https://github.com/maartenba/MvcSiteMapProvider/wiki/Getting-Started#extra-configuration-steps-for-external-di-modules-packages), this configuration will start up automatically.
