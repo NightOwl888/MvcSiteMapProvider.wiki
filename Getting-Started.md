@@ -77,7 +77,7 @@ Run your project again, and you will see that your menu now contains a Contact U
 Home  >  Contact Us
 ```
 
-### Don't like [XML configuration](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML)?
+#### Don't like [XML configuration](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML)?
 
 - [Define SiteMap nodes using .NET Attributes](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-.NET-attributes)
 - [Define SiteMap nodes using Dynamic Node Providers](http://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-IDynamicNodeProvider)
