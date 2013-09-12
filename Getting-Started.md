@@ -137,4 +137,4 @@ This feature is automatically enabled by default, just navigate to the path /sit
 
 ## More Information
 
-Read the [full documentation](https://github.com/maartenba/mvcsitemapprovider/wiki) on our wiki, or for a tutorial visit [MvcSiteMapProvider - A Test Drive](http://www.shiningtreasures.com/post/2013/08/07/MvcSiteMapProvider-40-a-test-drive).
+MvcSiteMapProvider does a lot more than we can describe on one page, and it can also be extended in many ways - you can even replace much of the default behavior with your own code. Read the [full documentation](https://github.com/maartenba/mvcsitemapprovider/wiki) on our wiki, or for a tutorial visit [MvcSiteMapProvider - A Test Drive](http://www.shiningtreasures.com/post/2013/08/07/MvcSiteMapProvider-40-a-test-drive).
