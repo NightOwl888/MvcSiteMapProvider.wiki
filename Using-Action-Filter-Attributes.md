@@ -36,18 +36,3 @@ public ViewResult Show(int blogId) {
    return View(blog); 
 }
 ```
-
-### SiteMapPreserveRouteData
-
-By default, only the _controller_, _action_, and (optionally) _area_ parameters are "known" by the MvcSiteMapProvider. Applying a *SiteMapPreserveRouteDataAttribute* to the action method will automatically copy any route values that are defined in the route to the sitemap node's RouteValues property. Only after parameters are copied from the current request are they considered when determining the current node.
-<br>
-
-```csharp
-[SiteMapPreserveRouteData] 
-public ViewResult Show(int blogId) { 
-   // ...
-}
-```
-In the example above, the blogId will be copied into the node's RouteValues property before determining whether the node matches the current request.
-
-> **Note:** SiteMapPreserveRouteDataAttribute cannot be used in conjunction with dynamic nodes.
