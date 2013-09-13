@@ -15,7 +15,7 @@ Note that we chose the number 35,000 as an average cap because we don't actually
 
 ### GZip Compression
 
-Whenever a client sends an HTTP request header with *Accept-encoding* set to a value of *gzip* or *deflate*, the *XmlSiteMapResult* class (which is also used internally in the *XmlSiteMapController*) will automatically compress the sitemap using GZip compression.
+Whenever a client sends an HTTP request header with *Accept-encoding* set to a value of *gzip* or *deflate*, the *XmlSiteMapResult* class (which is also used internally in the *XmlSiteMapController*) will automatically compress the sitemaps XML using GZip compression.
 
 ### Customizing the Sitemaps XML Result
 
