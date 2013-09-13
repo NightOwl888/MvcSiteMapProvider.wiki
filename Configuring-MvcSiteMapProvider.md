@@ -31,8 +31,8 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_EnableSitemapsXml" value="true"/>
     <add key="MvcSiteMapProvider_EnableResolvedUrlCaching" value="true"/>
     <add key="MvcSiteMapProvider_EnableSiteMapFile" value="true"/>
-    <add key="MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile" value="false"/>
-    <add key="MvcSiteMapProvider_EnableSiteMapFileNestedDynamicNodeRecursion" value="true"/>
+    <add key="MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile" value="true"/>
+    <add key="MvcSiteMapProvider_EnableSiteMapFileNestedDynamicNodeRecursion" value="false"/>
 </appSettings>
 ```
 
@@ -56,7 +56,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <tr>
 <td>MvcSiteMapProvider_ScanAssembliesForSiteMapNodes</td>
 <td>No</td>
-<td>(empty)</td>
+<td>false; NuGet packages enable this automatically</td>
 <td>Scan assemblies for sitemap nodes defined in code?</td>
 </tr>
 <tr>
@@ -130,7 +130,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile</td>
 <td>No</td>
 <td>true</td>
-<td>Include the root node from the .sitemap XML file?</td>
+<td>Include the root node from the .sitemap XML file? This option allows you to skip processing the root node in XML and configure it using either MvcSiteMapNodeAttribute or DynamicNodeProvider.</td>
 </tr>
 <tr>
 <td>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFileNestedDynamicNodeRecursion</td>
