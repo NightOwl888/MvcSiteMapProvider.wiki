@@ -275,22 +275,25 @@ namespace DI.StructureMap.Registries
             var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
                            .Ctor<string>("fileName").Is(absoluteFileName);
 
-            var reservedAttributeNameProvider = this.For<ISiteMapXmlReservedAttributeNameProvider>()
-                .Use<SiteMapXmlReservedAttributeNameProvider>()
+            this.For<ISiteMapXmlReservedAttributeNameProvider>().Use<SiteMapXmlReservedAttributeNameProvider>()
                 .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
                 
-            var builder = this.For<ISiteMapBuilder>().Use<CompositeSiteMapBuilder>()
-                .EnumerableOf<ISiteMapBuilder>().Contains(y =>
+            // Register the sitemap node providers
+            var siteMapNodeProvider = this.For<ISiteMapNodeProvider>().Use<CompositeSiteMapNodeProvider>()
+                .EnumerableOf<ISiteMapNodeProvider>().Contains(x =>
                 {
-                    y.Type<XmlSiteMapBuilder>()
-                        .Ctor<ISiteMapXmlReservedAttributeNameProvider>().Is(reservedAttributeNameProvider)
+                    x.Type<XmlSiteMapNodeProvider>()
+                        .Ctor<bool>("includeRootNode").Is(true)
+                        .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
                         .Ctor<IXmlSource>().Is(xmlSource);
-                    y.Type<ReflectionSiteMapBuilder>()
+                    x.Type<ReflectionSiteMapNodeProvider>()
                         .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
                         .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
-                    y.Type<VisitingSiteMapBuilder>();
                 });
 
+            // Register the sitemap builders
+            var builder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+                .Ctor<ISiteMapNodeProvider>().Is(siteMapNodeProvider);
 
             // Configure the builder sets
             this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
@@ -436,22 +439,25 @@ The VisitingSiteMapBuilder recursively iterates every site map node in the tree.
             var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
                            .Ctor<string>("fileName").Is(absoluteFileName);
 
-            var reservedAttributeNameProvider = this.For<ISiteMapXmlReservedAttributeNameProvider>()
-                .Use<SiteMapXmlReservedAttributeNameProvider>()
+            this.For<ISiteMapXmlReservedAttributeNameProvider>().Use<SiteMapXmlReservedAttributeNameProvider>()
                 .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
-                
-            var builder = this.For<ISiteMapBuilder>().Use<CompositeSiteMapBuilder>()
-                .EnumerableOf<ISiteMapBuilder>().Contains(y =>
+
+            // Register the sitemap node providers
+            var siteMapNodeProvider = this.For<ISiteMapNodeProvider>().Use<CompositeSiteMapNodeProvider>()
+                .EnumerableOf<ISiteMapNodeProvider>().Contains(x =>
                 {
-                    y.Type<XmlSiteMapBuilder>()
-                        .Ctor<ISiteMapXmlReservedAttributeNameProvider>().Is(reservedAttributeNameProvider)
+                    x.Type<XmlSiteMapNodeProvider>()
+                        .Ctor<bool>("includeRootNode").Is(true)
+                        .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
                         .Ctor<IXmlSource>().Is(xmlSource);
-                    y.Type<ReflectionSiteMapBuilder>()
+                    x.Type<ReflectionSiteMapNodeProvider>()
                         .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
                         .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
-                    y.Type<VisitingSiteMapBuilder>();
                 });
 
+            // Register the sitemap builders
+            var builder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+                .Ctor<ISiteMapNodeProvider>().Is(siteMapNodeProvider);
 
             // Configure the builder sets
             this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
@@ -465,9 +471,9 @@ The VisitingSiteMapBuilder recursively iterates every site map node in the tree.
                         .Ctor<ICacheDetails>().Is(cacheDetails);
                 });
 ```
-Ok, now none of this is new if you read this entire subject. However, what is interesting here is what we are putting into motion. The default setup uses a single ISiteMapBuilderSet instance to execute a sequence of ISiteMapBuilder instances. However, if you wanted to you could have as many builder sets as you want, each with their own caching policy.
+Ok, now none of this is new if you read this entire subject. However, what is interesting here is what we are putting into motion. The default setup uses a single ISiteMapBuilderSet instance to execute a ISiteMapBuilder, which in turn executes a sequence of ISiteMapNodeProvider instances. However, if you wanted to you could have as many builder sets as you want, each with their own caching policy.
 
-In addition, note that we abstracted all of the pieces of the process into interfaces that you can implement and replace, if needed. This means that the ISiteMapBuilder can get its data from other sources than XML, and the IXmlSource means you can get the XML from other locations than a file.
+In addition, note that we abstracted all of the pieces of the process into interfaces that you can implement and replace, if needed. This means that the ISiteMapNodeProvider can get its data from other sources than XML, and the IXmlSource means you can get the XML from other locations than a file.
 
 Once you get past the configuration syntax of DI, you can see that there are literally an infinite number of ways that MvcSiteMapProvider can be configured when using DI.
 
