@@ -30,6 +30,9 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
     <add key="MvcSiteMapProvider_EnableSitemapsXml" value="true"/>
     <add key="MvcSiteMapProvider_EnableResolvedUrlCaching" value="true"/>
+    <add key="MvcSiteMapProvider_EnableSiteMapFile" value="true"/>
+    <add key="MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile" value="false"/>
+    <add key="MvcSiteMapProvider_EnableSiteMapFileNestedDynamicNodeRecursion" value="true"/>
 </appSettings>
 ```
 
@@ -88,7 +91,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools that register their own areas are not considered as part of the application.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider</td>
+<td>MvcSiteMapProvider_&crarr;<br/>DefaultSiteMapNodeVisibiltyProvider</td>
 <td>No</td>
 <td>none; defaults to true</td>
 <td>Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
@@ -116,6 +119,24 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>No</td>
 <td>true</td>
 <td>Enables shared caching of the URLs so they are not resolved on every request. If enabled, this setting can be overridden in the node configuration by setting the cacheResolvedUrl attribute/property to false (default is true). Disabling URL resolution caching is required in order for per-request changes to the `RouteValues` dictionary to affect the URL (except when using PreservedRouteParameters).</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_EnableSiteMapFile</td>
+<td>No</td>
+<td>true</td>
+<td>Enables parsing of the .sitemap XML file. If you set this to false, ScanAssembliesForSiteMapNodes must be set to true. You can safely delete the .sitemap file if this is set to false.</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile</td>
+<td>No</td>
+<td>true</td>
+<td>Include the root node from the .sitemap XML file?</td>
+</tr>
+<tr>
+<td>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFileNestedDynamicNodeRecursion</td>
+<td>No</td>
+<td>false</td>
+<td>Enables the V3 behavior of calling an XML nested dynamic node N + 1 of the parent dynamic node provider. We don't recommend using this setting unless your upgraded application requires it to function.</td>
 </tr>
 </tbody>
 </table>
