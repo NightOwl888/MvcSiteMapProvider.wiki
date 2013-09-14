@@ -26,25 +26,26 @@ Next, a class implementing *MvcSiteMapProvider.IDynamicNodeProvider* or extendin
 public class StoreDetailsDynamicNodeProvider 
     : DynamicNodeProviderBase 
 { 
-    MusicStoreEntities storeDB = new MusicStoreEntities();
-
     public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
-    { 
-        // Create a node for each album 
-        foreach (var album in storeDB.Albums.Include("Genre")) 
-        { 
-            DynamicNode dynamicNode = new DynamicNode(); 
-            dynamicNode.Title = album.Title; 
-            dynamicNode.ParentKey = "Genre_" + album.Genre.Name; 
-            dynamicNode.RouteValues.Add("id", album.AlbumId);
+    {
+        with (var storeDB = new MusicStoreEntities())
+        {
+            // Create a node for each album 
+            foreach (var album in storeDB.Albums.Include("Genre")) 
+            { 
+                DynamicNode dynamicNode = new DynamicNode(); 
+                dynamicNode.Title = album.Title; 
+                dynamicNode.ParentKey = "Genre_" + album.Genre.Name; 
+                dynamicNode.RouteValues.Add("id", album.AlbumId);
 
-            yield return node;
+                yield return node;
+            }
         }
     } 
 }
 ```
 
-**Note:** If using an internal DI container, the instances are created dynamically using reflection based on the strings provided. If using an external DI container, the assemblies are automatically scanned for any implementations that are assignable from IDynamicNodeProvider. In both cases, a single instance of each implementation is instantiated regardless of how many nodes are configured.
+> **Note:** If using an internal DI container, the instances are created dynamically using reflection based on the strings provided. If using an external DI container, the assemblies are automatically scanned for any implementations that are assignable from IDynamicNodeProvider. In both cases, a single instance of each implementation is instantiated regardless of how many nodes are configured. However, when using the internal DI container, you must ensure your dynamic node provider has a public default constructor.
 
 ### Caching
 
@@ -57,14 +58,16 @@ public ActionResult Edit(int id, Product product)
 {
     try
     {
-        var db = new CRUDExample();
-        var model = (from p in db.Product
+        with (var db = new CRUDExample())
+        {
+            var model = (from p in db.Product
                      where p.Id == id
                      select p).FirstOrDefault();
-        if (model != null)
-        {
-            model.Name = product.Name;
-            db.SaveChanges();
+            if (model != null)
+            {
+                model.Name = product.Name;
+                db.SaveChanges();
+            }
         }
         return RedirectToAction("Index");
     }
@@ -110,7 +113,7 @@ Doing this will trigger the following behaviour in the MvcSiteMapProvider:
 * Clone the "Browse" node for every dynamic node created by the StoreBrowseDynamicNodeProvider
 * Clone the "Details" node for every dynamic node created by the StoreDetailsDynamicNodeProvider
 
-**Note** that MvcSiteMapProvider doesn't enforce a relationship between these nodes. You will have to do this manually by specifying *Key* and *ParentKey* properties. Here's how you can create the parent level (note the assignment of the *Key* property):<br />
+> **Note:** MvcSiteMapProvider doesn't enforce a relationship between these nodes. You will have to do this manually by specifying *Key* and *ParentKey* properties. Here's how you can create the parent level (note the assignment of the *Key* property):<br />
 
 ```csharp
 public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
@@ -151,6 +154,10 @@ public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode n
 } 
 ```
 
+In the example, note that we are not filtering the data and we are using the referential integrity of the database to ensure that each Album has a Genre. If your data source does not enforce referential integrity, you may need to filter out any orphaned records yourself.
+
+Also note that we are only calling the database 2 times to fetch all of the data, because the Key - ParentKey mapping we are doing will automatically put the nodes in the right place.
+
 ### Adding non-dynamic children to dynamic nodes
 
 It may happen that we want to add non-dynamic nodes underneath dynamically generated nodes. For example we may want to add a "details" node to every dynamic node we create.
@@ -163,7 +170,7 @@ We can model this in our sitemap:
 </mvcSiteMapNode>
 ```
 
-Doing this will trigger the following behaviour in the MvcSiteMapProvider:
+Doing this will trigger the following behavior in the MvcSiteMapProvider:
 * Clone the "Browse" node for every dynamic node created by the StoreBrowseDynamicNodeProvider
 * Clone the "Details" node for every "Browse" node created by the StoreBrowseDynamicNodeProvider and add it as a child
 * Optionally clone children of "Details" for every "Browse" node created by the StoreBrowseDynamicNodeProvider and add the tree recursively
