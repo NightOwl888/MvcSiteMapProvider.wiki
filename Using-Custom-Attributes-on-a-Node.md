@@ -18,7 +18,7 @@ If you use the above example with the default MVC route, you will get a URL gene
 
 ### Ignoring RouteValues
 
-You can specify to exclude adding the attribute to the RouteValues dictionary so it doesn't affect the generated URL. This allows you to specify attributes that can be used for other purposes, such as providing additional data for use in the HTML helper template.
+You can specify to exclude adding the attribute to the RouteValues dictionary so it doesn't affect the generated URL. This allows you to specify attributes that can be used for other purposes, such as providing additional data for use in an HTML helper template.
 
 To exclude the attribute "type" in our example above example, you can add the name of the attribute to the "MvcSiteMapProvider_AttributesToIgnore" appSettings value in the web.config file.
 
@@ -34,4 +34,107 @@ Now when the URL is generated, it will no longer include the "type" attribute: "
 
 ### Making Use of a Custom Attribute
 
-Whether or not the "type" parameter is added to the "AttributesToIgnore" setting, it is made available in the Attributes property of the node for use in your views and controller actions. 
+Whether or not the "type" parameter is added to the "AttributesToIgnore" setting, it is made available in the Attributes property of the node for use in your views and controller actions. For example, we can use the "type" attribute we set previously to set the CSS class of our node in a custom HTML helper template.
+
+```csharp
+@model MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModel
+@using System.Web.Mvc.Html
+@using MvcSiteMapProvider.Web.Html.Models
+
+@if (Model.IsCurrentNode && Model.SourceMetadata["HtmlHelper"].ToString() != "MvcSiteMapProvider.Web.Html.MenuHelper")  { 
+    <text>@Model.Title</text>
+} else if (Model.IsClickable) { 
+    if (string.IsNullOrEmpty(Model.Description))
+    {
+        if (!Model.Attributes.ContainsKey("type"))
+        {
+            <a href="@Model.Url">@Model.Title</a>
+        }
+        else
+        {
+            <a href="@Model.Url" class="@Model.Attributes["type"].ToString()">@Model.Title</a>
+        }
+    }
+    else
+    {
+        if (!Model.Attributes.ContainsKey("type"))
+        {
+            <a href="@Model.Url" title="@Model.Description">@Model.Title</a>
+        }
+        else
+        {
+            <a href="@Model.Url" title="@Model.Description" class="@Model.Attributes["type"].ToString()">@Model.Title</a>
+        }
+    }
+} else { 
+    <text>@Model.Title</text>
+}
+```
+
+### Caching Behavior
+
+When a custom attribute is added via XML, MvcSiteMapNodeAttribute, Dynamic Node Provider, or ISiteMapNodeProvider, it is added to the shared cache that is available for every HTTP request for any user.
+
+However, when a custom attribute is set using the static MvcSiteMapProvider.SiteMaps class, the value that is set will exist for the current HTTP request only. This can be useful if you have user-specific data and you want to override or set the value for the current request only. This will not affect any other user on the web site.
+
+```csharp
+MvcSiteMapProvider.SiteMaps.Current.CurrentNode.Attributes["type"] = "special-equipment";
+```
+
+In addition to setting values for the current request, you can also delete a value for the current request and it will automatically be restored to the state of the shared cache when the request is finished processing.
+
+```csharp
+MvcSiteMapProvider.SiteMaps.Current.CurrentNode.Attributes.Remove("type");
+```
+
+### Custom Objects
+
+Since the datatype of the Attributes dictionary is IDictionary<string, object>, you can use it to attach your own custom objects to any node. This makes it possible to extend the SiteMapNode object to meet many custom requirements.
+
+```csharp
+public class MyCustomData
+{
+    public string MyName { get; set; }
+    public string MyValue { get; set; }
+}
+
+MvcSiteMapProvider.SiteMaps.Current.CurrentNode.Attributes.Add("someCustomData", new MyCustomData { MyName = "Some Name", MyValue = "Some Value" });
+```
+
+Note that care must be taken if you decide to add your own objects from Dynamic Node Provider or ISiteMapNodeProvider that you do not change the values in your objects (unless it is intended and you do your own thread locking) because the change will affect every user on the web site. A good practice to follow is to make your properties only settable from the constructor of your custom object so they cannot be changed accidentally.
+
+```csharp
+public class MyCustomData
+{
+    public MyCustomData(string myName, string myValue)
+    {
+        this.MyName = myName;
+        this.MyValue = myValue;
+    }
+
+    public string MyName { get; private set; }
+    public string MyValue { get; private set; }
+}
+
+public class ProductDynamicNodeProvider 
+    : DynamicNodeProviderBase 
+{ 
+    public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
+    { 
+        using (var db = new MyEntities())
+        {
+            // Create a node for each product 
+            foreach (var product in db.Products) 
+            { 
+                var dynamicNode = new DynamicNode(); 
+                dynamicNode.Title = product.Name; 
+                dynamicNode.ParentKey = "Category_" + product.CategoryId; 
+                dynamicNode.RouteValues.Add("id", product.Id);
+                dynamicNode.Attributes.Add("someCustomData", new MyCustomData(product.MyName, product.MyValue));
+
+                yield return node;
+            }
+        }
+    } 
+}
+```
