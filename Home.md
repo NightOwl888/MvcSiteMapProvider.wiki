@@ -11,6 +11,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [HtmlHelper Extensions](http://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-extensions)
 * [Using Action Filter Attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Action-Filter-Attributes)
 * [Sitemaps XML Protocol Endpoint for Search Engines](https://github.com/maartenba/MvcSiteMapProvider/wiki/Sitemaps-XML-Protocol-Endpoint-for-Search-Engines)
+* [Using Custom Attributes on a Node](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Custom-Attributes-on-a-Node)
 * [Advanced Node Visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple Navigation Paths to a Single Page](https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Sitemaps-in-One-Application)
