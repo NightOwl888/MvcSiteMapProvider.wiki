@@ -12,6 +12,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Using Action Filter Attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Action-Filter-Attributes)
 * [Sitemaps XML Protocol Endpoint for Search Engines](https://github.com/maartenba/MvcSiteMapProvider/wiki/Sitemaps-XML-Protocol-Endpoint-for-Search-Engines)
 * [Using Custom Attributes on a Node](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Custom-Attributes-on-a-Node)
+* [Specifying Node Order](https://github.com/maartenba/MvcSiteMapProvider/wiki/Specifying-Node-Order)
 * [Advanced Node Visibility](http://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple Navigation Paths to a Single Page](https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Sitemaps-in-One-Application)
@@ -58,6 +59,7 @@ Other places around the web have some documentation that is helpful for getting 
 
 - [StackOverflow MvcSiteMapProvider] (http://stackoverflow.com/questions/tagged/mvcsitemapprovider)
 - [StackOverflow MvcSiteMap] (http://stackoverflow.com/questions/tagged/mvcsitemap)
+- [StackOverflow ASP.NET MVC SiteMap] (http://stackoverflow.com/questions/tagged/asp.net-mvc-sitemap)
 - [CodePlex Discussion Forum (no longer maintained)] (http://mvcsitemap.codeplex.com/discussions/topics/general?size=2147483647)
 - [Telerik Forum] (http://www.telerik.com/search.aspx?insection=False&start=0&client=telerik_developer_tools&q=MvcSiteMapProvider&sid=1)
 
