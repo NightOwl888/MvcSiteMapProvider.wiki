@@ -114,7 +114,7 @@ public class HomeController : Controller
 }
 ```
 
-If you were to put the above configuration into a project and add a @Html.MvcSiteMap().Menu() HTML helper to your /Views/Shared/_Layout.cshtml view, you would see the nodes listed in order.
+If you were to put the above configuration into a project and add a @Html.MvcSiteMap().SiteMap() HTML helper to your /Views/Shared/_Layout.cshtml view, you would see the nodes listed in order.
 
 <ul>
     <li>Home
