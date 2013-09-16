@@ -187,6 +187,12 @@ The HTTP method that will be used to check node accessibility. This value is use
 </td>
 </tr>
 <tr>
+<td>order</td>
+<td>No</td>
+<td>0</td>
+<td>The sort order the node will be displayed in the Menu and SiteMap HTML helpers relative to its sibling nodes.</td>
+</tr>
+<tr>
 <td>(custom name)</td>
 <td>No</td>
 <td>(empty)</td>
@@ -196,3 +202,92 @@ Any attributes not defined in this list will automatically be parsed and added t
 </tr>
 </tbody>
 </table>
+
+## XML Inheritance
+
+### Default Behavior
+
+By default, "area" and "controller" (route values only) are automatically inherited from the parent node if they are not explicitly specified. This allows you to use fewer attributes when configuring nodes to make the XML less verbose.
+
+The following two XML declarations will produce exactly the same results, however as you can see the second one requires less markup because it is taking advantage of the default inheritance behavior.
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+
+    <mvcSiteMapNode title="Home" controller="Home" action="Index">
+        <mvcSiteMapNode title="About" controller="Home" action="About"/>
+        <mvcSiteMapNode title="Contact" controller="Home" action="Contact"/>
+        <mvcSiteMapNode title="Products" controller="Products" action="Index">
+            <mvcSiteMapNode title="Flashlight" controller="Products" action="Details" id="1"/>
+            <mvcSiteMapNode title="AA Battery" controller="Products" action="Details" id="2"/>
+        </mvcSiteMapNode>
+        <mvcSiteMapNode title="Administration" area="Admin" controller="Home" action="Index">
+            <mvcSiteMapNode title="Manage Products" area="Admin" controller="Products" action="Manage"/>
+        </mvcSiteMapNode>
+    </mvcSiteMapNode>
+
+</mvcSiteMap>
+```
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+
+    <mvcSiteMapNode title="Home" controller="Home" action="Index">
+        <mvcSiteMapNode title="About" action="About"/>
+        <mvcSiteMapNode title="Contact" action="Contact"/>
+        <mvcSiteMapNode title="Products" controller="Products" action="Index">
+            <mvcSiteMapNode title="Flashlight" action="Details" id="1"/>
+            <mvcSiteMapNode title="AA Battery" action="Details" id="2"/>
+        </mvcSiteMapNode>
+        <mvcSiteMapNode title="Administration" area="Admin" controller="Home" action="Index">
+            <mvcSiteMapNode title="Manage Products" controller="Products" action="Manage"/>
+        </mvcSiteMapNode>
+    </mvcSiteMapNode>
+
+</mvcSiteMap>
+```
+
+### inheritedRouteParameters
+
+You can also specify additional route values to inherit, including custom attributes, by adding the name of the value to the inheritedRouteParameters. Multiple values should be separated by a comma.
+
+The following 2 XML declarations will have exactly the same result.
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+
+    <mvcSiteMapNode title="Home" controller="Home" action="Index">
+        <mvcSiteMapNode title="Products" controller="Products" action="Index">
+            <mvcSiteMapNode title="Flashlight" action="Details" id="1" type="product"/>
+            <mvcSiteMapNode title="AA Battery" action="Details" id="2" type="accessory"/>
+        </mvcSiteMapNode>
+    </mvcSiteMapNode>
+
+</mvcSiteMap>
+```
+
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<mvcSiteMap xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xmlns="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0"
+            xsi:schemaLocation="http://mvcsitemap.codeplex.com/schemas/MvcSiteMap-File-4.0 MvcSiteMapSchema.xsd">
+
+    <mvcSiteMapNode title="Home" controller="Home" action="Index">
+        <mvcSiteMapNode title="Products" controller="Products" action="Index" type="accessory">
+            <mvcSiteMapNode title="Flashlight" action="Details" id="1" type="product"/>
+            <mvcSiteMapNode title="AA Battery" action="Details" id="2" inheritedRouteParameters="type"/>
+        </mvcSiteMapNode>
+    </mvcSiteMapNode>
+
+</mvcSiteMap>
+```
+
