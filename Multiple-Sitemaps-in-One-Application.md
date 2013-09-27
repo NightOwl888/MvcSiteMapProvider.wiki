@@ -331,6 +331,12 @@ That's it! Now each web domain will have its own sitemap that is based on a sepa
             //var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
             //               .Ctor<string>("fileName").Is(absoluteFileName);
 
+            var somewhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+
+            var nowhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
+
             this.For<ISiteMapXmlReservedAttributeNameProvider>().Use<SiteMapXmlReservedAttributeNameProvider>()
                 .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
 
@@ -346,12 +352,6 @@ That's it! Now each web domain will have its own sitemap that is based on a sepa
             //            .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
             //            .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
             //    });
-
-            var somewhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
-
-            var nowhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
 
             var somewhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
                 .Ctor<bool>("includeRootNode").Is(true)
