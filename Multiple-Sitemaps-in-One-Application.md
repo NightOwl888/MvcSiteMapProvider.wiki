@@ -12,6 +12,8 @@ As a tangible example, let's say you want to make a 2-tenant web application tha
 
 ### ISiteMapCacheKeyGenerator
 
+ISiteMapCacheKeyGenerator creates a key that is used throughout MvcSiteMapProvider to refer to a specific SiteMap instance. You can think of the SiteMapCacheKey as the name of a SiteMap.
+
 First of all, take a look at the default implementation of ISiteMapCacheKeyGenerator.
 
 ```csharp
@@ -68,36 +70,82 @@ Next, to meet our requirements, we need to create 2 sitemaps using different log
 
 To set this up, we just need to do some DI configuration. Most DI containers have some way to inject a specific instance of a class using a key, name, variable reference, or submodule-based setup. I am using StructureMap in this example, because it has nice neat variables that can be passed around which also enables compile-time checking, but you could just as well use named instances in most any DI container.
 
-First of all, we need to create 2 separate XML files. We won't be getting into that here, but if you need to see how that is done, see [Defining Sitemap Nodes in XML] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-Sitemap-Nodes-in-XML). Then, we need to wire up instances of FileXmlSource in our Composition Root like so:
+First of all, we need to create 2 separate XML files. We won't be getting into that here, but if you need to see how that is done, see [Defining Sitemap Nodes in XML] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-Sitemap-Nodes-in-XML). 
+
+#### Caching
+
+Since we will have 2 files, we will set up 2 cache dependencies - one for each file. This ensures if the file is edited, the sitemap corresponding to the file will be rebuilt immediately. 
+
+```csharp
+var somewhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+   .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+   
+var nowhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+   .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
+```
+Note that you need to pass in an absolute file path to RuntimeFileCacheDependency, so we are calling the ASP.NET function HostingEnvironment.MapPath().
+
+This example assumes you are using .NET 4.0 or higher. If you are using .NET 3.5, you must replace RuntimeFileCacheDependency with AspNetFileCacheDependency. If you are not using XML to configure your nodes, you can also specify to use no cache dependency by configuring NullCacheDependency.
+
+Now we need to create a ICacheDetails object to tell MvcSiteMapProvider how to cache each SiteMap.
+
+```csharp
+var somewhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
+    .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+    .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+    .Ctor<ICacheDependency>().Is(somewhereCacheDependency);
+   
+var nowhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
+    .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+    .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+    .Ctor<ICacheDependency>().Is(nowhereCacheDependency);
+```
+This is where we can set up our cache timeouts. We are using the default absoluteCacheExpiration that is set at the top of the file at 5 minutes, but this can be changed if needed.
+
+```csharp
+TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
+```
+
+#### ISiteMapBuilder and ISiteMapNodeProvider
+
+That takes care of caching, so now let's turn back to setting up our separate ISiteMapBuilder instances. We will need to wire up instances of FileXmlSource in our Composition Root for each SiteMap.
 
 ```csharp
 var somewhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-   .Ctor<string>("fileName").Is(Server.MapPath("~/somewhere.sitemap"));
+   .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
    
 var nowhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-   .Ctor<string>("fileName").Is(Server.MapPath("~/nowhere.sitemap"));
+   .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
 ```
 
-Note that you need to pass in an absolute file path to FileXmlSource, so we are calling the ASP.NET function Server.MapPath().
+Note that you need to pass in an absolute file path to FileXmlSource, so we are calling the ASP.NET function HostingEnvironment.MapPath().
 
-Now we need to set up a reserved attribute name provider to pass to our XmlSiteMapBuilder instances. We need to do this explicitly because it has a parameter that is an array of strings that needs to be specified explicitly in most DI containers.
-
-```csharp
-var reservedAttributeNameProvider = this.For<ISiteMapXmlReservedAttributeNameProvider>()
-    .Use<SiteMapXmlReservedAttributeNameProvider>()
-    .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
-```
-
-Next, we need to create our SiteMapBuilder instances and pass in our FileXmlSource references we created earlier, as well as the reserved attribute name provider reference.
+Then we need to create our SiteMapNodeProvider instances and pass in our FileXmlSource references we created.
 
 ```csharp
-var somewhereBuilder = this.For<ISiteMapBuilder>().Use<XmlSiteMapBuilder>()
-    .Ctor<ISiteMapXmlReservedAttributeNameProvider>().Is(reservedAttributeNameProvider)
+var somewhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
+    .Ctor<bool>("includeRootNode").Is(true)
+    .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
     .Ctor<IXmlSource>().Is(somewhereXmlSource);
 	
-var nowhereBuilder = this.For<ISiteMapBuilder>().Use<XmlSiteMapBuilder>()
-    .Ctor<ISiteMapXmlReservedAttributeNameProvider>().Is(reservedAttributeNameProvider)
+var nowhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
+    .Ctor<bool>("includeRootNode").Is(true)
+    .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
     .Ctor<IXmlSource>().Is(nowhereXmlSource);
+```
+
+It is possible for us to split our nodes into separate .sitemap files for organizational purposes only. But a sitemap can have only 1 root node and each .sitemap file must contain a root node. That is the reason why there is a "includeRootNode" argument - you can specify to exclude the root node from your XML files, so more than one file can be used to make a single sitemap.
+
+"useNestedDynamicNodeRecursion" is to re-enable a bug that existed prior to v4.3.0 and you should only set it to true if your legacy application depends on the recursive behavior that existed prior to that version.
+
+Next, we need to create our SiteMapBuilder instances and pass in our ISiteMapNodeProvider references we just created.
+
+```csharp
+var somewhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+    .Ctor<ISiteMapNodeProvider>().Is(somewhereNodeProvider);
+	
+var nowhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+    .Ctor<ISiteMapNodeProvider>().Is(nowhereNodeProvider);
 ```
 
 Lastly, we need to set up our SiteMapBuilderSet instances and inject them into the SiteMapBuilderSetStrategy constructor.
@@ -111,24 +159,24 @@ this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
             .Ctor<bool>("securityTrimmingEnabled").Is(false)
             .Ctor<bool>("enableLocalization").Is(false)
             .Ctor<ISiteMapBuilder>().Is(somewhereBuilder)
-            .Ctor<ICacheDetails>().Is(cacheDetails);
+            .Ctor<ICacheDetails>().Is(somewhereCacheDetails);
         x.Type<SiteMapBuilderSet>()
             .Ctor<string>("instanceName").Is("nowhereSet")
             .Ctor<bool>("securityTrimmingEnabled").Is(false)
             .Ctor<bool>("enableLocalization").Is(false)
             .Ctor<ISiteMapBuilder>().Is(nowhereBuilder)
-            .Ctor<ICacheDetails>().Is(cacheDetails);
+            .Ctor<ICacheDetails>().Is(nowhereCacheDetails);
     });
 ```
 
-It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well. The cacheDetails is required to tell the framework how to cache the sitemap, and its setup can be seen on the [Configuring MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider) page or in any of the Nuget packages that contain DI modules.
+It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well. The cacheDetails is required to tell the framework how to cache the sitemap, and its setup can be seen on the [Configuring MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider) page or in any of the Nuget packages that contain DI modules. Note that if you want to, you can also create a separate
 
 ### ISiteMapCacheKeyToBuilderSetMapper
 
 Now that we have our sitemap cache keys and builders in place, we just need to specify which key belongs to which sitemap. _ISiteMapCacheKeyToBuilderSetMapper_ exists because you may wish to create a relationship between cache keys and builders that is not one to one. In our case, one to one is exactly what we want, but the default implementation maps every request to a builder named "default", so we will need to build our own to meet our requirement.
 
 ```csharp
-public class CustomSiteMapCacheKeyToBuilderSetMapper 
+public class CustomSiteMapCacheKeyToBuilderSetMapper
     : ISiteMapCacheKeyToBuilderSetMapper
 {
     public virtual string GetBuilderSetName(string cacheKey)
@@ -139,6 +187,8 @@ public class CustomSiteMapCacheKeyToBuilderSetMapper
                 return "somewhereSet";
             case "sitemap://www.nowhere.com/":
                 return "nowhereSet";
+            default:
+                return "somewhereSet";
         }
     }
 }
@@ -146,10 +196,234 @@ public class CustomSiteMapCacheKeyToBuilderSetMapper
 
 You could just as well pull this mapping from a configuration file or database, but for our simple example we are hard coding the strings.
 
+> **Note:** This class is for mapping logic only. You must ensure that a given cacheKey always results in the same result so that the same SiteMapBuilder instance is used each time the SiteMap is built.
+
 Now that we have that class implemented, we just need to go back to our Composition Root and add our injection code.
 
 ```csharp
-this.For<ISiteMapCacheKeyToBuilderSetMapper>().Use(CustomSiteMapCacheKeyToBuilderSetMapper);
+this.For<ISiteMapCacheKeyToBuilderSetMapper>().Use<CustomSiteMapCacheKeyToBuilderSetMapper>();
+```
+
+### XML Validation
+
+If using one of the MvcSiteMapProvider.MVC[x].DI.[ContainerName] NuGet packages, the XML file is validated during application startup in the /App_Start/MvcSiteMapProviderConfig.cs file. This validation step can be eliminated, if desired, but for our example we will be changing it to validate our 2 new .sitemap files.
+
+```csharp
+// Check all configured .sitemap files to ensure they follow the XSD for MvcSiteMapProvider
+var validator = container.GetInstance<ISiteMapXmlValidator>();
+validator.ValidateXml(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+validator.ValidateXml(HostingEnvironment.MapPath("~/nowhere.sitemap"));
 ```
 
 That's it! Now each web domain will have its own sitemap that is based on a separate XML file. In turn, each site can have its own navigation structure that is independent of the other, despite the fact they are in the same application.
+
+### Changed MvcSiteMapProviderRegistry.cs File from Example
+
+```csharp
+    public class MvcSiteMapProviderRegistry
+        : Registry
+    {
+        public MvcSiteMapProviderRegistry()
+        {
+            //bool securityTrimmingEnabled = false;
+            //bool enableLocalization = true;
+            //string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
+            TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
+            string[] includeAssembliesForScan = new string[] { "MvcSiteMapProvider_2_SiteMaps" };
+
+            var currentAssembly = this.GetType().Assembly;
+            var siteMapProviderAssembly = typeof(SiteMaps).Assembly;
+            var allAssemblies = new Assembly[] { currentAssembly, siteMapProviderAssembly };
+            var excludeTypes = new Type[] {
+                typeof(SiteMapNodeVisibilityProviderStrategy),
+                typeof(SiteMapXmlReservedAttributeNameProvider),
+                typeof(SiteMapBuilderSetStrategy),
+                typeof(ControllerTypeResolverFactory)
+            };
+            var multipleImplementationTypes = new Type[] {
+                typeof(ISiteMapNodeUrlResolver),
+                typeof(ISiteMapNodeVisibilityProvider),
+                typeof(IDynamicNodeProvider)
+            };
+
+// Single implementations of interface with matching name (minus the "I").
+            CommonConventions.RegisterDefaultConventions(
+                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+                new Assembly[] { siteMapProviderAssembly },
+                allAssemblies,
+                excludeTypes,
+                string.Empty);
+
+// Multiple implementations of strategy based extension points
+            CommonConventions.RegisterAllImplementationsOfInterface(
+                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+                multipleImplementationTypes,
+                allAssemblies,
+                excludeTypes,
+                "^Composite");
+
+// Visibility Providers
+            this.For<ISiteMapNodeVisibilityProviderStrategy>().Use<SiteMapNodeVisibilityProviderStrategy>()
+                .Ctor<string>("defaultProviderName").Is(string.Empty);
+
+// Pass in the global controllerBuilder reference
+            this.For<ControllerBuilder>()
+                .Use(x => ControllerBuilder.Current);
+
+            this.For<IControllerBuilder>()
+                .Use<ControllerBuilderAdaptor>();
+
+            this.For<IBuildManager>()
+                .Use<BuildManagerAdaptor>();
+
+            this.For<IControllerTypeResolverFactory>().Use<ControllerTypeResolverFactory>()
+                .Ctor<string[]>("areaNamespacesToIgnore").Is(new string[0]);
+
+// Configure Security
+            this.For<IAclModule>().Use<CompositeAclModule>()
+                .EnumerableOf<IAclModule>().Contains(x =>
+                {
+                    x.Type<AuthorizeAttributeAclModule>();
+                    x.Type<XmlRolesAclModule>();
+                });
+
+// Setup cache
+            //SmartInstance<CacheDetails> cacheDetails;
+
+
+            this.For<System.Runtime.Caching.ObjectCache>()
+                .Use(s => System.Runtime.Caching.MemoryCache.Default);
+
+            this.For(typeof(ICacheProvider<>)).Use(typeof(RuntimeCacheProvider<>));
+
+            //var cacheDependency =
+            //    this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+            //        .Ctor<string>("fileName").Is(absoluteFileName);
+
+            //cacheDetails =
+            //    this.For<ICacheDetails>().Use<CacheDetails>()
+            //        .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+            //        .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+            //        .Ctor<ICacheDependency>().Is(cacheDependency);
+
+            var somewhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+
+            var nowhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
+
+            var somewhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
+                .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+                .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+                .Ctor<ICacheDependency>().Is(somewhereCacheDependency);
+
+            var nowhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
+                .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+                .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+                .Ctor<ICacheDependency>().Is(nowhereCacheDependency);
+
+// Configure the visitors
+            this.For<ISiteMapNodeVisitor>()
+                .Use<UrlResolvingSiteMapNodeVisitor>();
+
+
+// Prepare for our node providers
+            //var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+            //               .Ctor<string>("fileName").Is(absoluteFileName);
+
+            this.For<ISiteMapXmlReservedAttributeNameProvider>().Use<SiteMapXmlReservedAttributeNameProvider>()
+                .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
+
+// Register the sitemap node providers
+            //var siteMapNodeProvider = this.For<ISiteMapNodeProvider>().Use<CompositeSiteMapNodeProvider>()
+            //    .EnumerableOf<ISiteMapNodeProvider>().Contains(x =>
+            //    {
+            //        x.Type<XmlSiteMapNodeProvider>()
+            //            .Ctor<bool>("includeRootNode").Is(true)
+            //            .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
+            //            .Ctor<IXmlSource>().Is(xmlSource);
+            //        x.Type<ReflectionSiteMapNodeProvider>()
+            //            .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
+            //            .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
+            //    });
+
+            var somewhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+
+            var nowhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
+
+            var somewhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
+                .Ctor<bool>("includeRootNode").Is(true)
+                .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
+                .Ctor<IXmlSource>().Is(somewhereXmlSource);
+
+            var nowhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
+                .Ctor<bool>("includeRootNode").Is(true)
+                .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
+                .Ctor<IXmlSource>().Is(nowhereXmlSource);
+
+// Register the sitemap builders
+            //var builder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+            //    .Ctor<ISiteMapNodeProvider>().Is(siteMapNodeProvider);
+
+            var somewhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+                .Ctor<ISiteMapNodeProvider>().Is(somewhereNodeProvider);
+
+            var nowhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+                .Ctor<ISiteMapNodeProvider>().Is(nowhereNodeProvider);
+
+// Configure the builder sets
+            //this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
+            //    .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
+            //    {
+            //        x.Type<SiteMapBuilderSet>()
+            //            .Ctor<string>("instanceName").Is("default")
+            //            .Ctor<bool>("securityTrimmingEnabled").Is(securityTrimmingEnabled)
+            //            .Ctor<bool>("enableLocalization").Is(enableLocalization)
+            //            .Ctor<ISiteMapBuilder>().Is(builder)
+            //            .Ctor<ICacheDetails>().Is(cacheDetails);
+            //    });
+
+            this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
+                .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
+                {
+                    x.Type<SiteMapBuilderSet>()
+                        .Ctor<string>("instanceName").Is("somewhereSet")
+                        .Ctor<bool>("securityTrimmingEnabled").Is(false)
+                        .Ctor<bool>("enableLocalization").Is(false)
+                        .Ctor<ISiteMapBuilder>().Is(somewhereBuilder)
+                        .Ctor<ICacheDetails>().Is(somewhereCacheDetails);
+                    x.Type<SiteMapBuilderSet>()
+                        .Ctor<string>("instanceName").Is("nowhereSet")
+                        .Ctor<bool>("securityTrimmingEnabled").Is(false)
+                        .Ctor<bool>("enableLocalization").Is(false)
+                        .Ctor<ISiteMapBuilder>().Is(nowhereBuilder)
+                        .Ctor<ICacheDetails>().Is(nowhereCacheDetails);
+                });
+
+// Configure our custom builder set mapper
+            this.For<ISiteMapCacheKeyToBuilderSetMapper>().Use<CustomSiteMapCacheKeyToBuilderSetMapper>();
+        }
+    }
+```
+
+### Referencing a Specific SiteMap
+
+By default, you will get the SiteMap associated with the current HTTP request (which is determined by ISiteMapCacheKeyGenerator). You can reference a specific SiteMap using any HTML helper or the static SiteMaps class by passing the SiteMapCacheKey of the SiteMap you would like to use.
+
+```csharp
+// Referencing the SiteMap associated with the current request in a view
+@Html.MvcSiteMap().Menu()
+
+// Referencing the www.nowhere.com sitemap explicitly in a view
+@Html.MvcSiteMap("sitemap://www.nowhere.com/").Menu()
+```
+
+```csharp
+// Referencing the sitemap associated with the current request using the static method.
+var currentSiteMap = MvcSiteMapProvider.SiteMaps.Current;
+
+// Referencing the www.nowhere.com sitemap explicitly using the static method.
+var nowhereSiteMap = MvcSiteMapProvider.SiteMaps.GetSiteMap("sitemap://www.nowhere.com/");
+```
