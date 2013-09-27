@@ -66,7 +66,7 @@ But it is important to understand that you don't necessarily have to map the req
 
 ### ISiteMapBuilderSet
 
-Next, to meet our requirements, we need to create 2 sitemaps using different logic. Let's say for the sake of this example we want to make each sitemap based on a separate XML file, however we could just as well implement ISiteMapBuilder and pull the sitemap nodes from a database if we wanted to.
+Next, to meet our requirements, we need to create 2 sitemaps using different logic. Let's say for the sake of this example we want to make each sitemap based on a separate XML file, however we could just as well implement ISiteMapNodeProvider and pull the sitemap nodes from a database if we wanted to.
 
 To set this up, we just need to do some DI configuration. Most DI containers have some way to inject a specific instance of a class using a key, name, variable reference, or submodule-based setup. I am using StructureMap in this example, because it has nice neat variables that can be passed around which also enables compile-time checking, but you could just as well use named instances in most any DI container.
 
