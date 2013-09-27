@@ -169,7 +169,7 @@ this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
     });
 ```
 
-It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well. The cacheDetails is required to tell the framework how to cache the sitemap, and its setup can be seen on the [Configuring MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider) page or in any of the Nuget packages that contain DI modules. Note that if you want to, you can also create a separate
+It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well. The cacheDetails is required to tell the framework how to cache the sitemap, and its setup can be seen on the [Configuring MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider) page or in any of the Nuget packages that contain DI modules.
 
 ### ISiteMapCacheKeyToBuilderSetMapper
 
