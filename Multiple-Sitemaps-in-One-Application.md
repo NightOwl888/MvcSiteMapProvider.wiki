@@ -229,7 +229,7 @@ That's it! Now each web domain will have its own sitemap that is based on a sepa
             //bool enableLocalization = true;
             //string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
             TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
-            string[] includeAssembliesForScan = new string[] { "MvcSiteMapProvider_2_SiteMaps" };
+            //string[] includeAssembliesForScan = new string[] { "MvcSiteMapProvider_2_SiteMaps" };
 
             var currentAssembly = this.GetType().Assembly;
             var siteMapProviderAssembly = typeof(SiteMaps).Assembly;
