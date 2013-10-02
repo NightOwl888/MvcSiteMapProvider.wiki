@@ -427,3 +427,5 @@ var currentSiteMap = MvcSiteMapProvider.SiteMaps.Current;
 // Referencing the www.nowhere.com sitemap explicitly using the static method.
 var nowhereSiteMap = MvcSiteMapProvider.SiteMaps.GetSiteMap("sitemap://www.nowhere.com/");
 ```
+
+> **Note:** If you pass in a SiteMapCacheKey that doesn't already exist, you will not get an exception. A new SiteMap will be created and cached based on the default SiteMapBuilderSet returned from ISiteMapCacheKeyToBuilderSetMapper. Therefore, you need to be vigilant that the value passed in is correct.
