@@ -169,7 +169,7 @@ this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
     });
 ```
 
-It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well.
+It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder and cache details references as well, to ultimately get 2 individual sets of building instructions - 1 set corresponding to each XML file.
 
 ### ISiteMapCacheKeyToBuilderSetMapper
 
