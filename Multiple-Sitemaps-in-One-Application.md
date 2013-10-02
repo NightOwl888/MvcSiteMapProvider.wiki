@@ -169,11 +169,11 @@ this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
     });
 ```
 
-It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well. The cacheDetails is required to tell the framework how to cache the sitemap, and its setup can be seen on the [Configuring MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Configuring-MvcSiteMapProvider) page or in any of the Nuget packages that contain DI modules.
+It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder references as well.
 
 ### ISiteMapCacheKeyToBuilderSetMapper
 
-Now that we have our sitemap cache keys and builders in place, we just need to specify which key belongs to which sitemap. _ISiteMapCacheKeyToBuilderSetMapper_ exists because you may wish to create a relationship between cache keys and builders that is not one to one. In our case, one to one is exactly what we want, but the default implementation maps every request to a builder named "default", so we will need to build our own to meet our requirement.
+Now that we have our sitemap cache keys and builders in place, we just need to specify which key belongs to which builder set. _ISiteMapCacheKeyToBuilderSetMapper_ exists because you may wish to create a relationship between cache keys and builders that is not one to one. In our case, one to one is exactly what we want, but the default implementation maps every request to a builder named "default", so we will need to build our own to meet our requirement.
 
 ```csharp
 public class CustomSiteMapCacheKeyToBuilderSetMapper
