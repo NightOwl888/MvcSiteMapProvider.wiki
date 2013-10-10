@@ -38,7 +38,7 @@ public class StoreDetailsDynamicNodeProvider
                 dynamicNode.ParentKey = "Genre_" + album.Genre.Name; 
                 dynamicNode.RouteValues.Add("id", album.AlbumId);
 
-                yield return node;
+                yield return dynamicNode;
             }
         }
     } 
