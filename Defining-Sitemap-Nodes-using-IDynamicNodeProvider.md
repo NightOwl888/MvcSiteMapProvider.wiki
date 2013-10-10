@@ -28,7 +28,7 @@ public class StoreDetailsDynamicNodeProvider
 { 
     public override IEnumerable<DynamicNode> GetDynamicNodeCollection(ISiteMapNode node) 
     {
-        with (var storeDB = new MusicStoreEntities())
+        using (var storeDB = new MusicStoreEntities())
         {
             // Create a node for each album 
             foreach (var album in storeDB.Albums.Include("Genre")) 
@@ -58,7 +58,7 @@ public ActionResult Edit(int id, Product product)
 {
     try
     {
-        with (var db = new CRUDExample())
+        using (var db = new CRUDExample())
         {
             var model = (from p in db.Product
                      where p.Id == id
