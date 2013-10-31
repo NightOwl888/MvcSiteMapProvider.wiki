@@ -11,6 +11,7 @@ Upgrading from v3 to v4 consists of installing the correct packages for your ASP
 * For MVC 2, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC2```
 * For MVC 3, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC3```
 * For MVC 4, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC4```
+* For MVC 5, uninstall ```MvcSiteMapProvider``` and install ```MvcSiteMapProvider.MVC5```
 * Note that for MVC 4 we have made it possible to upgrade ```MvcSiteMapProvider``` instead, which will pull in all required dependencies. Do know that this is not the recommended scenario and it is preferred to install ```MvcSiteMapProvider.MVC4``` instead.
 
 The ```MvcSiteMapProvider.Web``` update will add views and all required runtime dependencies to your project. This package is a dependency of each of the above options and generally will not need to be installed explicitly.
