@@ -28,7 +28,7 @@ To exclude the attribute "type" in our example above example, you can add the na
 </appSettings>
 ```
 
-If using an external DI container, this setting can be found on the constructor of the SiteMapXmlReservedAttributeNameProvider in a parameter named "attributesToIgnore", which is type IEnumerable<string>.
+If using an external DI container, this setting can be found on the constructor of the SiteMapXmlReservedAttributeNameProvider in a parameter named "attributesToIgnore", which is type ```IEnumerable<string>```.
 
 Now when the URL is generated, it will no longer include the "type" attribute: "/Product/Details/45".
 
@@ -89,7 +89,7 @@ MvcSiteMapProvider.SiteMaps.Current.CurrentNode.Attributes.Remove("type");
 
 ### Custom Objects
 
-Since the datatype of the Attributes dictionary is IDictionary<string, object>, you can use it to attach your own custom objects to any node. This makes it possible to extend the SiteMapNode object to meet many custom requirements.
+Since the datatype of the Attributes dictionary is ```IDictionary<string, object>```, you can use it to attach your own custom objects to any node. This makes it possible to extend the SiteMapNode object to meet many custom requirements.
 
 ```csharp
 public class MyCustomData
