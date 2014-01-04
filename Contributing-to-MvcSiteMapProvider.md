@@ -1,14 +1,16 @@
 Your contributions to the MvcSiteMapProvider project are welcome. While we have put a lot of time and thought into this project, we recognize that it can always be improved or extended in some way, and we appreciate the feedback. Contributions can take many forms. Here are some common ones.
 
-1. Opening an issue to let us know about something that appears to be defective or to give us an idea for a new feature
+1. [Opening an issue](https://github.com/maartenba/MvcSiteMapProvider/issues/new) to let us know about something that appears to be defective or to give us an idea for a new feature
 2. Contributing bug fixes for features you find that are defective
 3. Contributing new features
-4. Helping to update the wiki documentation if it is incorrect or out-of-date
+4. Helping to update the wiki documentation if it is incorrect, incomplete, or out-of-date
 5. Contributing unit tests for existing features
 6. Contributing "stock" configuration code for additional DI containers
 7. Monetary donations
 
 ### Code Contributions
+
+First of all, please read [Don't "Push" Your Pull Requests](http://www.igvita.com/2011/12/19/dont-push-your-pull-requests/). If you are thinking of making a change that will probably result in more than 50 changed lines of code, we would appreciate you [opening an issue](https://github.com/maartenba/MvcSiteMapProvider/issues/new) to discuss the change before you start writing. It could save both you and our team quite a bit of work if the code doesn't have to be rewritten to fit in with our overall objectives. Also, please review [Open Source Contribution Etiquette](http://tirania.org/blog/archive/2010/Dec-31.html).
 
 Please use the dev branch when contributing code. This means when you fork the project, you should base all of your modifications on the dev branch. After you have pushed your contribution to your fork on GitHub, you should open a pull request and target the dev branch.
 
@@ -18,6 +20,7 @@ Keep in mind when adding new code that we are targeting multiple versions of MVC
 
 .NET Framework Version | MVC Version
 ---------------------- | -----------
+4.5 | MVC 5
 4.5 | MVC 4
 4.0 | MVC 4
 4.5 | MVC 3
@@ -30,6 +33,7 @@ If you are referencing something that doesn't function or exist in one of the ab
 
 Symbol | Representing
 ------ | ------------
+MVC5 | ASP.NET MVC 5
 MVC4 | ASP.NET MVC 4
 MVC3 | ASP.NET MVC 3
 MVC2 | ASP.NET MVC 2
@@ -103,6 +107,6 @@ In general, adding dependencies to .NET framework libraries is allowed but commo
 
 #### 3rd Party Libraries
 
-Always contact us first (open a new issue) before adding dependencies on 3rd party libraries. Due to the open-source nature of our project, commercially based libraries are not allowed. Projects that are referenced should have open licenses. 
+Always contact us first ([open a new issue](https://github.com/maartenba/MvcSiteMapProvider/issues/new)) before adding dependencies on 3rd party libraries. Due to the open-source nature of our project, commercially based libraries are not allowed. Projects that are referenced should have open licenses. 
 
 In general, there should be a reason for referencing a 3rd party library that is compelling enough to outweigh the disadvantage of including the extra dependency. For example, we would have preferred not to add a dependency on WebActivator. But given the fact we could not otherwise startup MvcSiteMapProvider without having our end users manually adding configuration code to Global.asax, it made sense to take on this dependency.
