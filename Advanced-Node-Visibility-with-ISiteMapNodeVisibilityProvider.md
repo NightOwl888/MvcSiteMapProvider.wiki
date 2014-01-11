@@ -45,6 +45,26 @@ Here is a list of the types that can be specified in the FilteredSiteMapNodeVisi
 | SiteMapTitleHelper | The Title HTML Helper |
 | XmlSiteMapResult | The sitemaps XML output of the /sitemap.xml endpoint |
 
+### Named HTML Helper Instances
+
+As of v4.4.8 you can use the FilteredSiteMapNodeVisibilityProvider to specify named instances of the Menu and other HTML helpers instead of specifying the type of control. This is helpful if for example you wanted to have a main menu and a footer menu.
+
+To name an HTML helper, call one of the overrides that has a sourceMetadata argument and pass the name.
+
+```csharp
+@Html.MvcSiteMap().Menu(new { name = "MainMenu" })
+@Html.MvcSiteMap().Menu(new { name = "FooterMenu" })
+```
+You can then use the name instead of the type name to specify visible or not visible, as in the previous example.
+
+```xml
+<mvcSiteMapNode title="Home" controller="Home" action="Index" visibility="MenuHelper,!*" />
+<mvcSiteMapNode title="Contact" controller="Home" action="Contact" visibility="MainMenu,!*" />
+<mvcSiteMapNode title="About" controller="Home" action="About" visibility="FooterMenu,!*" />
+```
+
+This example will make the home page visible on all menus (but invisible everywhere else), make the contact page visible only on the main menu, and make the about page visible only on the footer menu.
+
 ## Creating a Custom SiteMapNodeVisibilityProvider
 In order to create a custom SiteMapNodeVisibilityProvider, to following steps should be taken:
 
@@ -61,13 +81,6 @@ namespace MyCompany
     {
         public bool IsVisible(ISiteMapNode node, IDictionary<string, object> sourceMetadata)
         {
-            // Convert to MvcSiteMapNode
-            var mvcNode = node as MvcSiteMapNode;
-            if (mvcNode == null)
-            {
-                return true;
-            }
-
             // Is a visibility attribute specified?
             string visibility = mvcNode["visibility"];
             if (string.IsNullOrEmpty(visibility))
@@ -109,3 +122,33 @@ namespace MyCompany
 <mvcSiteMapNode title="Settings" area="Admin" visibility="Condition2" />
 ```
 
+### Passing Custom Information
+
+Note that if you need to, you can pass custom information from the HTML helper declaration to your visibility provider by using the sourceMetadata parameter of the HTML helper (or the /sitemaps.xml endpoint) as shown in the section [Named HTML Helper Instances](#named-html-helper-instances) above.
+
+```csharp
+@Html.MvcSiteMap().SiteMapPath(new { someKey = "Some Value" })
+```
+
+It will then be available through the sourceMetadata parameter of the IsVisible method of your custom visibility provider.
+
+```csharp
+public class MyCustomVisibilityProvider : SiteMapNodeVisibilityProviderBase
+{
+	public bool IsVisible(ISiteMapNode node, IDictionary<string, object> sourceMetadata)
+	{
+		// Retrieve the value named someKey
+		var value = sourceMetadata["someKey"];
+		
+		// Value of value variable will be "Some Value"
+	}
+}
+```
+
+## Overriding the Default Visibility Provider
+
+It is possible to override the default visibility provider with another one by specifying the visibility provider directly on the mvcSiteMapNode element. This means that each node can have a separate visibility provider if you have different complex logic that needs to be specified for a node or group of nodes.
+
+```xml
+<mvcSiteMapNode title="Settings" area="Admin" visibility="Condition2" visibilityProvider="Namespace.MyCustomVisibilityProvider2, AssemblyName" />
+```
