@@ -18,7 +18,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Multiple Sitemaps in One Application] (Multiple-Sitemaps-in-One-Application)
 
 
-[Version 3.x Documentation] (v3/Version-3.x-Documentation)
+[Version 3.x Documentation] (Version-3.x-Documentation)
 
 
 Want to contribute? See our [Contributing to MvcSiteMapProvider] (Contributing-to-MvcSiteMapProvider) guide.
