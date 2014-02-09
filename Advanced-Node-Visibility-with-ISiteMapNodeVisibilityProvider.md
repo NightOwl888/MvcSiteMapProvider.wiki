@@ -65,6 +65,20 @@ You can then use the name instead of the type name to specify visible or not vis
 
 This example will make the home page visible on all menus (but invisible everywhere else), make the contact page visible only on the main menu, and make the about page visible only on the footer menu.
 
+### Visible Only if Selected
+
+You can add the suffix `IfSelected` to either the HTML helper type name or the named instance name to make the node only visible if it is in the current path (that is, between the current node and the root node, inclusive).
+
+```xml
+<mvcSiteMapNode title="Contact" controller="Home" action="Contact" visibility="MainMenuIfSelected,!*" />
+```
+
+You can also specify this behavior for all HTML helpers and the /sitemap.xml endpoint at once using `IfSelected`.
+
+```xml
+<mvcSiteMapNode title="Contact" controller="Home" action="Contact" visibility="IfSelected,!*" />
+```
+
 ## Creating a Custom SiteMapNodeVisibilityProvider
 In order to create a custom SiteMapNodeVisibilityProvider, to following steps should be taken:
 
