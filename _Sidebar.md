@@ -1,5 +1,5 @@
 * [Upgrading from v3 to v4] (Upgrading-from-v3-to-v4)
-* [Routing Basics] (Routing-Basics)
+* [Routing Basics] (wiki/Routing-Basics)
 * [Configuring MvcSiteMapProvider](Configuring-MvcSiteMapProvider)
 * [Defining Sitemap Nodes in XML](Defining-sitemap-nodes-in-XML)
 * [Defining Sitemap Nodes using .NET Attributes](Defining-sitemap-nodes-using-.NET-attributes)
