@@ -17,12 +17,11 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Multiple Navigation Paths to a Single Page](Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (Multiple-Sitemaps-in-One-Application)
 
-This is a test
 
-[Version 3.x Documentation] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Version-3.x-Documentation)
+[Version 3.x Documentation] (v3/Version-3.x-Documentation)
 
 
-Want to contribute? See our [Contributing to MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Contributing-to-MvcSiteMapProvider) guide.
+Want to contribute? See our [Contributing to MvcSiteMapProvider] (Contributing-to-MvcSiteMapProvider) guide.
 
 ## Unofficial Documentation and Resources
 
