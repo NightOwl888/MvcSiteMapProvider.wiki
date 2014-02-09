@@ -1,3 +1,7 @@
+* [Wiki Home] (wiki)
+
+---
+
 * [Upgrading from v3 to v4] (wiki/Upgrading-from-v3-to-v4)
 * [Routing Basics] (wiki/Routing-Basics)
 * [Configuring MvcSiteMapProvider](wiki/Configuring-MvcSiteMapProvider)
@@ -13,8 +17,10 @@
 * [Multiple Navigation Paths to a Single Page](wiki/Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (wiki/Multiple-Sitemaps-in-One-Application)
 
+---
 
 [Version 3.x Documentation] (wiki/Version-3.x-Documentation)
 
+---
 
 Want to contribute? See our [Contributing to MvcSiteMapProvider] (wiki/Contributing-to-MvcSiteMapProvider) guide.
