@@ -1,4 +1,3 @@
-* [MvcSiteMapProvider Home] (..\)
 * [Wiki Home] (.)
 
 ---
@@ -70,5 +69,5 @@ Other places around the web have some documentation that is helpful for getting 
 
 #### Other Blog Posts
 
-- http://blog.maartenballiauw.be/search.aspx?q=mvcsitemapprovider
-- http://www.shiningtreasures.com/category/MvcSiteMapProvider
+- [maartenba's blog] (http://blog.maartenballiauw.be/search.aspx?q=mvcsitemapprovider)
+- [NightOwl888's blog] (http://www.shiningtreasures.com/category/MvcSiteMapProvider)
