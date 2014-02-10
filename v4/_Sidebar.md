@@ -23,6 +23,10 @@ Want to contribute? See our [Contributing to MvcSiteMapProvider] (Contributing-t
 
 ---
 
+[Release Notes] (https://github.com/maartenba/MvcSiteMapProvider/releases)
+
+---
+
 [Version 3.x Documentation] (Version-3.x-Documentation)
 
 ---
