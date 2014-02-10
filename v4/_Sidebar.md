@@ -1,4 +1,5 @@
 * [Wiki Home] (.)
+* [Release Notes] (https://github.com/maartenba/MvcSiteMapProvider/releases)
 
 ---
 

@@ -1,5 +1,5 @@
-* [MvcSiteMapProvider Home] (.)
 * [Wiki Home] (wiki)
+* [Release Notes] (https://github.com/maartenba/MvcSiteMapProvider/releases)
 
 ---
 
@@ -21,10 +21,6 @@ Want to contribute? See our [Contributing to MvcSiteMapProvider] (wiki/Contribut
 * [Advanced Node Visibility](https://github.com/maartenba/MvcSiteMapProvider/wiki/Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple Navigation Paths to a Single Page](https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Multiple-Sitemaps-in-One-Application)
-
----
-
-[Release Notes] (https://github.com/maartenba/MvcSiteMapProvider/releases)
 
 ---
 
