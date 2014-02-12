@@ -85,7 +85,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Number of minutes the sitemap is cached on the server before refreshing nodes.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>ControllerTypeResolverAreaNamespacesToIgnore</td>
+<td>MvcSiteMapProvider_&crarr;<br/>ControllerTypeResolver&crarr;<br/>AreaNamespacesToIgnore</td>
 <td>No</td>
 <td>(empty)</td>
 <td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools that register their own areas are not considered as part of the application.</td>
@@ -133,7 +133,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Include the root node from the .sitemap XML file? This option allows you to skip processing the root node in XML and configure it using either MvcSiteMapNodeAttribute or DynamicNodeProvider.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFileNestedDynamicNodeRecursion</td>
+<td>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFileNested&crarr;<br/>DynamicNodeRecursion</td>
 <td>No</td>
 <td>false</td>
 <td>Enables the V3 behavior of calling an XML nested dynamic node N + 1 of the parent dynamic node provider. We don't recommend using this setting unless your upgraded application requires it to function.</td>
