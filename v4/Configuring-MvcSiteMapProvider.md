@@ -54,7 +54,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>The sitemap XML file to use.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>ScanAssembliesForSiteMapNodes</td>
+<td>MvcSiteMapProvider_&crarr;<br/>ScanAssemblies&crarr;<br/>ForSiteMapNodes</td>
 <td>No</td>
 <td>false; NuGet packages enable this automatically</td>
 <td>Scan assemblies for sitemap nodes defined in code?</td>
@@ -91,7 +91,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools that register their own areas are not considered as part of the application.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>DefaultSiteMapNodeVisibiltyProvider</td>
+<td>MvcSiteMapProvider_&crarr;<br/>DefaultSiteMapNode&crarr;<br/>VisibiltyProvider</td>
 <td>No</td>
 <td>none; defaults to true</td>
 <td>Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
@@ -127,7 +127,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Enables parsing of the .sitemap XML file. If you set this to false, ScanAssembliesForSiteMapNodes must be set to true. You can safely delete the .sitemap file if this is set to false.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>IncludeRootNodeFromSiteMapFile</td>
+<td>MvcSiteMapProvider_&crarr;<br/>IncludeRootNode&crarr;<br/>FromSiteMapFile</td>
 <td>No</td>
 <td>true</td>
 <td>Include the root node from the .sitemap XML file? This option allows you to skip processing the root node in XML and configure it using either MvcSiteMapNodeAttribute or DynamicNodeProvider.</td>
