@@ -26,6 +26,7 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_CacheDuration" value="5"/>
     <add key="MvcSiteMapProvider_ControllerTypeResolverAreaNamespacesToIgnore" value=""/>
     <add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value=""/>
+    <add key="MvcSiteMapProvider_VisibilityAffectsDescendants" value="true"/>
     <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="false"/>
     <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
     <add key="MvcSiteMapProvider_EnableSitemapsXml" value="true"/>
@@ -33,10 +34,11 @@ When the DI container starts, it reads settings from the web.config file and use
     <add key="MvcSiteMapProvider_EnableSiteMapFile" value="true"/>
     <add key="MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile" value="true"/>
     <add key="MvcSiteMapProvider_EnableSiteMapFileNestedDynamicNodeRecursion" value="false"/>
+    <add key="MvcSiteMapProvider_UseTitleIfDescriptionNotProvided" value="true"/>
 </appSettings>
 ```
 
-<table>
+<table cellpadding="0" cellspacing="0" border="0">
 <tbody>
 <tr>
 <th>Directive<br/>(all directives start with MvcSiteMapProvider_)</th><th>Req'd</th><th>Default</th><th>Description</th>
@@ -97,6 +99,13 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
 </tr>
 <tr>
+<td>MvcSiteMapProvider_&crarr;<br/>VisibilityAffects&crarr;<br/>Descendants</td>
+<td>No</td>
+<td>true</td>
+<td>Determines whether the child nodes will inherit the visibility from the parent node (if true) or 
+if they always respect the value from the visibility provider (if false).</td>
+</tr>
+<tr>
 <td>MvcSiteMapProvider_&crarr;<br/>SecurityTrimmingEnabled</td>
 <td>No</td>
 <td>false</td>
@@ -138,8 +147,16 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>false</td>
 <td>Enables the V3 behavior of calling an XML nested dynamic node N + 1 of the parent dynamic node provider. We don't recommend using this setting unless your upgraded application requires it to function.</td>
 </tr>
+<tr>
+<td>MvcSiteMapProvider_&crarr;<br/>UseTitleIfDescription&crarr;<br/>NotProvided</td>
+<td>No</td>
+<td>true</td>
+<td>If true, sets the default value of the Description property to the same value as Title if no value is provided explicitly for Description.</td>
+</tr>
 </tbody>
 </table>
+
+
 
 > **Note:** Early beta versions of MvcSiteMapProvider 4.0.0 had the ability to register EnableLocalization and SecurityTrimmingEnabled settings inside the Mvc.sitemap file. These settings were moved to appSettings and are no longer supported in Mvc.sitemap.
 
