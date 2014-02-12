@@ -20,7 +20,7 @@ The following attributes can be given on an XML node element:<br/>
 <table>
 <tbody>
 <tr>
-<th>Attribute </th><th>Required? </th><th>Default </th><th>Description </th>
+<th>Attribute</th><th>Req'd</th><th>Default</th><th>Description</th>
 </tr>
 <tr>
 <td>key</td>
