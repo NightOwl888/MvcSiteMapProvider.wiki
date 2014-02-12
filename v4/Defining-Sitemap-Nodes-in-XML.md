@@ -17,7 +17,7 @@ The following is a simple sitemap XML file that can be used with the MvcSiteMapP
 The following attributes can be given on an XML node element:<br/>
 <!-- table markdown could be further simplified to use PHP Markdown Tables:
      http://michelf.com/projects/php-markdown/extra/#table -->
-<table>
+<table cellpadding="0" cellspacing="0" border="0">
 <tbody>
 <tr>
 <th>Attribute</th><th>Req'd</th><th>Default</th><th>Description</th>
