@@ -39,7 +39,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <table>
 <tbody>
 <tr>
-<th>Directive<br/>(all directives start with MvcSiteMapProvider_)</th><th>Required?</th><th>Default</th><th>Description</th>
+<th>Directive<br/>(all directives start with MvcSiteMapProvider_)</th><th>Req'd</th><th>Default</th><th>Description</th>
 </tr>
 <tr>
 <td>MvcSiteMapProvider_&crarr;<br/>UseExternalDIContainer</td>
