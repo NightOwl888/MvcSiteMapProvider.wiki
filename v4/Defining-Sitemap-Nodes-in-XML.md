@@ -92,7 +92,7 @@ The following attributes can be given on an XML node element:<br/>
 <td>inheritedRouteParameters</td>
 <td>No</td>
 <td>(empty)</td>
-<td>Route parameters that should be inherited from the parent sitemap node. This is not a replacement for the SiteMapPreserveRouteDataAttribute.</td>
+<td>Route parameters that should be inherited from the parent sitemap node.</td>
 </tr>
 <tr>
 <td>dynamicNodeProvider</td>
@@ -110,7 +110,7 @@ The following attributes can be given on an XML node element:<br/>
 <td>visibilityProvider</td>
 <td>No</td>
 <td>(empty); returns true</td>
-<td>Class that will be used to determine visibility for a sitemap node. Default setting can be overridden by the configuration/appSettings value "MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider".</td>
+<td>Class that will be used to determine visibility for a sitemap node. Default setting can be overridden by the configuration/appSettings value "MvcSiteMapProvider_&arr;<br/>DefaultSiteMapNode&arr;<br/>VisibiltyProvider".</td>
 </tr>
 <tr>
 <td>visibility</td>
