@@ -70,6 +70,7 @@ The above configuration will ***not*** be picked up by MvcSiteMapProvider v4. In
     <add key="MvcSiteMapProvider_CacheDuration" value="5"/>
     <add key="MvcSiteMapProvider_ControllerTypeResolverAreaNamespacesToIgnore" value=""/>
     <add key="MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" value=""/>
+    <add key="MvcSiteMapProvider_VisibilityAffectsDescendants" value="true"/>
     <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="false"/>
     <add key="MvcSiteMapProvider_EnableLocalization" value="true"/>
     <add key="MvcSiteMapProvider_EnableSitemapsXml" value="true"/>
@@ -77,6 +78,7 @@ The above configuration will ***not*** be picked up by MvcSiteMapProvider v4. In
     <add key="MvcSiteMapProvider_EnableSiteMapFile" value="true"/>
     <add key="MvcSiteMapProvider_IncludeRootNodeFromSiteMapFile" value="true"/>
     <add key="MvcSiteMapProvider_EnableSiteMapFileNestedDynamicNodeRecursion" value="false"/>
+    <add key="MvcSiteMapProvider_UseTitleIfDescriptionNotProvided" value="true"/>
 </appSettings>
 ```
 
