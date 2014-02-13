@@ -28,7 +28,7 @@ To exclude the attribute "type" in our example above example, you can add the na
 </appSettings>
 ```
 
-If using an external DI container, this setting can be found on the constructor of the SiteMapXmlReservedAttributeNameProvider in a parameter named "attributesToIgnore", which is type ```IEnumerable<string>```.
+If using an external DI container, this setting can be found on the constructor of the ReservedAttributeNameProvider in a parameter named "attributesToIgnore", which is type ```IEnumerable<string>```.
 
 Now when the URL is generated, it will no longer include the "type" attribute: "/Product/Details/45".
 
