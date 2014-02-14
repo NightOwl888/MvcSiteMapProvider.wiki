@@ -3,7 +3,7 @@
 
 ---
 
-Want to contribute? See our [Contributing to MvcSiteMapProvider] (Contributing-to-MvcSiteMapProvider) guide.
+Want to contribute? See our [Contributing to MvcSiteMapProvider] (https://github.com/maartenba/MvcSiteMapProvider/blob/master/CONTRIBUTING.md) guide.
 
 ---
 
