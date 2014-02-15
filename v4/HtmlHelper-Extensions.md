@@ -60,11 +60,13 @@ When creating your own templates for MvcSiteMapProvider's helpers, the following
 </tr>
 <tr>
 <td>Html.MvcSiteMap().Menu()</td>
-<td><em>MvcSiteMapProvider.Web.Html.Models.MenuHelperModel</em> and <em>MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModel</em></td>
+<td><em>MvcSiteMapProvider.Web.Html.Models.MenuHelperModel</em>, 
+<em>MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModelList</em> and <em>MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModel</em></td>
 </tr>
 <tr>
 <td>Html.MvcSiteMap().SiteMap()</td>
-<td><em>MvcSiteMapProvider.Web.Html.Models.SiteMapHelperModel</em> and <em>MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModel</em></td>
+<td><em>MvcSiteMapProvider.Web.Html.Models.SiteMapHelperModel</em>, 
+<em>MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModelList</em> and <em>MvcSiteMapProvider.Web.Html.Models.SiteMapNodeModel</em></td>
 </tr>
 <tr>
 <td>Html.MvcSiteMap().SiteMapPath()</td>
