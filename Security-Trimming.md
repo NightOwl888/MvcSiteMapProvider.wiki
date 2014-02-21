@@ -1,4 +1,4 @@
-Security trimming is the ability of MvcSiteMapProvider to change the visibility of nodes according to an external security scheme. MvcSiteMapProvider does not actually handle security, it simply shows or hides nodes according to an external security context.
+Security trimming is the ability of MvcSiteMapProvider to change the visibility of nodes according to an external security scheme. MvcSiteMapProvider does not actually provide security, it simply shows or hides nodes according to an external security context. The MVC controller actions, pages, or other resources that those nodes represent must be secured using the built-in features of MVC, ASP.NET, and/or IIS otherwise the URLs will still be available even if the nodes that represent them are not visible.
 
 ### Enabling Security Trimming
 
@@ -18,13 +18,13 @@ bool securityTrimmingEnabled = true; // Near the top of the module
 
 This parameter is passed into the constructor of the SiteMapBuilderSet class.
 
-### MVC Security Primer
+### ASP.NET MVC Security Primer
 
 The recommended way to configure security in MVC is to use the [AuthorizeAttribute](http://msdn.microsoft.com/en-us/library/system.web.mvc.authorizeattribute%28v=vs.118%29.aspx), or a class that inherits AuthorizeAttribute.
 
-The AuthorizeAttribute can be applied to controllers and actions to specify what roles (or users) have access to the resource (controller or action). If you don't specify a user or role, then all logged in users will have access.
+The AuthorizeAttribute can be applied to controllers and actions to specify what roles (or users) have access to the resource (controller or action). If you don't specify a user or role on the AuthorizeAttribute, then all logged in users will have access.
 
-It is usually best if you register AuthorizeAttribute in your global filters, which will make all of your pages require a logged on user by default. Then you can decorate only the actions you want unauthenticated users to access with the [AllowAnonymousAttribute](http://msdn.microsoft.com/en-us/library/system.web.http.allowanonymousattribute%28v=vs.118%29.aspx). If you do it this way, you enable "white list" security. That is, everything is secure except for what you see the AllowAnonymousAttribute on.
+It is usually best if you register AuthorizeAttribute in your global filters, which will make all of your pages require a logged on user by default. Then you can decorate only the actions you want unauthenticated users to access with the [AllowAnonymousAttribute](http://msdn.microsoft.com/en-us/library/system.web.http.allowanonymousattribute%28v=vs.118%29.aspx). If you do it this way, you enable "white list" security. That is, everything is secure except for what you specifically "white list" using the AllowAnonymousAttribute.
 
 ```c#
 public class FilterConfig
@@ -74,7 +74,9 @@ Do note, however, that a child node cannot have lower restrictions than a parent
 
 ### Subclassing AuthorizeAttribute
 
-MvcSiteMapProvider will automatically take into account classes that inherit AuthorizeAttribute if you need to customize it in some way.
+MvcSiteMapProvider will automatically take into account classes that inherit AuthorizeAttribute if you need to customize it in some way. 
+
+> **Note:** Inheriting AuthorizeAttribute is the recommended way to extend MVC security.
 
 There is just one restriction - your implementation of AuthorizeAttribute must set the filterContext.Result property to null if it succeeds and set it to a non-null value if it fails. If you override the AuthorizeCore() method only, you are covered because the [default implementation](http://aspnetwebstack.codeplex.com/SourceControl/latest#src/System.Web.Mvc/AuthorizeAttribute.cs) does this already. However, you must take this logic into account if you override the OnAuthorization() method.
 
