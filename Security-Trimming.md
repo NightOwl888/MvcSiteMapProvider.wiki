@@ -1,4 +1,4 @@
-Security trimming is the ability of MvcSiteMapProvider to change the visibility of nodes according to an external security scheme. MvcSiteMapProvider does not actually handle security, it simply shows or hides nodes.
+Security trimming is the ability of MvcSiteMapProvider to change the visibility of nodes according to an external security scheme. MvcSiteMapProvider does not actually handle security, it simply shows or hides nodes according to an external security context.
 
 ## Enabling Security Trimming
 
