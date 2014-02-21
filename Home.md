@@ -16,6 +16,7 @@ Based on areas, controller and action method names rather than hardcoded URL ref
 * [Advanced Node Visibility](Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple Navigation Paths to a Single Page](Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (Multiple-Sitemaps-in-One-Application)
+* [Security Trimming] (https://github.com/maartenba/MvcSiteMapProvider/wiki/Security-Trimming)
 
 
 [Version 3.x Documentation] (Version-3.x-Documentation)

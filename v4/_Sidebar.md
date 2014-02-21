@@ -21,6 +21,7 @@ Want to contribute? See our [Contributing to MvcSiteMapProvider] (https://github
 * [Advanced Node Visibility](Advanced-Node-Visibility-with-ISiteMapNodeVisibilityProvider)
 * [Multiple Navigation Paths to a Single Page](Multiple-Navigation-Paths-to-a-Single-Page)
 * [Multiple Sitemaps in One Application] (Multiple-Sitemaps-in-One-Application)
+* [Security Trimming] (Security-Trimming)
 
 ---
 
