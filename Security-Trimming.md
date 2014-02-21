@@ -1,24 +1,24 @@
 Security trimming is the ability of MvcSiteMapProvider to change the visibility of nodes according to an external security scheme. MvcSiteMapProvider does not actually handle security, it simply shows or hides nodes according to an external security context.
 
-## Enabling Security Trimming
+### Enabling Security Trimming
 
 By default, security trimming is disabled. To use it, the first thing you need to do is turn it on.
 
-### Internal DI (web.config)
+#### Internal DI (web.config)
 ```xml
 <appSettings>
     <add key="MvcSiteMapProvider_SecurityTrimmingEnabled" value="true"/>
 </appSettings>
 ```
 
-### External DI (MvcSiteMapProvider Module)
+#### External DI (MvcSiteMapProvider Module)
 ```c#
 bool securityTrimmingEnabled = true; // Near the top of the module
 ```
 
 This parameter is passed into the constructor of the SiteMapBuilderSet class.
 
-## MVC Security Primer
+### MVC Security Primer
 
 The recommended way to configure security in MVC is to use the [AuthorizeAttribute](http://msdn.microsoft.com/en-us/library/system.web.mvc.authorizeattribute%28v=vs.118%29.aspx), or a class that inherits AuthorizeAttribute.
 
@@ -72,13 +72,13 @@ Once you have your security settings in place and have [enabled security trimmin
 
 Do note, however, that a child node cannot have lower restrictions than a parent node in the hierarchy. This  is usually not a problem because we typically want to hide all of the descendants of a node that the user doesn't have access to. However, this is something that MVC allows that MvcSiteMapProvider does not.
 
-## Subclasses of AuthorizeAttribute
+### Subclassing AuthorizeAttribute
 
 MvcSiteMapProvider will automatically take into account classes that inherit AuthorizeAttribute if you need to customize it in some way.
 
 There is just one restriction - your implementation of AuthorizeAttribute must set the filterContext.Result property to null if it succeeds and set it to a non-null value if it fails. If you override the AuthorizeCore() method only, you are covered because the [default implementation](http://aspnetwebstack.codeplex.com/SourceControl/latest#src/System.Web.Mvc/AuthorizeAttribute.cs) does this already. However, you must take this logic into account if you override the OnAuthorization() method.
 
-## Interoperability with ASP.NET
+### Interoperability with ASP.NET
 
 Sometimes we need to be able to interact with ASP.NET forms authentication as well so we can also hide nodes that represent ASP.NET web forms that are not accessible. In this situation, you can use the roles attribute/property of the node to control which roles have access.
 
@@ -91,7 +91,7 @@ In this example, only users in the Manager and Administrator roles have access t
 
 Note that this works similarly for both Windows and Web forms authentication.
 
-## Building a Custom IAclModule
+### Building a Custom IAclModule
 
 > **Note:** The technique described in this section can only be done using an external DI container.
 
