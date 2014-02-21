@@ -158,18 +158,22 @@ this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
             .Ctor<string>("instanceName").Is("somewhereSet")
             .Ctor<bool>("securityTrimmingEnabled").Is(false)
             .Ctor<bool>("enableLocalization").Is(false)
+			.Ctor<bool>("visibilityAffectsDescendants").Is(false)
+			.Ctor<bool>("useTitleIfDescriptionNotProvided").Is(false)
             .Ctor<ISiteMapBuilder>().Is(somewhereBuilder)
             .Ctor<ICacheDetails>().Is(somewhereCacheDetails);
         x.Type<SiteMapBuilderSet>()
             .Ctor<string>("instanceName").Is("nowhereSet")
             .Ctor<bool>("securityTrimmingEnabled").Is(false)
             .Ctor<bool>("enableLocalization").Is(false)
+			.Ctor<bool>("visibilityAffectsDescendants").Is(false)
+			.Ctor<bool>("useTitleIfDescriptionNotProvided").Is(false)
             .Ctor<ISiteMapBuilder>().Is(nowhereBuilder)
             .Ctor<ICacheDetails>().Is(nowhereCacheDetails);
     });
 ```
 
-It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled and EnableLocalization are settings that will be passed to the SiteMap during its construction. We pass in our builder and cache details references as well, to ultimately get 2 individual sets of building instructions - 1 set corresponding to each XML file.
+It is important to note that we have given each SiteMapBuilderSet an instance name that will be used later in the setup. SecurityTrimmingEnabled, EnableLocalization, VisibilityAffectsDescendants, and UseTitleIfDescriptionNotProvided are settings that will be passed to the SiteMap during its construction. We pass in our builder and cache details references as well, to ultimately get 2 individual sets of building instructions - 1 set corresponding to each XML file.
 
 ### ISiteMapCacheKeyToBuilderSetMapper
 
@@ -220,192 +224,215 @@ That's it! Now each web domain will have its own sitemap that is based on a sepa
 ### Changed MvcSiteMapProviderRegistry.cs File from Example
 
 ```csharp
-    public class MvcSiteMapProviderRegistry
-        : Registry
-    {
-        public MvcSiteMapProviderRegistry()
-        {
-            //bool securityTrimmingEnabled = false;
-            //bool enableLocalization = true;
-            //string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
-            TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
-            //string[] includeAssembliesForScan = new string[] { "MvcSiteMapProvider_2_SiteMaps" };
+public class MvcSiteMapProviderRegistry
+	: Registry
+{
+	public MvcSiteMapProviderRegistry()
+	{
+		bool enableLocalization = true;
+		string absoluteFileName = HostingEnvironment.MapPath("~/Mvc.sitemap");
+		TimeSpan absoluteCacheExpiration = TimeSpan.FromMinutes(5);
+		bool visibilityAffectsDescendants = true;
+		bool useTitleIfDescriptionNotProvided = true;
+		bool securityTrimmingEnabled = false;
+		string[] includeAssembliesForScan = new string[] { "MvcSiteMapProvider_2_SiteMaps" };
 
-            var currentAssembly = this.GetType().Assembly;
-            var siteMapProviderAssembly = typeof(SiteMaps).Assembly;
-            var allAssemblies = new Assembly[] { currentAssembly, siteMapProviderAssembly };
-            var excludeTypes = new Type[] {
-                typeof(SiteMapNodeVisibilityProviderStrategy),
-                typeof(SiteMapXmlReservedAttributeNameProvider),
-                typeof(SiteMapBuilderSetStrategy),
-                typeof(ControllerTypeResolverFactory)
-            };
-            var multipleImplementationTypes = new Type[] {
-                typeof(ISiteMapNodeUrlResolver),
-                typeof(ISiteMapNodeVisibilityProvider),
-                typeof(IDynamicNodeProvider)
-            };
+		var currentAssembly = this.GetType().Assembly;
+		var siteMapProviderAssembly = typeof(SiteMaps).Assembly;
+		var allAssemblies = new Assembly[] { currentAssembly, siteMapProviderAssembly };
+		var excludeTypes = new Type[] { 
+			// Use this array to add types you wish to explicitly exclude from convention-based  
+			// auto-registration. By default all types that either match I[TypeName] = [TypeName] or 
+			// I[TypeName] = [TypeName]Adapter will be automatically wired up as long as they don't 
+			// have the [ExcludeFromAutoRegistrationAttribute].
+			//
+			// If you want to override a type that follows the convention, you should add the name 
+			// of either the implementation name or the interface that it inherits to this list and 
+			// add your manual registration code below. This will prevent duplicate registrations 
+			// of the types from occurring. 
 
-// Single implementations of interface with matching name (minus the "I").
-            CommonConventions.RegisterDefaultConventions(
-                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
-                new Assembly[] { siteMapProviderAssembly },
-                allAssemblies,
-                excludeTypes,
-                string.Empty);
+			// Example:
+			// typeof(SiteMap),
+			// typeof(SiteMapNodeVisibilityProviderStrategy)
+		};
+		var multipleImplementationTypes = new Type[]  { 
+			typeof(ISiteMapNodeUrlResolver), 
+			typeof(ISiteMapNodeVisibilityProvider), 
+			typeof(IDynamicNodeProvider) 
+		};
 
-// Multiple implementations of strategy based extension points
-            CommonConventions.RegisterAllImplementationsOfInterface(
-                (interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
-                multipleImplementationTypes,
-                allAssemblies,
-                excludeTypes,
-                "^Composite");
+		// Matching type name (I[TypeName] = [TypeName]) or matching type name + suffix Adapter (I[TypeName] = [TypeName]Adapter)
+		// and not decorated with the [ExcludeFromAutoRegistrationAttribute].
+		CommonConventions.RegisterDefaultConventions(
+			(interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+			new Assembly[] { siteMapProviderAssembly },
+			allAssemblies,
+			excludeTypes,
+			string.Empty);
 
-// Visibility Providers
-            this.For<ISiteMapNodeVisibilityProviderStrategy>().Use<SiteMapNodeVisibilityProviderStrategy>()
-                .Ctor<string>("defaultProviderName").Is(string.Empty);
+		// Multiple implementations of strategy based extension points (and not decorated with [ExcludeFromAutoRegistrationAttribute]).
+		CommonConventions.RegisterAllImplementationsOfInterface(
+			(interfaceType, implementationType) => this.For(interfaceType).Singleton().Use(implementationType),
+			multipleImplementationTypes,
+			allAssemblies,
+			excludeTypes,
+			string.Empty);
 
-// Pass in the global controllerBuilder reference
-            this.For<ControllerBuilder>()
-                .Use(x => ControllerBuilder.Current);
+		// Visibility Providers
+		this.For<ISiteMapNodeVisibilityProviderStrategy>().Use<SiteMapNodeVisibilityProviderStrategy>()
+			.Ctor<string>("defaultProviderName").Is(string.Empty);
 
-            this.For<IControllerBuilder>()
-                .Use<ControllerBuilderAdaptor>();
+		// Pass in the global controllerBuilder reference
+		this.For<ControllerBuilder>()
+			.Use(x => ControllerBuilder.Current);
 
-            this.For<IBuildManager>()
-                .Use<BuildManagerAdaptor>();
+		this.For<IControllerTypeResolverFactory>().Use<ControllerTypeResolverFactory>()
+			.Ctor<string[]>("areaNamespacesToIgnore").Is(new string[0]);
 
-            this.For<IControllerTypeResolverFactory>().Use<ControllerTypeResolverFactory>()
-                .Ctor<string[]>("areaNamespacesToIgnore").Is(new string[0]);
+		// Configure Security
+		this.For<IAclModule>().Use<CompositeAclModule>()
+			.EnumerableOf<IAclModule>().Contains(x =>
+			{
+				x.Type<AuthorizeAttributeAclModule>();
+				x.Type<XmlRolesAclModule>();
+			});
 
-// Configure Security
-            this.For<IAclModule>().Use<CompositeAclModule>()
-                .EnumerableOf<IAclModule>().Contains(x =>
-                {
-                    x.Type<AuthorizeAttributeAclModule>();
-                    x.Type<XmlRolesAclModule>();
-                });
+		// Setup cache
+		//SmartInstance<CacheDetails> cacheDetails;
 
-// Setup cache
-            //SmartInstance<CacheDetails> cacheDetails;
+		this.For<System.Runtime.Caching.ObjectCache>()
+			.Use(s => System.Runtime.Caching.MemoryCache.Default);
 
+		this.For(typeof(ICacheProvider<>)).Use(typeof(RuntimeCacheProvider<>));
 
-            this.For<System.Runtime.Caching.ObjectCache>()
-                .Use(s => System.Runtime.Caching.MemoryCache.Default);
+		//var cacheDependency =
+		//    this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+		//        .Ctor<string>("fileName").Is(absoluteFileName);
 
-            this.For(typeof(ICacheProvider<>)).Use(typeof(RuntimeCacheProvider<>));
+		//cacheDetails =
+		//    this.For<ICacheDetails>().Use<CacheDetails>()
+		//        .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+		//        .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+		//        .Ctor<ICacheDependency>().Is(cacheDependency);
+		
+		/********************************* New Code *********************************/
+		
+		var somewhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+			.Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
 
-            //var cacheDependency =
-            //    this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
-            //        .Ctor<string>("fileName").Is(absoluteFileName);
+		var nowhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
+			.Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
 
-            //cacheDetails =
-            //    this.For<ICacheDetails>().Use<CacheDetails>()
-            //        .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
-            //        .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
-            //        .Ctor<ICacheDependency>().Is(cacheDependency);
+		var somewhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
+			.Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+			.Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+			.Ctor<ICacheDependency>().Is(somewhereCacheDependency);
 
-            var somewhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
-                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+		var nowhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
+			.Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
+			.Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
+			.Ctor<ICacheDependency>().Is(nowhereCacheDependency);
+		
+		/****************************** End New Code *********************************/
+		
 
-            var nowhereCacheDependency = this.For<ICacheDependency>().Use<RuntimeFileCacheDependency>()
-                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
-
-            var somewhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
-                .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
-                .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
-                .Ctor<ICacheDependency>().Is(somewhereCacheDependency);
-
-            var nowhereCacheDetails = this.For<ICacheDetails>().Use<CacheDetails>()
-                .Ctor<TimeSpan>("absoluteCacheExpiration").Is(absoluteCacheExpiration)
-                .Ctor<TimeSpan>("slidingCacheExpiration").Is(TimeSpan.MinValue)
-                .Ctor<ICacheDependency>().Is(nowhereCacheDependency);
-
-// Configure the visitors
-            this.For<ISiteMapNodeVisitor>()
-                .Use<UrlResolvingSiteMapNodeVisitor>();
+		// Configure the visitors
+		this.For<ISiteMapNodeVisitor>()
+			.Use<UrlResolvingSiteMapNodeVisitor>();
 
 
-// Prepare for our node providers
-            //var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-            //               .Ctor<string>("fileName").Is(absoluteFileName);
+		// Prepare for our node providers
+		var xmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
+					   .Ctor<string>("fileName").Is(absoluteFileName);
 
-            var somewhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/somewhere.sitemap"));
+		this.For<IReservedAttributeNameProvider>().Use<ReservedAttributeNameProvider>()
+			.Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
 
-            var nowhereXmlSource = this.For<IXmlSource>().Use<FileXmlSource>()
-                .Ctor<string>("fileName").Is(HostingEnvironment.MapPath("~/nowhere.sitemap"));
+		// Register the sitemap node providers
+		//var siteMapNodeProvider = this.For<ISiteMapNodeProvider>().Use<CompositeSiteMapNodeProvider>()
+		//    .EnumerableOf<ISiteMapNodeProvider>().Contains(x =>
+		//    {
+		//        x.Type<XmlSiteMapNodeProvider>()
+		//            .Ctor<bool>("includeRootNode").Is(true)
+		//            .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
+		//            .Ctor<IXmlSource>().Is(xmlSource);
+		//        x.Type<ReflectionSiteMapNodeProvider>()
+		//            .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
+		//            .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
+		//    });
 
-            this.For<ISiteMapXmlReservedAttributeNameProvider>().Use<SiteMapXmlReservedAttributeNameProvider>()
-                .Ctor<IEnumerable<string>>("attributesToIgnore").Is(new string[0]);
+		/********************************* New Code *********************************/
+		
+		var somewhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
+			.Ctor<bool>("includeRootNode").Is(true)
+			.Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
+			.Ctor<IXmlSource>().Is(somewhereXmlSource);
 
-// Register the sitemap node providers
-            //var siteMapNodeProvider = this.For<ISiteMapNodeProvider>().Use<CompositeSiteMapNodeProvider>()
-            //    .EnumerableOf<ISiteMapNodeProvider>().Contains(x =>
-            //    {
-            //        x.Type<XmlSiteMapNodeProvider>()
-            //            .Ctor<bool>("includeRootNode").Is(true)
-            //            .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
-            //            .Ctor<IXmlSource>().Is(xmlSource);
-            //        x.Type<ReflectionSiteMapNodeProvider>()
-            //            .Ctor<IEnumerable<string>>("includeAssemblies").Is(includeAssembliesForScan)
-            //            .Ctor<IEnumerable<string>>("excludeAssemblies").Is(new string[0]);
-            //    });
+		var nowhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
+			.Ctor<bool>("includeRootNode").Is(true)
+			.Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
+			.Ctor<IXmlSource>().Is(nowhereXmlSource);
+			
+		/****************************** End New Code *********************************/
 
-            var somewhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
-                .Ctor<bool>("includeRootNode").Is(true)
-                .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
-                .Ctor<IXmlSource>().Is(somewhereXmlSource);
+		// Register the sitemap builders
+		//var builder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+			.Ctor<ISiteMapNodeProvider>().Is(siteMapNodeProvider);
+		
+		/********************************* New Code *********************************/
+		
+		var somewhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+			.Ctor<ISiteMapNodeProvider>().Is(somewhereNodeProvider);
 
-            var nowhereNodeProvider = this.For<ISiteMapNodeProvider>().Use<XmlSiteMapNodeProvider>()
-                .Ctor<bool>("includeRootNode").Is(true)
-                .Ctor<bool>("useNestedDynamicNodeRecursion").Is(false)
-                .Ctor<IXmlSource>().Is(nowhereXmlSource);
+		var nowhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
+			.Ctor<ISiteMapNodeProvider>().Is(nowhereNodeProvider);
+			
+		/****************************** End New Code *********************************/
 
-// Register the sitemap builders
-            //var builder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
-            //    .Ctor<ISiteMapNodeProvider>().Is(siteMapNodeProvider);
 
-            var somewhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
-                .Ctor<ISiteMapNodeProvider>().Is(somewhereNodeProvider);
+		// Configure the builder sets
+		//this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
+		//    .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
+		//    {
+		//        x.Type<SiteMapBuilderSet>()
+		//            .Ctor<string>("instanceName").Is("default")
+		//            .Ctor<bool>("securityTrimmingEnabled").Is(securityTrimmingEnabled)
+		//            .Ctor<bool>("enableLocalization").Is(enableLocalization)
+		//			  .Ctor<bool>("visibilityAffectsDescendants").Is(visibilityAffectsDescendants)
+		//			  .Ctor<bool>("useTitleIfDescriptionNotProvided").Is(useTitleIfDescriptionNotProvided)
+		//            .Ctor<ISiteMapBuilder>().Is(builder)
+		//            .Ctor<ICacheDetails>().Is(cacheDetails);
+		//    });
 
-            var nowhereBuilder = this.For<ISiteMapBuilder>().Use<SiteMapBuilder>()
-                .Ctor<ISiteMapNodeProvider>().Is(nowhereNodeProvider);
+		/********************************* New Code *********************************/
+		
+		this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
+			.EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
+			{
+				x.Type<SiteMapBuilderSet>()
+					.Ctor<string>("instanceName").Is("somewhereSet")
+					.Ctor<bool>("securityTrimmingEnabled").Is(false)
+					.Ctor<bool>("enableLocalization").Is(false)
+					.Ctor<bool>("visibilityAffectsDescendants").Is(false)
+					.Ctor<bool>("useTitleIfDescriptionNotProvided").Is(false)
+					.Ctor<ISiteMapBuilder>().Is(somewhereBuilder)
+					.Ctor<ICacheDetails>().Is(somewhereCacheDetails);
+				x.Type<SiteMapBuilderSet>()
+					.Ctor<string>("instanceName").Is("nowhereSet")
+					.Ctor<bool>("securityTrimmingEnabled").Is(false)
+					.Ctor<bool>("enableLocalization").Is(false)
+					.Ctor<bool>("visibilityAffectsDescendants").Is(false)
+					.Ctor<bool>("useTitleIfDescriptionNotProvided").Is(false)
+					.Ctor<ISiteMapBuilder>().Is(nowhereBuilder)
+					.Ctor<ICacheDetails>().Is(nowhereCacheDetails);
+			});
 
-// Configure the builder sets
-            //this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
-            //    .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
-            //    {
-            //        x.Type<SiteMapBuilderSet>()
-            //            .Ctor<string>("instanceName").Is("default")
-            //            .Ctor<bool>("securityTrimmingEnabled").Is(securityTrimmingEnabled)
-            //            .Ctor<bool>("enableLocalization").Is(enableLocalization)
-            //            .Ctor<ISiteMapBuilder>().Is(builder)
-            //            .Ctor<ICacheDetails>().Is(cacheDetails);
-            //    });
-
-            this.For<ISiteMapBuilderSetStrategy>().Use<SiteMapBuilderSetStrategy>()
-                .EnumerableOf<ISiteMapBuilderSet>().Contains(x =>
-                {
-                    x.Type<SiteMapBuilderSet>()
-                        .Ctor<string>("instanceName").Is("somewhereSet")
-                        .Ctor<bool>("securityTrimmingEnabled").Is(false)
-                        .Ctor<bool>("enableLocalization").Is(false)
-                        .Ctor<ISiteMapBuilder>().Is(somewhereBuilder)
-                        .Ctor<ICacheDetails>().Is(somewhereCacheDetails);
-                    x.Type<SiteMapBuilderSet>()
-                        .Ctor<string>("instanceName").Is("nowhereSet")
-                        .Ctor<bool>("securityTrimmingEnabled").Is(false)
-                        .Ctor<bool>("enableLocalization").Is(false)
-                        .Ctor<ISiteMapBuilder>().Is(nowhereBuilder)
-                        .Ctor<ICacheDetails>().Is(nowhereCacheDetails);
-                });
-
-// Configure our custom builder set mapper
-            this.For<ISiteMapCacheKeyToBuilderSetMapper>().Use<CustomSiteMapCacheKeyToBuilderSetMapper>();
-        }
-    }
+		// Configure our custom builder set mapper
+		this.For<ISiteMapCacheKeyToBuilderSetMapper>().Use<CustomSiteMapCacheKeyToBuilderSetMapper>();
+		
+		/****************************** End New Code *********************************/
+	}
+}
 ```
 
 ### Referencing a Specific SiteMap
