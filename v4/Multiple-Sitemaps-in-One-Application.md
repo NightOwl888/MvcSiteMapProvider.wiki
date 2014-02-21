@@ -208,6 +208,14 @@ Now that we have that class implemented, we just need to go back to our Composit
 this.For<ISiteMapCacheKeyToBuilderSetMapper>().Use<CustomSiteMapCacheKeyToBuilderSetMapper>();
 ```
 
+While not strictly required, you should also remove the default SiteMapCacheKeyToBuilderSetMapper from auto-registration. This will ensure you only have 1 type registered with StructureMap instead of 2.
+
+```csharp
+var excludeTypes = new Type[] { 
+	typeof(SiteMapCacheKeyToBuilderSetMapper)
+};
+```
+
 ### XML Validation
 
 If using one of the MvcSiteMapProvider.MVC[x].DI.[ContainerName] NuGet packages, the XML file is validated during application startup in the /App_Start/MvcSiteMapProviderConfig.cs file. This validation step can be eliminated, if desired, but for our example we will be changing it to validate our 2 new .sitemap files.
@@ -254,6 +262,10 @@ public class MvcSiteMapProviderRegistry
 			// Example:
 			// typeof(SiteMap),
 			// typeof(SiteMapNodeVisibilityProviderStrategy)
+
+			/********************************* New Code *********************************/
+			typeof(SiteMapCacheKeyToBuilderSetMapper)
+			/****************************** End New Code *********************************/
 		};
 		var multipleImplementationTypes = new Type[]  { 
 			typeof(ISiteMapNodeUrlResolver), 
