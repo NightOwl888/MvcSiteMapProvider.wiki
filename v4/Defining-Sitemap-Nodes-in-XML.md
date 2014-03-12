@@ -86,11 +86,11 @@ The value may be an absolute URL (to the current site or to an external site), r
 <tr>
 <td><h5>imageUrlProtocol</h5></td>
 <td>Cond.</td>
-<td>(empty); http if imageUrlHostName attribute supplied</td>
+<td>(empty); protocol of current request if imageUrlHostName attribute supplied</td>
 </tr>
 </tr>
 <td colspan="3">The protocol that will be used to generate the imageUrl, such as http, https, or ftp. 
-Defaults to "http" if imageUrlHostName attribute is supplied. Set to "*" to use the protocol of the current request.</td>
+Defaults to the protocol of the current request if imageUrlHostName attribute is supplied.</td>
 </tr>
 <tr>
 <td><h5>imageUrlHostName</h5></td>
