@@ -170,7 +170,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <tr>
 <td><h5>urlResolver</h5></td>
 <td>No</td>
-<td>Sitemap provider's<br/>SiteMapNodeUrlResolver<br/>instance</td>
+<td>Sitemap provider's SiteMapNodeUrlResolver instance</td>
 </tr>
 </tr>
 <td colspan="3">Class that will be used to generate URLs for sitemap nodes.</td>
