@@ -69,7 +69,7 @@ When the DI container starts, it reads settings from the web.config file and use
 </tr>
 <tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>ExcludeAssembliesForScan</h5></td>
+<td><h5>MvcSiteMapProvider_ExcludeAssembliesForScan</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -77,7 +77,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td colspan="3">Comma-separated list of assemblies that should be skipped when scanAssembliesForSiteMapNodes is enabled. Note that all assemblies in the ~/bin folder except those referenced in the excludeAssembliesForScan attribute are scanned for sitemap nodes.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>IncludeAssembliesForScan</h5></td>
+<td><h5>MvcSiteMapProvider_IncludeAssembliesForScan</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
