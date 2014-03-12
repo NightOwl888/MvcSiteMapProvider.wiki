@@ -41,117 +41,153 @@ When the DI container starts, it reads settings from the web.config file and use
 <table cellpadding="0" cellspacing="0" border="0">
 <tbody>
 <tr>
-<th>Directive<br/>(all directives start with MvcSiteMapProvider_)</th><th>Req'd</th><th>Default</th><th>Description</th>
+<th>Directive</th><th>Required?</th><th>Default</th>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>UseExternalDIContainer</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>UseExternalDIContainer</h5></td>
 <td>No</td>
 <td>false</td>
-<td>Whether to use the internal DI container (false) or use an external one (true). If true, all other appSettings values are ignored - it is assumed that all configuration will be done by the external DI container.</td>
+</tr>
+</tr>
+<td colspan="3">Whether to use the internal DI container (false) or use an external one (true). If true, all other appSettings values are ignored - it is assumed that all configuration will be done by the external DI container.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>SiteMapFileName</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>SiteMapFileName</h5></td>
 <td>No</td>
 <td>~/Mvc.sitemap</td>
-<td>The sitemap XML file to use.</td>
+</tr>
+</tr>
+<td colspan="3">The sitemap XML file to use.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>ScanAssemblies&crarr;<br/>ForSiteMapNodes</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>ScanAssembliesForSiteMapNodes</h5></td>
 <td>No</td>
 <td>false; NuGet packages enable this automatically</td>
-<td>Scan assemblies for sitemap nodes defined in code?</td>
+</tr>
+</tr>
+<td colspan="3">Scan assemblies for sitemap nodes defined in code?</td>
 </tr>
 <tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>ExcludeAssembliesForScan</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>ExcludeAssembliesForScan</h5></td>
 <td>No</td>
 <td>(empty)</td>
-<td>Comma-separated list of assemblies that should be skipped when scanAssembliesForSiteMapNodes is enabled. Note that all assemblies in the ~/bin folder except those referenced in the excludeAssembliesForScan attribute are scanned for sitemap nodes.</td>
+</tr>
+</tr>
+<td colspan="3">Comma-separated list of assemblies that should be skipped when scanAssembliesForSiteMapNodes is enabled. Note that all assemblies in the ~/bin folder except those referenced in the excludeAssembliesForScan attribute are scanned for sitemap nodes.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>IncludeAssembliesForScan</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>IncludeAssembliesForScan</h5></td>
 <td>No</td>
 <td>(empty)</td>
-<td>Comma-separated list of assemblies that should be included when scanAssembliesForSiteMapNodes is enabled. Note that only assemblies referenced in the includeAssembliesForScan attribute are scanned for sitemap nodes.</td>
+</tr>
+</tr>
+<td colspan="3">Comma-separated list of assemblies that should be included when scanAssembliesForSiteMapNodes is enabled. Note that only assemblies referenced in the includeAssembliesForScan attribute are scanned for sitemap nodes.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>AttributesToIgnore</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>AttributesToIgnore</h5></td>
 <td>No</td>
 <td>(empty)</td>
-<td>Comma-separated list of attributes defined on a sitemap node that should be ignored by the MvcSiteMapProvider.</td>
+</tr>
+</tr>
+<td colspan="3">Comma-separated list of attributes defined on a sitemap node that should be ignored by the MvcSiteMapProvider.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>CacheDuration</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>CacheDuration</h5></td>
 <td>No</td>
 <td>5</td>
-<td>Number of minutes the sitemap is cached on the server before refreshing nodes.</td>
+</tr>
+</tr>
+<td colspan="3">Number of minutes the sitemap is cached on the server before refreshing nodes.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>ControllerTypeResolver&crarr;<br/>AreaNamespacesToIgnore</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>ControllerTypeResolverAreaNamespacesToIgnore</h5></td>
 <td>No</td>
 <td>(empty)</td>
-<td>Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools that register their own areas are not considered as part of the application.</td>
+</tr>
+</tr>
+<td colspan="3">Pipe or semi-colon delimited list of namespaces to exclude from ControllerTypeResolver. Can be used to exclude areas so diagnostic tools that register their own areas are not considered as part of the application.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>DefaultSiteMapNode&crarr;<br/>VisibiltyProvider</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>DefaultSiteMapNodeVisibiltyProvider</h5></td>
 <td>No</td>
 <td>none; defaults to true</td>
-<td>Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
+</tr>
+</tr>
+<td colspan="3">Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>VisibilityAffects&crarr;<br/>Descendants</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>VisibilityAffectsDescendants</h5></td>
 <td>No</td>
 <td>true</td>
-<td>Determines whether the child nodes will inherit the visibility from the parent node (if true) or 
+</tr>
+</tr>
+<td colspan="3">Determines whether the child nodes will inherit the visibility from the parent node (if true) or 
 if they always respect the value from the visibility provider (if false).</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>SecurityTrimmingEnabled</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>SecurityTrimmingEnabled</h5></td>
 <td>No</td>
 <td>false</td>
-<td>Use security trimming? When enabled, nodes that the user can not access will not be displayed in any sitemap control.</td>
+</tr>
+</tr>
+<td colspan="3">Use security trimming? When enabled, nodes that the user can not access will not be displayed in any sitemap control.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>EnableLocalization</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableLocalization</h5></td>
 <td>No</td>
 <td>true</td>
-<td>Enables localization of sitemap nodes. This pertains to the Title, Description, ImageUrl, and any custom attributes.</td>
+</tr>
+</tr>
+<td colspan="3">Enables localization of sitemap nodes. This pertains to the Title, Description, ImageUrl, and any custom attributes.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>EnableSitemapsXml</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableSitemapsXml</h5></td>
 <td>No</td>
 <td>true</td>
-<td>Registers the route "/sitemap.xml" for the XmlSiteMapController, effectively enabling it.</td>
+</tr>
+</tr>
+<td colspan="3">Registers the route "/sitemap.xml" for the XmlSiteMapController, effectively enabling it.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>EnableResolvedUrlCaching</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableResolvedUrlCaching</h5></td>
 <td>No</td>
 <td>true</td>
-<td>Enables shared caching of the URLs so they are not resolved on every request. If enabled, this setting can be overridden in the node configuration by setting the cacheResolvedUrl attribute/property to false (default is true). Disabling URL resolution caching is required in order for per-request changes to the `RouteValues` dictionary to affect the URL (except when using PreservedRouteParameters).</td>
+</tr>
+</tr>
+<td colspan="3">Enables shared caching of the URLs so they are not resolved on every request. If enabled, this setting can be overridden in the node configuration by setting the cacheResolvedUrl attribute/property to false (default is true). Disabling URL resolution caching is required in order for per-request changes to the `RouteValues` dictionary to affect the URL (except when using PreservedRouteParameters).</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFile</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFile</h5></td>
 <td>No</td>
 <td>true</td>
-<td>Enables parsing of the .sitemap XML file. If you set this to false, ScanAssembliesForSiteMapNodes must be set to true. You can safely delete the .sitemap file if this is set to false.</td>
+</tr>
+</tr>
+<td colspan="3">Enables parsing of the .sitemap XML file. If you set this to false, ScanAssembliesForSiteMapNodes must be set to true. You can safely delete the .sitemap file if this is set to false.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>IncludeRootNode&crarr;<br/>FromSiteMapFile</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>IncludeRootNodeFromSiteMapFile</h5></td>
 <td>No</td>
 <td>true</td>
-<td>Include the root node from the .sitemap XML file? This option allows you to skip processing the root node in XML and configure it using either MvcSiteMapNodeAttribute or DynamicNodeProvider.</td>
+</tr>
+</tr>
+<td colspan="3">Include the root node from the .sitemap XML file? This option allows you to skip processing the root node in XML and configure it using either MvcSiteMapNodeAttribute or DynamicNodeProvider.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFileNested&crarr;<br/>DynamicNodeRecursion</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFileNestedDynamicNodeRecursion</h5></td>
 <td>No</td>
 <td>false</td>
-<td>Enables the V3 behavior of calling an XML nested dynamic node N + 1 of the parent dynamic node provider. We don't recommend using this setting unless your upgraded application requires it to function.</td>
+</tr>
+</tr>
+<td colspan="3">Enables the V3 behavior of calling an XML nested dynamic node N + 1 of the parent dynamic node provider. We don't recommend using this setting unless your upgraded application requires it to function.</td>
 </tr>
 <tr>
-<td>MvcSiteMapProvider_&crarr;<br/>UseTitleIfDescription&crarr;<br/>NotProvided</td>
+<td><h5>MvcSiteMapProvider_&crarr;<br/>UseTitleIfDescriptionNotProvided</h5></td>
 <td>No</td>
 <td>true</td>
-<td>If true, sets the default value of the Description property to the same value as Title if no value is provided explicitly for Description.</td>
+</tr>
+</tr>
+<td colspan="3">If true, sets the default value of the Description property to the same value as Title if no value is provided explicitly for Description.</td>
 </tr>
 </tbody>
 </table>
