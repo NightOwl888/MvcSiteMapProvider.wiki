@@ -40,7 +40,9 @@ When the DI container starts, it reads settings from the web.config file and use
 
 <table cellpadding="0" cellspacing="0" border="0">
 <tbody>
-
+<tr>
+<th colspan="3"><h3>Web.config Settings</h3></th>
+</tr>
 <tr>
 <th>Required?</th><th>Default</th><th>Description</th>
 </tr>
