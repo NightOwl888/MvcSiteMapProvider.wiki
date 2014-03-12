@@ -65,9 +65,8 @@ When the DI container starts, it reads settings from the web.config file and use
 <td>false; NuGet packages enable this automatically</td>
 </tr>
 </tr>
-<td colspan="3">Scan assemblies for sitemap nodes defined in code?</td>
+<td colspan="3">Set to 'true' to enable scanning for [MvcSiteMapNode] attribute. If not using [MvcSiteMapNode] attribute in your project, it is recommended that you set this to 'false' to reduce overhead associated with using .NET Reflection to scan for attributes.</td>
 </tr>
-<tr>
 <tr>
 <td><h5>MvcSiteMapProvider_ExcludeAssembliesForScan</h5></td>
 <td>No</td>
