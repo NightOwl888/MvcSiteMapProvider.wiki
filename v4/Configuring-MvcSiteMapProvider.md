@@ -44,7 +44,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <th>Directive</th><th>Required?</th><th>Default</th>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>UseExternalDIContainer</h5></td>
+<td><h5>MvcSiteMapProvider_UseExternalDIContainer</h5></td>
 <td>No</td>
 <td>false</td>
 </tr>
@@ -52,7 +52,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td colspan="3">Whether to use the internal DI container (false) or use an external one (true). If true, all other appSettings values are ignored - it is assumed that all configuration will be done by the external DI container.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>SiteMapFileName</h5></td>
+<td><h5>MvcSiteMapProvider_SiteMapFileName</h5></td>
 <td>No</td>
 <td>~/Mvc.sitemap</td>
 </tr>
@@ -85,7 +85,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td colspan="3">Comma-separated list of assemblies that should be included when scanAssembliesForSiteMapNodes is enabled. Note that only assemblies referenced in the includeAssembliesForScan attribute are scanned for sitemap nodes.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>AttributesToIgnore</h5></td>
+<td><h5>MvcSiteMapProvider_AttributesToIgnore</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -93,7 +93,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td colspan="3">Comma-separated list of attributes defined on a sitemap node that should be ignored by the MvcSiteMapProvider.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>CacheDuration</h5></td>
+<td><h5>MvcSiteMapProvider_CacheDuration</h5></td>
 <td>No</td>
 <td>5</td>
 </tr>
@@ -117,7 +117,7 @@ When the DI container starts, it reads settings from the web.config file and use
 <td colspan="3">Default class that will be used to determine visibility for a sitemap node. Can be overridden at the mvcSiteMapNode level.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>VisibilityAffectsDescendants</h5></td>
+<td><h5>MvcSiteMapProvider_VisibilityAffectsDescendants</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
@@ -126,7 +126,7 @@ When the DI container starts, it reads settings from the web.config file and use
 if they always respect the value from the visibility provider (if false).</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>SecurityTrimmingEnabled</h5></td>
+<td><h5>MvcSiteMapProvider_SecurityTrimmingEnabled</h5></td>
 <td>No</td>
 <td>false</td>
 </tr>
@@ -134,7 +134,7 @@ if they always respect the value from the visibility provider (if false).</td>
 <td colspan="3">Use security trimming? When enabled, nodes that the user can not access will not be displayed in any sitemap control.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableLocalization</h5></td>
+<td><h5>MvcSiteMapProvider_EnableLocalization</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
@@ -142,7 +142,7 @@ if they always respect the value from the visibility provider (if false).</td>
 <td colspan="3">Enables localization of sitemap nodes. This pertains to the Title, Description, ImageUrl, and any custom attributes.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableSitemapsXml</h5></td>
+<td><h5>MvcSiteMapProvider_EnableSitemapsXml</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
@@ -150,7 +150,7 @@ if they always respect the value from the visibility provider (if false).</td>
 <td colspan="3">Registers the route "/sitemap.xml" for the XmlSiteMapController, effectively enabling it.</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableResolvedUrlCaching</h5></td>
+<td><h5>MvcSiteMapProvider_EnableResolvedUrlCaching</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
@@ -158,7 +158,7 @@ if they always respect the value from the visibility provider (if false).</td>
 <td colspan="3">Enables shared caching of the URLs so they are not resolved on every request. If enabled, this setting can be overridden in the node configuration by setting the cacheResolvedUrl attribute/property to false (default is true). Disabling URL resolution caching is required in order for per-request changes to the `RouteValues` dictionary to affect the URL (except when using PreservedRouteParameters).</td>
 </tr>
 <tr>
-<td><h5>MvcSiteMapProvider_&crarr;<br/>EnableSiteMapFile</h5></td>
+<td><h5>MvcSiteMapProvider_EnableSiteMapFile</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
