@@ -26,7 +26,7 @@ The following attributes can be given on an XML node element:
 <th>Attribute</th><th>Required?</th><th>Default</th>
 </tr>
 <tr>
-<td><h4>title</h4></td>
+<td><h5>title</h5></td>
 <td>Yes</td>
 <td>(empty)</td>
 </tr>
@@ -34,7 +34,7 @@ The following attributes can be given on an XML node element:
 <td colspan="3">The title of the node. Localizable.</td>
 </tr>
 <tr>
-<td><h4>description</h4></td>
+<td><h5>description</h5></td>
 <td>No</td>
 <td>(value of title attribute)</td>
 </tr>
@@ -43,7 +43,7 @@ The following attributes can be given on an XML node element:
 Default can be changed to empty string by setting the configuration/appSettings value "MvcSiteMapProvider_UseTitleIfDescriptionNotProvided" in the root web.config file to "false".</td>
 </tr>
 <tr>
-<td><h4>clickable</h4></td>
+<td><h5>clickable</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
@@ -51,7 +51,7 @@ Default can be changed to empty string by setting the configuration/appSettings 
 <td colspan="3">Is the node clickable or just a grouping node?</td>
 </tr>
 <tr>
-<td><h4>visibilityProvider</h4></td>
+<td><h5>visibilityProvider</h5></td>
 <td>No</td>
 <td>(empty); returns true</td>
 </tr>
@@ -59,7 +59,7 @@ Default can be changed to empty string by setting the configuration/appSettings 
 <td colspan="3">Class that will be used to determine visibility for a sitemap node. Default setting can be overridden by the configuration/appSettings value "MvcSiteMapProvider_DefaultSiteMapNodeVisibiltyProvider" in the root web.config file.</td>
 </tr>
 <tr>
-<td><h4>visibility</h4></td>
+<td><h5>visibility</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -67,7 +67,7 @@ Default can be changed to empty string by setting the configuration/appSettings 
 <td colspan="3">Optional extra data that can be passed to a visibility provider to make convention-based visibility. Example from demo: visibility="SiteMapPathHelper,!*"</td>
 </tr>
 <tr>
-<td><h4>order</h4></td>
+<td><h5>order</h5></td>
 <td>No</td>
 <td>0</td>
 </tr>
@@ -75,7 +75,7 @@ Default can be changed to empty string by setting the configuration/appSettings 
 <td colspan="3">The sort order the node will be displayed in the Menu and SiteMap HTML helpers relative to its sibling nodes.</td>
 </tr>
 <tr>
-<td><h4>imageUrl</h4></td>
+<td><h5>imageUrl</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -84,7 +84,7 @@ Default can be changed to empty string by setting the configuration/appSettings 
 The value may be an absolute URL (to the current site or to an external site), root relative URL (starting with '/' ), or virtual application relative URL (starting with '~/' ).</td>
 </tr>
 <tr>
-<td><h4>imageUrlProtocol</h4></td>
+<td><h5>imageUrlProtocol</h5></td>
 <td>Cond.</td>
 <td>(empty); http if imageUrlHostName attribute supplied</td>
 </tr>
@@ -93,7 +93,7 @@ The value may be an absolute URL (to the current site or to an external site), r
 Defaults to "http" if imageUrlHostName attribute is supplied. Set to "*" to use the protocol of the current request.</td>
 </tr>
 <tr>
-<td><h4>imageUrlHostName</h4></td>
+<td><h5>imageUrlHostName</h5></td>
 <td>Cond.</td>
 <td>(empty); current request host name if imageUrlProtocol attribute supplied</td>
 </tr>
@@ -102,7 +102,7 @@ Defaults to "http" if imageUrlHostName attribute is supplied. Set to "*" to use 
 Defaults to the host name of the current request if imageUrlProtocol attribute is supplied.</td>
 </tr>
 <tr>
-<td><h4>targetFrame</h4></td>
+<td><h5>targetFrame</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -120,7 +120,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <th>Attribute</th><th>Required?</th><th>Default</th>
 </tr>
 <tr>
-<td><h4>area</h4></td>
+<td><h5>area</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -128,7 +128,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">The MVC area for the sitemap node. If not specified, it will be inherited from a node higher in the hierarchy.</td>
 </tr>
 <tr>
-<td><h4>controller</h4></td>
+<td><h5>controller</h5></td>
 <td>Yes</td>
 <td>(empty)</td>
 </tr>
@@ -136,7 +136,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">The MVC controller for the sitemap node. Case-sensitive! Must not end in the suffix "Controller". If not specified, it will be inherited from a node higher in the hierarchy.</td>
 </tr>
 <tr>
-<td><h4>action</h4></td>
+<td><h5>action</h5></td>
 <td>Cond.</td>
 <td>(empty)</td>
 </tr>
@@ -144,7 +144,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">The MVC action method for the sitemap node. Required if URL is not specified.</td>
 </tr>
 <tr>
-<td><h4>route</h4></td>
+<td><h5>route</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -152,7 +152,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">Can be specified to bind the node URL generation to a specific route.</td>
 </tr>
 <tr>
-<td><h4>inheritedRouteParameters</h4></td>
+<td><h5>inheritedRouteParameters</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -160,7 +160,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">Route parameters that should be inherited from the parent sitemap node in the XML hierarchy.</td>
 </tr>
 <tr>
-<td><h4>preservedRouteParameters</h4></td>
+<td><h5>preservedRouteParameters</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -168,7 +168,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">Preserved route parameter names (= values that will be used from the current request route).</td>
 </tr>
 <tr>
-<td><h4>urlResolver</h4></td>
+<td><h5>urlResolver</h5></td>
 <td>No</td>
 <td>Sitemap provider's<br/>SiteMapNodeUrlResolver<br/>instance</td>
 </tr>
@@ -176,7 +176,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">Class that will be used to generate URLs for sitemap nodes.</td>
 </tr>
 <tr>
-<td><h4>cacheResolvedUrl</h4></td>
+<td><h5>cacheResolvedUrl</h5></td>
 <td>No</td>
 <td>true</td>
 </tr>
@@ -184,7 +184,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 <td colspan="3">Should the resolved URL be cached (true) or resolved on each request (false)? If the preservedRouteParameters attribute is used, this setting will be ignored.</td>
 </tr>
 <tr>
-<td><h4>url</h4></td>
+<td><h5>url</h5></td>
 <td>Cond.</td>
 <td>(autogenerated based on routes)</td>
 </tr>
@@ -193,7 +193,7 @@ Defaults to the host name of the current request if imageUrlProtocol attribute i
 The value may be an absolute URL (to the current site or to an external site), root relative URL (starting with '/' ), or virtual application relative URL (starting with '~/' ).</td>
 </tr>
 <tr>
-<td><h4>protocol</h4></td>
+<td><h5>protocol</h5></td>
 <td>Cond.</td>
 <td>(empty); http if hostName attribute supplied</td>
 </tr>
@@ -202,7 +202,7 @@ The value may be an absolute URL (to the current site or to an external site), r
 Defaults to "http" if hostName attribute is supplied. Set to "*" to use the protocol of the current request.</td>
 </tr>
 <tr>
-<td><h4>hostName</h4></td>
+<td><h5>hostName</h5></td>
 <td>Cond.</td>
 <td>(empty); current request host name if protocol attribute supplied</td>
 </tr>
@@ -211,7 +211,7 @@ Defaults to "http" if hostName attribute is supplied. Set to "*" to use the prot
 Defaults to the host name of the current request if protocol attribute is supplied.</td>
 </tr>
 <tr>
-<td><h4>includeAmbientValuesInUrl</h4></td>
+<td><h5>includeAmbientValuesInUrl</h5></td>
 <td>Cond.</td>
 <td>false</td>
 </tr>
@@ -226,7 +226,7 @@ if you set the url attribute explicitly, this setting has no effect.</tr>
 <th>Attribute</th><th>Required?</th><th>Default</th>
 </tr>
 <tr>
-<td><h4>canonicalKey</h4></td>
+<td><h5>canonicalKey</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -234,7 +234,7 @@ if you set the url attribute explicitly, this setting has no effect.</tr>
 <td colspan="3">The key value for the node that contains the primary copy of the content for the current node, if it is largely similar. Cannot be used in conjunction with canonicalUrl.</td>
 </tr>
 <tr>
-<td><h4>canonicalUrl</h4></td>
+<td><h5>canonicalUrl</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -244,7 +244,7 @@ The value may be an absolute URL (to the current site or to an external site), r
 Cannot be used in conjunction with canonicalKey.</td>
 </tr>
 <tr>
-<td><h4>canonicalUrlProtocol</h4></td>
+<td><h5>canonicalUrlProtocol</h5></td>
 <td>Cond.</td>
 <td>(empty); http if canonicalUrlHostName attribute supplied</td>
 </tr>
@@ -253,7 +253,7 @@ Cannot be used in conjunction with canonicalKey.</td>
 Defaults to "http" if canonicalUrlHostName attribute is supplied. Set to "*" to use the protocol of the current request.</td>
 </tr>
 <tr>
-<td><h4>canonicalUrlHostName</h4></td>
+<td><h5>canonicalUrlHostName</h5></td>
 <td>Cond.</td>
 <td>(empty); current request host name if canonicalUrlProtocol attribute supplied</td>
 </tr>
@@ -262,7 +262,7 @@ Defaults to "http" if canonicalUrlHostName attribute is supplied. Set to "*" to 
 Defaults to the host name of the current request if canonicalUrlProtocol attribute is supplied.</td>
 </tr>
 <tr>
-<td><h4>metaRobotsValues</h4></td>
+<td><h5>metaRobotsValues</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -270,7 +270,7 @@ Defaults to the host name of the current request if canonicalUrlProtocol attribu
 <td colspan="3">A space-delimited list of values to apply to the robots meta tag. These will apply to all robots that crawl the site. Allowed values: index, noindex, follow, nofollow, none, noarchive, nocache, nosnippet, nopreview, noodp, noydir.</td>
 </tr>
 <tr>
-<td><h4>lastModifiedDate</h4></td>
+<td><h5>lastModifiedDate</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -278,7 +278,7 @@ Defaults to the host name of the current request if canonicalUrlProtocol attribu
 <td colspan="3">Last modified date for the node. Will be output to sitemaps XML for search engines.</td>
 </tr>
 <tr>
-<td><h4>changeFrequency</h4></td>
+<td><h5>changeFrequency</h5></td>
 <td>No</td>
 <td>Undefined</td>
 </tr>
@@ -286,7 +286,7 @@ Defaults to the host name of the current request if canonicalUrlProtocol attribu
 <td colspan="3">Change frequency for the node. Will be output to sitemaps XML for search engines.</td>
 </tr>
 <tr>
-<td><h4>updatePriority</h4></td>
+<td><h5>updatePriority</h5></td>
 <td>No</td>
 <td>Undefined</td>
 </tr>
@@ -303,7 +303,7 @@ Defaults to the host name of the current request if canonicalUrlProtocol attribu
 <th>Attribute</th><th>Required?</th><th>Default</th>
 </tr>
 <tr>
-<td><h4>key</h4></td>
+<td><h5>key</h5></td>
 <td>No</td>
 <td>(autogenerated)</td>
 </tr>
@@ -311,7 +311,7 @@ Defaults to the host name of the current request if canonicalUrlProtocol attribu
 <td colspan="3">The unique identifier for the node.</td>
 </tr>
 <tr>
-<td><h4>dynamicNodeProvider</h4></td>
+<td><h5>dynamicNodeProvider</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -319,7 +319,7 @@ Defaults to the host name of the current request if canonicalUrlProtocol attribu
 <td colspan="3">A class name implementing MvcSiteMapProvider.IDynamicNodeProvider and providing dynamic nodes for the site map. These nodes are cached, not per-request.</td>
 </tr>
 <tr>
-<td><h4>httpMethod</h4></td>
+<td><h5>httpMethod</h5></td>
 <td>No</td>
 <td>GET</td>
 </tr>
@@ -329,7 +329,7 @@ The HTTP method that will be used to check node accessibility. This value is use
 </td>
 </tr>
 <tr>
-<td><h4>roles</h4></td>
+<td><h5>roles</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -339,7 +339,7 @@ This attribute is for interoperability with non-MVC pages that are secured using
 For MVC, use the AuthorizeAttribute to provide security.</td>
 </tr>
 <tr>
-<td><h4>resourceKey</h4></td>
+<td><h5>resourceKey</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
@@ -347,7 +347,7 @@ For MVC, use the AuthorizeAttribute to provide security.</td>
 <td colspan="3">Implicit resource key for use during localization of the node.</td>
 </tr>
 <tr>
-<td><h4>(custom name)</h4></td>
+<td><h5>(custom name)</h5></td>
 <td>No</td>
 <td>(empty)</td>
 </tr>
