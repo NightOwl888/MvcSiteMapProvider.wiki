@@ -14,6 +14,7 @@ Want to contribute? See our [Contributing to MvcSiteMapProvider] (https://github
 * [Defining Sitemap Nodes using .NET Attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-.NET-attributes)
 * [Defining Sitemap Nodes using IDynamicNodeProvider](https://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-using-IDynamicNodeProvider)
 * [HtmlHelper Extensions](https://github.com/maartenba/MvcSiteMapProvider/wiki/HtmlHelper-extensions)
+* [Controlling URL Behavior](https://github.com/maartenba/MvcSiteMapProvider/wiki/Controlling-URL-Behavior)
 * [Using Action Filter Attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Action-Filter-Attributes)
 * [Sitemaps XML Protocol Endpoint for Search Engines](https://github.com/maartenba/MvcSiteMapProvider/wiki/Sitemaps-XML-Protocol-Endpoint-for-Search-Engines)
 * [Using Custom Attributes on a Node](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Custom-Attributes-on-a-Node)
