@@ -79,16 +79,16 @@ If using ports for HTTP and HTTPS other than the default ports of 80 and 443, ex
 
 #### IIS Host Header Names
 
-By default, MvcSiteMapProvider will attempt to read the ports from IIS or IIS Express if your site is running on IIS or IIS Express. So, for example if IIS is configured with the following bindings, the port 8080 will be used if the domain name is www.somewhere.com and the protocol is HTTP and the port 4433 will be used if the domain name is www.somewhere.com and the protocol is HTTPS.
+By default, MvcSiteMapProvider will attempt to read the ports from IIS or IIS Express if your site is running on IIS or IIS Express. So, for example if IIS is configured with the following bindings, the port 8080 will be used if the domain name is ```www.somewhere.com``` and the protocol is HTTP and the port 4433 will be used if the domain name is ```www.somewhere.com``` and the protocol is HTTPS.
 
 | Type | Host Name | Port | IP Address |
 | ---- | --------- | ---- | ---------- |
-| http | www.somewhere.com | 8080 | * |
-| https | www.somewhere.com | 4433 | * |
+| http | ```www.somewhere.com``` | 8080 | * |
+| https | ```www.somewhere.com``` | 4433 | * |
 
 See the documentation at Technet to [configure host header names in IIS 7](http://technet.microsoft.com/en-us/library/cc753195%28v=ws.10%29.aspx) or [see this for IIS Express](http://stackoverflow.com/questions/4709014/using-custom-domains-with-iis-express).
 
-If configured in the table above, the following nodes will resolve their URLs as described (assuming the current host name is www.somewhere.com).
+If configured in the table above, the following nodes will resolve their URLs as described (assuming the current host name is ```www.somewhere.com```).
 
 ```xml
 <!-- Generates "http://www.somewhere.com:8080/Account/Index" -->
@@ -98,7 +98,7 @@ If configured in the table above, the following nodes will resolve their URLs as
 <mvcSiteMapNode title="Account Home" controller="Account" action="Index" protocol="https"/>
 ```
 
-Note that it doesn't really matter if the site is hosted locally, MvcSiteMapProvider will use the bindings in IIS or IIS Express and doesn't make any assumptions about whether or not you are actually hosting them. For example, if www.somewhere.com is hosted somewhere else and you configure your host headers as shown in the above table, the URLs will be created to the external site by adding the host name.
+Note that it doesn't really matter if the site is hosted locally, MvcSiteMapProvider will use the bindings in IIS or IIS Express and doesn't make any assumptions about whether or not you are actually hosting them. For example, if ```www.somewhere.com``` is hosted somewhere else and you configure your host headers as shown in the above table, the URLs will be created to the external site by adding the host name.
 
 ```xml
 <!-- local site is www.mysite.com -->
@@ -142,7 +142,7 @@ this.For<IBindingProvider>().Use<CustomBindingProvider>()
 
 ```
 
-The above configuration will use 8080 for HTTP and 4433 for HTTPS on domain www.somewhere.com. All other domains will default to 81 for HTTP and 444 for HTTPS.
+The above configuration will use 8080 for HTTP and 4433 for HTTPS on domain ```www.somewhere.com```. All other domains will default to 81 for HTTP and 444 for HTTPS.
 
 
 ### Customizing URLs
@@ -160,5 +160,3 @@ The ImageUrl property works differently than Url or CanonicalUrl because it buil
 When configured like this, it will automatically match the protocol of the current request. So if you access the home page using HTTPS, the imageUrl will resolve to ```https://cdn.mywebsite.com/Images/my-image.png```.
 
 Do note that none of the included HTML templates use the ImageUrl, but it is available should you build a custom HTML template to use it. However, modern techniques more often use a CSS class name to identify an image in which case you should use a [custom attribute](Using-Custom-Attributes-on-a-Node) instead.
-
-
