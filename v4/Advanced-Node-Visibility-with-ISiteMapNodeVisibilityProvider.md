@@ -114,7 +114,7 @@ namespace MyCompany
         public bool IsVisible(ISiteMapNode node, IDictionary<string, object> sourceMetadata)
         {
             // Is a visibility attribute specified?
-            string visibility = mvcNode["visibility"];
+            string visibility = node.Attributes["visibility"];
             if (string.IsNullOrEmpty(visibility))
             {
                 return true;
