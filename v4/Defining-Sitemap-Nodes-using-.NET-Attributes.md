@@ -1,5 +1,7 @@
 In the spirit of MVC, we have created a way to build convention-based nodes by specifying them as method attributes. This makes it convenient to keep the node information in the same place as your controller action. It can be accomplished by decorating your controller action methods with MvcSiteMapNodeAttribute and specifying the necessary properties. Note that every [property that is available in XML](https://github.com/maartenba/MvcSiteMapProvider/wiki/Defining-sitemap-nodes-in-XML) is also available on MvcSiteMapNodeAttribute and each has the same purpose as if you were defining it in XML.
 
+> **Note:** "visibility" is a custom attribute, and must be added to the Attributes property when using MvcSiteMapNodeAttribute. For example: [MvcSiteMapNode(Title = "Some Page", Attributes = @"{ ""visibility"": ""MenuHelper,!*"" }")]
+
 Controller and Action properties are missing, as those are defined implicitly based on where you place your MvcSiteMapNodeAttribute.
 
 ```csharp
