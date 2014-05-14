@@ -32,6 +32,14 @@ If using an external DI container, this setting can be found on the constructor 
 
 Now when the URL is generated, it will no longer include the "type" attribute: "/Product/Details/45".
 
+### MvcSiteMapNodeAttribute Considerations
+
+With MvcSiteMapNodeAttribute, adding custom attributes works exactly the same way. However, due to data type restrictions of .NET attributes, the MvcSiteMapNodeAttribute.Attributes property must be declared as a JSON string.
+
+```csharp
+[MvcSiteMapNode(Title = "Flashlight with Remote Control", Attributes = @"{ ""id"": ""45"", ""type"": ""camping-supplies"" }")]
+```
+
 ### Making Use of a Custom Attribute
 
 Whether or not the "type" parameter is added to the "AttributesToIgnore" setting, it is made available in the Attributes property of the node for use in your views and controller actions. For example, we can use the "type" attribute we set previously to set the CSS class of our node in a custom HTML helper template.
