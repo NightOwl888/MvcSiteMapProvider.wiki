@@ -36,13 +36,19 @@ If using an external DI container, you need to set the `defaultProviderName` con
 this.Kernel.Bind<ISiteMapNodeVisibilityProviderStrategy>().To<SiteMapNodeVisibilityProviderStrategy>()
     .WithConstructorArgument("defaultProviderName", "MvcSiteMapProvider.FilteredSiteMapNodeVisibilityProvider, MvcSiteMapProvider");
 ```
-<br>
+
 2 - For every node, specify the visibility attribute. Here's an example in XML:
 ```xml
 <mvcSiteMapNode title="Administration" area="Admin" clickable="false" visibility="SiteMapPathHelper,!*" />
 ```
-<br>
-The visibility attribute can contain a comma-separated list of controls in which the sitemap node should be rendered or not. These are processed left-to-right and can be inverted using an exclamation mark. Here's a break down of the above example:<br>
+And here is the same example using SiteMapNodeAttribute. 
+```csharp
+[MvcSiteMapNode(Title = "Administration", Clickable = false, Attributes = @"{ ""visibility"": ""SiteMapPathHelper,!*"" }")]
+```
+
+> **Note:** Due to data type restrictions of .NET attributes, the Attributes must be declared as a JSON string. 
+
+The visibility attribute can contain a comma-separated list of controls in which the sitemap node should be rendered or not. These are processed left-to-right and can be inverted using an exclamation mark. Here's a break down of the above example:
 
 | **Directive** | **Meaning** |
 | ------------- | ----------- |
