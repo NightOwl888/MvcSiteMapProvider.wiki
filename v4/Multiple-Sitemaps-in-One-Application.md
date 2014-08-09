@@ -1,5 +1,7 @@
 > **Note:** The technique described on this page can only be done using an external DI container. 
 
+> **Tip:** There is a [downloadable demo](https://github.com/NightOwl888/MvcSiteMapProvider_2_SiteMaps) of this implementation that you can analyze to see how you might implement this solution in your own application.
+
 There are many reasons why you might want to have more than one sitemap in an application. Some of these reasons include:
 
 * Multi-tenant websites
