@@ -4,20 +4,20 @@ It is possible to implement your own *ISiteMapNodeVisibilityProvider*, as is don
 
 ## VisibilityAffectsDescendants Setting
 
-You can control the setting of whether the visibility of the parent node will be inherited by its children using the VisibilityAffectsDescendants setting. This setting can be applied SiteMap wide or specified explicitly on by calling one of the overloads that accept the visibilityAffectsDescendants parameter on the Menu or SiteMap HTML helpers. Although it is not the default setting, we recommend setting this value to false for the most flexibility with visibility providers, which will allow you to make visible children of invisible parent nodes.
+You can control the setting of whether the visibility of the parent node will be inherited by its children using the VisibilityAffectsDescendants setting. This setting can be applied SiteMap wide or specified explicitly on by calling one of the overloads that accept the visibilityAffectsDescendants parameter on the Menu or SiteMap HTML helpers. Although it is not the default setting, we recommend setting this value to **false** for the most flexibility with visibility providers, which will allow you to make visible children of invisible parent nodes.
 
 For internal DI you can set the property SiteMap wide using the following setting in web.config:
 
 ```xml
 <appSettings>
-    <add key="MvcSiteMapProvider_VisibilityAffectsDescendants" value="true"/>
+    <add key="MvcSiteMapProvider_VisibilityAffectsDescendants" value="false"/>
 </appSettings>
 ```
 
 For external DI, you can just set the variable on at the top of the module file, which is passed into the constructor of the SiteMapBuilderSet class.
 
 ```c#
-bool visibilityAffectsDescendants = true;
+bool visibilityAffectsDescendants = false;
 ```
 
 ## Using FilteredSiteMapNodeVisibilityProvider
