@@ -104,7 +104,7 @@ You can also specify this behavior for all HTML helpers and the /sitemap.xml end
 ```
 
 ## Creating a Custom SiteMapNodeVisibilityProvider
-In order to create a custom SiteMapNodeVisibilityProvider, to following steps should be taken:
+In order to create a custom SiteMapNodeVisibilityProvider, the following steps should be taken:
 
 1 - Create a new class implementing SiteMapNodeVisibilityProviderBase
 
