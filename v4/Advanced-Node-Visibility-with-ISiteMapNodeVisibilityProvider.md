@@ -163,7 +163,7 @@ bool visibilityAffectsDescendants = false;
 
 ## Using `FilteredSiteMapNodeVisibilityProvider`
 
-Register the `FilteredSiteMapNodeVisibilityProvider` either [globally](#setting-the-default-sitemapnodevisibilityprovider-globally) or on a [specific node](#setting-the-sitemapnodevisibilityprovider-locally).
+Register the `FilteredSiteMapNodeVisibilityProvider` either [globally](#setting-the-default-isitemapnodevisibilityprovider-globally) or on a [specific node](#setting-the-isitemapnodevisibilityprovider-locally).
 
 For every node, specify the visibility attribute. Here's an example in XML:
 ```xml
@@ -174,7 +174,7 @@ And here is the same example using SiteMapNodeAttribute.
 [MvcSiteMapNode(Title = "Administration", Clickable = false, Attributes = @"{ ""visibility"": ""SiteMapPathHelper,!*"" }")]
 ```
 
-> **Note:** Due to data type restrictions of .NET attributes, the Attributes must be declared as a JSON string. The key names are **case sensitive**, so you should use `visibility` rather than `Visibility`.
+> **Note:** Due to data type restrictions of .NET attributes, the Attributes must be declared as a JSON string. The key names are **case sensitive**, so you should use `visibility` rather than `Visibility`. Multiple attributes can be provided by using a comma as a delimiter (`Attributes = @"{ ""visibility"": ""SiteMapPathHelper,!*"", ""myCustomSetting"": ""foo"" }"`).
 
 The `visibility` attribute can contain a comma-separated list of controls in which the SiteMap node should be rendered or not. These are processed left-to-right and can be inverted using an exclamation mark. Here's a break down of the above example:
 
@@ -183,7 +183,7 @@ The `visibility` attribute can contain a comma-separated list of controls in whi
 | SiteMapPathHelper | The node is visible in the SiteMapPathHelper. |
 | !* | The node is invisible in any other control. |
 
-Note that an implicit * (The node is visible in any control) is added at the end of the list.
+> **Note:** An implicit * (meaning the node is visible in any control) is automatically added at the end of the list.
 
 Here is a list of the types that can be specified in the FilteredSiteMapNodeVisibilityProvider.
 
@@ -311,4 +311,4 @@ public class MyCustomVisibilityProvider : SiteMapNodeVisibilityProviderBase
 }
 ```
 
-You can also use [custom attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Custom-Attributes-on-a-Node) on SiteMap nodes to pass information to your custom visibility providers on a per node basis. See [Creating a Custom `ISiteMapNodeVisibilityProvider`](#creating-a-custom-isitemapnodevisibilityprovider) for an example.
+[Custom attributes](https://github.com/maartenba/MvcSiteMapProvider/wiki/Using-Custom-Attributes-on-a-Node) can be used on SiteMap nodes to pass information to your custom visibility providers on a per node basis. See [Creating a Custom `ISiteMapNodeVisibilityProvider`](#creating-a-custom-isitemapnodevisibilityprovider) for an example.
